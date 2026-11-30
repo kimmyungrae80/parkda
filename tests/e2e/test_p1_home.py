@@ -90,7 +90,7 @@ def main():
             titles = pg.eval_on_selector_all(".svc-grid .svc .svc-t", "els => els.map(e => e.textContent.trim())")
             expected = ["구장 찾기", "함께 치기", "대회 정보", "경기 관리"]
             check("핵심 서비스 4개 순서 (구장→함께→대회→경기관리)", titles == expected, " / ".join(titles))
-            check("하단 메뉴 5개 (홈·구장·모임·경기·MY)", pg.eval_on_selector_all("#tabbar .tab-lbl", "els => els.map(e => e.textContent.trim())") == ["홈", "구장", "모임", "경기", "MY"])
+            check("하단 메뉴 5개 (홈·용품·구장·모임·MY)", pg.eval_on_selector_all("#tabbar .tab-lbl", "els => els.map(e => e.textContent.trim())") == ["홈", "용품", "구장", "모임", "MY"])
             check("상단 지역 선택·통합검색 존재", pg.locator("#hub-q").count() == 1 and pg.locator("#hub-region").count() == 1)
             check("지역 선택 목록 채워짐", pg.locator("#hub-region option").count() >= 18, f"options={pg.locator('#hub-region option').count()}")
             lock_count = pg.locator(".hub-lock").count()

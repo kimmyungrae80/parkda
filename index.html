@@ -632,6 +632,81 @@ body.no-scroll{overflow:hidden}
 .home-region{min-width:88px}
 .help-text-btn{min-width:88px;min-height:48px;flex:0 0 auto}
 .help-btn{min-width:80px;min-height:48px;flex:0 0 auto}
+/* ── PARKDA MARKET (용품 판매관) ── 본문 18px, 터치 48px 이상, 320px 대응 */
+.mk-page{font-size:18px;line-height:1.6;display:grid;gap:22px;padding-bottom:40px}
+.mk-page section{display:grid;gap:10px}
+.mk-kicker{font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--g2);margin:0}
+.mk-h1{font-size:clamp(26px,6vw,34px);font-weight:900;line-height:1.3;margin:4px 0 6px;color:var(--text)}
+.mk-sub{margin:0;color:var(--gray4)}
+.mk-note{font-size:16px;color:var(--gray4);margin:0}
+.mk-unk{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--gray1);border:1px dashed var(--gray3);color:var(--gray4);font-size:15px;font-weight:700}
+.mk-req{font-size:13px;color:var(--b2);font-weight:800;margin-left:4px}
+.mk-search{display:flex;gap:8px}
+.mk-search input{flex:1;min-width:0;min-height:52px;padding:0 14px;font-size:18px;border:1px solid var(--gray2);border-radius:14px;background:var(--sf)}
+.mk-search button,.mk-acts button{min-height:52px;padding:0 18px;border-radius:14px;font-size:17px;font-weight:900;border:0;background:var(--g2);color:#fff;cursor:pointer}
+.mk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mk-chip{min-height:48px;padding:0 14px;border-radius:99px;border:1px solid var(--g4);background:var(--g5);color:var(--g1);font-size:16px;font-weight:800;cursor:pointer}
+.mk-filters{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.mk-filters{grid-template-columns:1fr 1fr}}
+.mk-lbl{display:grid;gap:6px;font-size:16px;font-weight:800;color:var(--text)}
+.mk-lbl select,.mk-lbl input,.mk-lbl textarea,.mk-form input{min-height:48px;padding:8px 12px;font-size:17px;border:1px solid var(--gray2);border-radius:12px;background:var(--sf);color:var(--text);width:100%;box-sizing:border-box}
+.mk-lbl textarea{min-height:96px}
+.mk-check{display:flex;gap:10px;align-items:flex-start;min-height:48px;font-size:17px;font-weight:700;cursor:pointer}
+.mk-check input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}
+.mk-fs{border:0;padding:0;display:grid;gap:8px}
+.mk-fs legend{font-size:16px;font-weight:800;margin-bottom:4px}
+.mk-filter-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mk-count{font-size:16px;font-weight:800;color:var(--g2)}
+.mk-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.mk-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.mk-grid{grid-template-columns:repeat(3,1fr)}}
+.mk-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.mk-card-btn{display:grid;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.mk-thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--gray1)}
+.mk-thumb img,.mk-gallery img{width:100%;height:100%;object-fit:cover}
+.mk-noimg{font-size:16px;color:var(--gray4)}
+.mk-card-b{display:grid;gap:6px;padding:14px}
+.mk-card-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mk-card-t{font-size:18px;font-weight:900;line-height:1.35}
+.mk-badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:900}
+.mk-st-ok{background:var(--g5);color:var(--g1)}
+.mk-st-hold{background:#fff3e0;color:#7a4300}
+.mk-st-wait{background:var(--gray1);color:var(--gray4)}
+.mk-grade{background:var(--b5);color:var(--b1)}
+.mk-price{font-size:24px;font-weight:900;color:var(--g1);letter-spacing:-.02em}
+.mk-price-big{font-size:34px;margin:4px 0}
+.mk-empty{grid-column:1/-1;padding:22px;border:1px dashed var(--gray3);border-radius:18px;background:var(--gray1);display:grid;gap:10px;list-style:none}
+.mk-empty p{margin:0;color:var(--gray4)}
+.mk-empty-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mk-banner{display:grid;gap:4px;width:100%;text-align:left;padding:22px;border:0;border-radius:22px;background:linear-gradient(135deg,var(--g2),var(--g1));color:#fff;cursor:pointer;font:inherit}
+.mk-banner-k{font-size:14px;font-weight:900;letter-spacing:.08em;opacity:.9}
+.mk-banner-t{font-size:24px;font-weight:900}
+.mk-banner-d{font-size:17px}
+.mk-banner-s{justify-self:start;margin-top:6px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.2);font-size:14px;font-weight:800}
+.mk-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-quick-b{min-height:52px;padding:8px;border-radius:14px;border:1px solid var(--gray2);background:var(--sf);font-size:16px;font-weight:800;color:var(--text);cursor:pointer}
+.mk-status{padding:18px;border-radius:18px;background:var(--b5);display:grid;gap:6px}
+.mk-status p{margin:0;font-size:17px}
+.mk-gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;border-radius:18px;background:var(--gray1);align-items:center;justify-content:center}
+.mk-gallery img{flex:0 0 100%;scroll-snap-align:start}
+.mk-dt{font-size:24px;font-weight:900;margin:0;line-height:1.35}
+.mk-spec{margin:0;display:grid;gap:0;border-top:1px solid var(--gray2)}
+.mk-spec>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray1)}
+.mk-spec dt{font-size:16px;font-weight:800;color:var(--gray4)}
+.mk-spec dd{margin:0;font-size:17px;word-break:keep-all}
+@media (max-width:359px){.mk-spec>div{grid-template-columns:1fr;gap:2px}}
+.mk-acc{border:1px solid var(--gray2);border-radius:14px;padding:12px 14px}
+.mk-acc summary{min-height:48px;display:flex;align-items:center;font-size:17px;font-weight:800;cursor:pointer}
+.mk-grade-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+.mk-grade-tbl th,.mk-grade-tbl td{padding:10px 6px;border-top:1px solid var(--gray1);text-align:left;vertical-align:top}
+.mk-grade-tbl th{width:56px;font-weight:900}
+.mk-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mk-acts button{flex:1 1 160px}
+.mk-share-in{width:100%;min-height:48px;font-size:16px;padding:6px 10px;margin-top:6px;box-sizing:border-box}
+.mk-inq form,.mk-form{display:grid;gap:12px}
+.mk-bul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:17px}
+.mk-form .hub-btn-big,.mk-inq .hub-btn-big{width:100%}
+@media (max-width:359px){.mk-quick{grid-template-columns:1fr}}
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -793,6 +868,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h10l-2 3 2 3H6"/></symbol>
  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
 </svg>
 
 <div class="pg hub" id="pg-home">
@@ -833,6 +909,28 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <button class="svc" type="button" onclick="needLogin('pg-mgmt')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><span class="svc-t">경기 관리</span><span class="svc-d">조편성·점수·결과 <span class="hub-lock">로그인</span></span></button>
  </nav>
 
+ <section class="home-sec mk-home" aria-labelledby="sec-market">
+ <button class="mk-banner" type="button" onclick="go('pg-market')">
+ <span class="mk-banner-k">PARKDA MARKET</span>
+ <span class="mk-banner-t" id="sec-market">일본 직수입 중고 파크골프채</span>
+ <span class="mk-banner-d">좋은 파크골프채, 부담 없는 가격으로.</span>
+ <span class="mk-banner-s">판매 준비 중</span>
+ </button>
+ <form class="home-search" onsubmit="mkSearchGo(event)" role="search">
+ <label class="hub-sr" for="home-mk-q">용품 검색</label>
+ <input id="home-mk-q" type="search" placeholder="브랜드나 분류 (예: 입문용, 왼손용)" autocomplete="off">
+ <button type="submit">검색</button>
+ </form>
+ <div class="mk-quick">
+ <button class="mk-quick-b" type="button" onclick="go('pg-market')">가격대별 보기</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-market')">브랜드별 보기</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">중고채 매입·위탁</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">대치동 쇼룸</button>
+ </div>
+ <div class="home-sec-hd"><h2>새로 입고된 상품</h2><button class="home-more" type="button" onclick="go('pg-market')">전체 보기</button></div>
+ <ul class="home-list" id="home-market-new"><li class="home-empty">판매 준비 중이에요. 실제 재고가 확보되면 이곳에 보여드려요.</li></ul>
+ </section>
+
  <section class="home-sec" aria-labelledby="sec-venue">
  <div class="home-sec-hd"><h2 id="sec-venue">내 주변 구장</h2><button class="home-more" type="button" onclick="go('pg-venues')">더 보기</button></div>
  <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
@@ -856,6 +954,137 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  <section id="hub-member" class="hub-member-wrap" aria-live="polite"></section>
  <input type="hidden" id="join-code">
+</div>
+
+<div class="pg hub" id="pg-market">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2 class="hub-h2">PARKDA MARKET</h2><button class="help-btn" type="button" onclick="openHelp('pg-market')">도움말</button></div>
+ <div class="hub-pad mk-page">
+ <section class="mk-hero" aria-labelledby="mk-h1">
+ <p class="mk-kicker">PARKDA MARKET</p>
+ <h1 class="mk-h1" id="mk-h1">좋은 파크골프채, 부담 없는 가격으로.</h1>
+ <p class="mk-sub">일본 직수입 중고 파크골프채와 국내 매입 상품을 상태 등급과 함께 보여드려요.</p>
+ <p class="mk-note" id="mk-server-note"></p>
+ </section>
+
+ <form class="mk-search" onsubmit="mkSearch(event)" role="search">
+ <label class="hub-sr" for="mk-q">용품 검색</label>
+ <input id="mk-q" type="search" placeholder="브랜드, 모델명, 상품명" autocomplete="off" oninput="renderMarketList()">
+ <button type="submit">검색</button>
+ </form>
+
+ <section aria-labelledby="mk-cat-t">
+ <h2 class="hub-sub" id="mk-cat-t">상품 분류</h2>
+ <div class="mk-chips" id="mk-cat-chips"></div>
+ </section>
+
+ <section aria-labelledby="mk-f-t">
+ <h2 class="hub-sub" id="mk-f-t">조건으로 찾기</h2>
+ <div class="mk-filters">
+ <label class="mk-lbl">분류<select id="mk-cat" onchange="renderMarketList()"></select></label>
+ <label class="mk-lbl">브랜드<select id="mk-brand" onchange="renderMarketList()"><option value="">전체 브랜드</option></select></label>
+ <label class="mk-lbl">가격<select id="mk-price" onchange="renderMarketList()">
+ <option value="">전체 가격</option><option value="0-50000">5만원 이하</option><option value="50000-100000">5만원~10만원</option><option value="100000-200000">10만원~20만원</option><option value="200000-0">20만원 이상</option>
+ </select></label>
+ <label class="mk-lbl">상품 상태<select id="mk-grade" onchange="renderMarketList()"></select></label>
+ <label class="mk-lbl">길이<select id="mk-len" onchange="renderMarketList()">
+ <option value="">전체 길이</option><option value="0-80">짧은 편 (80cm 이하)</option><option value="81-86">보통 (81~86cm)</option><option value="87-0">긴 편 (87cm 이상)</option>
+ </select></label>
+ <label class="mk-lbl">무게<select id="mk-weight" onchange="renderMarketList()">
+ <option value="">전체 무게</option><option value="0-350">가벼운 편 (350g 이하)</option><option value="351-420">보통 (351~420g)</option><option value="421-0">무거운 편 (421g 이상)</option>
+ </select></label>
+ <label class="mk-lbl">좌우 방향<select id="mk-hand" onchange="renderMarketList()"><option value="">전체</option><option value="right">오른손용</option><option value="left">왼손용</option><option value="both">양손 사용</option></select></label>
+ </div>
+ <label class="mk-check"><input type="checkbox" id="mk-avail" onchange="renderMarketList()"> 지금 바로 살 수 있는 상품만 (판매 가능)</label>
+ <div class="mk-filter-acts"><button type="button" class="hub-link" onclick="mkReset()">필터 초기화</button><span class="mk-count" id="mk-count" aria-live="polite"></span></div>
+ </section>
+
+ <section aria-labelledby="mk-list-t">
+ <h2 class="hub-sub" id="mk-list-t">상품 목록</h2>
+ <ul class="mk-grid" id="mk-list"><li class="mk-empty">불러오는 중이에요.</li></ul>
+ </section>
+
+ <section class="mk-guide" aria-labelledby="mk-g-t">
+ <h2 class="hub-sub" id="mk-g-t">판매관 이용 안내</h2>
+ <ul class="mk-bul">
+ <li>상품 상태는 S·A·B·C 네 등급으로 나누고, 등급 기준을 상품마다 함께 보여드려요.</li>
+ <li>확인하지 못한 제조국이나 공인 여부는 <b>미확인</b>으로 표시해요. 추측해서 적지 않아요.</li>
+ <li>재고는 실제로 확보된 상품만 올려요. 판매 가능·예약 중 상품만 목록에 보여요.</li>
+ <li>방문 구매(대치동 쇼룸)와 배송 중 어떤 방식이 가능한지는 상품마다 표시해요.</li>
+ <li>교환·반품 기준은 상품 상세에서 확인할 수 있어요.</li>
+ </ul>
+ <div class="mk-quick">
+ <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">중고채 매입·위탁 신청</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">대치동 쇼룸 안내</button>
+ <button class="mk-quick-b" type="button" onclick="openHelp('pg-market')">판매관 사용방법</button>
+ </div>
+ </section>
+ </div>
+</div>
+
+<div class="pg hub" id="pg-product">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">상품 상세</h2></div>
+ <div class="hub-pad mk-page" id="mk-detail"></div>
+</div>
+
+<div class="pg hub" id="pg-showroom">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">PARKDA 대치 쇼룸</h2></div>
+ <div class="hub-pad mk-page">
+ <div class="mk-status" role="status"><b>쇼룸 개설 준비 중이에요.</b><p>주소, 전화번호, 운영시간은 확정 후에 안내드려요. 확정되지 않은 정보는 적지 않았어요.</p></div>
+ <section aria-labelledby="sr-1"><h2 class="hub-sub" id="sr-1">전시 상품</h2><p class="hub-note">전시 상품은 쇼룸 오픈 후 확인할 수 있어요.</p></section>
+ <section aria-labelledby="sr-2"><h2 class="hub-sub" id="sr-2">방문 예약</h2><p class="hub-note">방문 예약은 쇼룸 오픈 후 받을 예정이에요. 지금은 예약이 되지 않아요.</p>
+ <button class="hub-btn-big" type="button" disabled>방문 예약 (준비 중)</button></section>
+ <section aria-labelledby="sr-3"><h2 class="hub-sub" id="sr-3">상담</h2>
+ <ul class="mk-bul"><li>전화 상담: 번호 확정 후 안내 <span class="mk-unk">(미확정)</span></li><li>카카오톡 상담: 준비 중 <span class="mk-unk">(미확정)</span></li></ul></section>
+ <section aria-labelledby="sr-4"><h2 class="hub-sub" id="sr-4">찾아오는 길</h2><p class="hub-note">주소 확정 후 안내해요. <span class="mk-unk">(미확정)</span></p></section>
+ <section aria-labelledby="sr-5"><h2 class="hub-sub" id="sr-5">운영시간 · 주차 안내</h2><p class="hub-note">운영시간과 주차 안내는 확정 후 알려드려요. <span class="mk-unk">(미확정)</span></p></section>
+ </div>
+</div>
+
+<div class="pg hub" id="pg-tradein">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">중고채 매입·위탁 신청</h2></div>
+ <div class="hub-pad mk-page">
+ <p class="mk-note"><b>신청 접수는 매입이나 판매 확정을 뜻하지 않아요.</b> 내용을 검토한 뒤 연락드리고, 매입 또는 위탁 조건은 그때 정해요.</p>
+ <p class="mk-note" id="ti-server-note"></p>
+ <form class="mk-form" onsubmit="tradeinSubmit(event)">
+ <label class="mk-lbl">브랜드 <span class="mk-req">필수</span><input name="brand" required maxlength="40"></label>
+ <label class="mk-lbl">모델명 <span class="mk-req">필수</span><input name="model" required maxlength="60"></label>
+ <label class="mk-lbl">사용 기간<select name="period"><option value="">선택 안 함</option><option>1년 미만</option><option>1~3년</option><option>3년 이상</option><option>잘 모르겠어요</option></select></label>
+ <label class="mk-lbl">제품 상태 (본인 판단)<select name="condition"><option value="">선택 안 함</option><option>S · 거의 새것</option><option>A · 사용감 적음</option><option>B · 사용감 뚜렷</option><option>C · 수리 필요할 수 있음</option></select></label>
+ <label class="mk-lbl">희망 판매 가격 (원)<input name="price" type="number" inputmode="numeric" min="0" step="1000"></label>
+ <fieldset class="mk-fs"><legend>진행 방식</legend>
+ <label class="mk-check"><input type="radio" name="mode" value="direct" checked> 직접 매입 (판매자에게 매입)</label>
+ <label class="mk-check"><input type="radio" name="mode" value="consign"> 위탁판매 (판매 후 정산)</label>
+ </fieldset>
+ <label class="mk-lbl">사진 첨부 (최대 10장)<input type="file" accept="image/*" multiple onchange="tradeinPhotos(this)"></label>
+ <p class="mk-note" id="ti-photo-msg" aria-live="polite"></p>
+ <label class="mk-lbl">이름 <span class="mk-req">필수</span><input name="name" required maxlength="30" autocomplete="name"></label>
+ <label class="mk-lbl">연락처 <span class="mk-req">필수</span><input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>
+ <label class="mk-check"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다 (연락 목적, 접수 후 1년 보관)</label>
+ <p class="mk-note" id="ti-msg" aria-live="polite"></p>
+ <button class="hub-btn-big" id="ti-submit" type="submit" disabled>신청 접수 (서버 연결 후 사용)</button>
+ </form>
+ </div>
+</div>
+
+<div class="pg hub" id="pg-market-admin">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-my')">‹ MY</button><h2 class="hub-h2">판매관 관리 (준비 중)</h2></div>
+ <div class="hub-pad mk-page">
+ <div class="mk-status" role="status"><b>관리자 화면은 서버 인증이 연결된 뒤 열려요.</b><p class="mk-note" id="ma-server-note"></p></div>
+ <h2 class="hub-sub">도착원가 계산기 (저장 안 함)</h2>
+ <p class="hub-note">일본 매입가와 환율로 국내 도착원가와 예상 마진을 계산해요. 관세율은 품목 기준으로 확인한 값을 넣어 주세요.</p>
+ <form class="mk-form" onsubmit="marketCalc(event)">
+ <label class="mk-lbl">일본 매입가 (엔)<input name="jpy" type="number" min="0" required></label>
+ <label class="mk-lbl">환율 (원/엔)<input name="rate" type="number" min="0" step="0.01" required></label>
+ <label class="mk-lbl">일본 국내 배송비 (엔)<input name="jpship" type="number" min="0"></label>
+ <label class="mk-lbl">국제 배송비 (원)<input name="intl" type="number" min="0"></label>
+ <label class="mk-lbl">관세율 (%)<input name="duty" type="number" min="0" step="0.1" required></label>
+ <label class="mk-lbl">구매대행 수수료 (%)<input name="agency" type="number" min="0" step="0.1"></label>
+ <label class="mk-lbl">검수·수리비 (원)<input name="inspect" type="number" min="0"></label>
+ <label class="mk-lbl">판매가 (원)<input name="sale" type="number" min="0"></label>
+ <button class="hub-btn-big" type="submit">계산하기</button>
+ </form>
+ <div id="ma-out" aria-live="polite"></div>
+ </div>
 </div>
 
 <div class="pg hub" id="pg-guide">
@@ -1398,9 +1627,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <!-- 탭바 -->
 <div class="tabbar" id="tabbar" style="display:none" role="navigation" aria-label="하단 메뉴">
  <button class="tab on" id="tab-home" onclick="go('pg-home')" aria-current="page"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span class="tab-lbl">홈</span></button>
+ <button class="tab" id="tab-market" onclick="go('pg-market')"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="tab-lbl">용품</span></button>
  <button class="tab" id="tab-venues" onclick="go('pg-venues')"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="tab-lbl">구장</span></button>
  <button class="tab" id="tab-together" onclick="go('pg-together')"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="tab-lbl">모임</span></button>
- <button class="tab" id="tab-mgmt" onclick="needLogin('pg-mgmt')"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><span class="tab-lbl">경기</span></button>
  <button class="tab" id="tab-my" onclick="go('pg-my')"><span class="tab-ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span class="tab-lbl">MY</span></button>
 </div>
 
@@ -1437,6 +1666,8 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <script src="lib/meeting-logic.js"></script>
 <script src="lib/score-logic.js"></script>
 <script src="lib/pro-logic.js"></script>
+<script src="lib/market-logic.js"></script>
+<script src="lib/market-ui.js"></script>
 <script>
 /* ══════════════════════════════════════
    ★ Supabase 설정 — 나중에 여기만 바꾸세요
@@ -2872,6 +3103,7 @@ function renderMy() {
   if (!S.user) {
     box.innerHTML = `<p class="hub-note" style="margin:0">로그인하면 내 경기와 동호회를 한곳에서 볼 수 있어요. 구장·대회·영상은 로그인 없이도 볼 수 있어요.</p>
       <button class="hub-btn-big" type="button" onclick="go('pg-login')">로그인 또는 가입</button>
+    <button class="hub-btn-ghost" type="button" onclick="needLogin('pg-mgmt')">경기 관리 (로그인 필요)</button>
     <button class="hub-btn-ghost" type="button" onclick="go('pg-guide')">사용방법</button>`;
     return;
   }
@@ -3002,9 +3234,26 @@ function renderMgmt() {
 const GUIDE = {
   start: { title: '처음 이용하기', steps: [
     '홈 위쪽에서 지역을 고르세요. 구장과 모임 목록이 그 지역으로 좁혀집니다.',
-    '구장 찾기, 함께 치기, 대회 정보, 경기 관리 중 필요한 메뉴를 누르세요.',
+    '구장 찾기, 함께 치기, 대회 정보, 경기 관리 중 필요한 메뉴를 누르세요. 아래 "용품"에서 PARKDA MARKET 상품을 볼 수 있어요.',
     '아래 "더 알아보기"에서 대회 정보, 파크골프 영상, 맛집, 동호회를 볼 수 있어요.',
     '구장과 대회, 영상은 로그인 없이 볼 수 있어요. 경기 관리는 로그인 후 이용합니다.'] },
+  market: { title: 'PARKDA MARKET 용품 찾기', steps: [
+    '아래쪽 "용품" 메뉴를 누르세요. 로그인 없이 볼 수 있어요.',
+    '분류(입문용, 일반, 프리미엄, 여성용, 왼손용, 공·가방)나 검색어로 찾으세요.',
+    '가격, 상품 상태, 길이, 무게, 좌우 방향으로 더 좁힐 수 있어요. "지금 바로 살 수 있는 상품만"을 켜면 판매 가능한 상품만 보여요.',
+    '상품을 누르면 사진, 상태 등급, 흠집·수리 이력, 공인 여부, 방문·배송 가능 여부를 확인할 수 있어요.',
+    '상품 상태 S·A·B·C는 등급 기준을 상세 화면에서 펼쳐 볼 수 있어요. 확인하지 못한 정보는 "미확인"으로 표시돼요.',
+    '판매 상품이 아직 없으면 "판매 준비 중"이라고 표시돼요. 가짜 재고는 없어요.'] },
+  tradein: { title: '중고채 매입·위탁 신청', steps: [
+    '판매관 화면 아래 "중고채 매입·위탁 신청"을 누르세요.',
+    '브랜드, 모델명, 사용 기간, 제품 상태를 적으세요. 희망 가격은 적지 않아도 돼요.',
+    '진행 방식을 고르세요. 직접 매입이나 위탁판매 중 하나예요.',
+    '이름과 연락처, 개인정보 동의를 입력한 뒤 신청하세요.',
+    '신청은 접수만 되며, 매입이나 판매가 확정된 것은 아니에요. 검토 후 연락드려요.'] },
+  showroom: { title: '대치동 쇼룸 방문', steps: [
+    '판매관 화면에서 "대치동 쇼룸 안내"를 누르세요.',
+    '쇼룸은 개설 준비 중이에요. 주소, 전화번호, 운영시간은 확정 후 알려드려요.',
+    '개설 후에는 전시 상품을 보고 방문 예약을 할 수 있어요. 지금은 예약이 되지 않아요.'] },
   venues: { title: '파크골프장 찾기', steps: [
     '아래쪽 "구장" 메뉴를 누르세요.',
     '지역을 고르거나 구장 이름을 입력하고 "검색"을 누르세요.',
@@ -3021,7 +3270,8 @@ const GUIDE = {
     '운영자는 신청자 옆의 "승인" 또는 "거절"을 누르세요.',
     '동호회를 만들려면 아래 입력란에 이름과 지역을 넣고 "동호회 만들기"를 누르세요.'] },
   create: { title: '경기 만들기', steps: [
-    '아래쪽 "경기" 메뉴에서 "경기 만들기"를 누르세요.',
+    '홈 화면의 "경기 관리"를 누르세요. (MY 화면에서도 들어갈 수 있어요.)',
+    '로그인한 뒤 "경기 만들기"를 누르세요.',
     '경기 이름, 날짜, 구장을 입력하세요.',
     '참가자 이름을 한 줄에 한 명씩 적으세요.',
     '"경기 만들고 코드 받기"를 누르세요. 조편성 화면으로 넘어갑니다.'] },
@@ -3052,8 +3302,8 @@ const GUIDE = {
     '회원 현황, 출석률, 회비 장부, 미납, 경기 통계를 확인하세요.',
     'CSV 내려받기는 Pro 화면에서만 됩니다. 실제 구독과 결제는 아직 열려 있지 않습니다.'] }
 };
-const GUIDE_ORDER = ['start', 'venues', 'meet', 'club', 'create', 'auto_group', 'edit_group', 'score', 'result', 'clubpro'];
-const SCREEN_HELP = { 'pg-home': 'start', 'pg-my': 'start', 'pg-venues': 'venues', 'pg-together': 'meet', 'pg-clubs': 'club',
+const GUIDE_ORDER = ['start', 'market', 'tradein', 'showroom', 'venues', 'meet', 'club', 'create', 'auto_group', 'edit_group', 'score', 'result', 'clubpro'];
+const SCREEN_HELP = { 'pg-home': 'start', 'pg-my': 'start', 'pg-market': 'market', 'pg-product': 'market', 'pg-tradein': 'tradein', 'pg-showroom': 'showroom', 'pg-venues': 'venues', 'pg-together': 'meet', 'pg-clubs': 'club',
   'pg-club': 'clubpro', 'pg-mgmt': 'create', 'pg-groups': 'auto_group', 'pg-score': 'score', 'pg-result': 'result' };
 let _guideTopic = 'start', _guideStep = 0, _helpReturn = null;
 function guideStepHtml(id, i, idPrefix) {
@@ -3137,11 +3387,11 @@ function venueReportHtml(c) {
 
 /* ══ 페이지 이동 ══ */
 const NO_TAB = ['pg-login','pg-create','pg-groups','pg-score','pg-admin'];
-const TAB_MAP = { 'pg-home':'home','pg-venues':'venues','pg-course':'venues','pg-together':'together','pg-clubs':'together','pg-club':'together',
+const TAB_MAP = { 'pg-home':'home','pg-market':'market','pg-product':'market','pg-showroom':'market','pg-tradein':'market','pg-market-admin':'my','pg-venues':'venues','pg-course':'venues','pg-together':'together','pg-clubs':'together','pg-club':'together',
   'pg-mgmt':'mgmt','pg-create':'mgmt','pg-groups':'mgmt','pg-score':'mgmt','pg-result':'mgmt','pg-matches':'mgmt','pg-ranking':'mgmt','pg-matching':'mgmt',
   'pg-my':'my','pg-login':'my','pg-tournaments':'home','pg-video':'home','pg-food':'home' };
 
-const HUB_PAGES = ['pg-home','pg-venues','pg-course','pg-tournaments','pg-mgmt','pg-video','pg-food','pg-club','pg-together','pg-clubs','pg-console','pg-my'];
+const HUB_PAGES = ['pg-home','pg-market','pg-product','pg-showroom','pg-tradein','pg-market-admin','pg-venues','pg-course','pg-tournaments','pg-mgmt','pg-video','pg-food','pg-club','pg-together','pg-clubs','pg-console','pg-my'];
 function go(id, opts) {
   opts = opts || {};
   if (id === 'pg-matches') id = 'pg-mgmt';  // 경기 목록은 경기관리 허브로 통합
@@ -3160,7 +3410,7 @@ function go(id, opts) {
   window.scrollTo(0, 0);
   document.getElementById('tabbar').style.display = NO_TAB.includes(id) ? 'none' : 'grid';
   if (TAB_MAP[id]) setTab(TAB_MAP[id]);
-  if (id === 'pg-home')        { renderHub(); renderHome(); renderHomeSections(); maybeShowFirstVisit(); }
+  if (id === 'pg-home')        { renderHub(); renderHome(); renderHomeSections(); renderHomeMarket(); maybeShowFirstVisit(); }
   if (id === 'pg-guide')       renderGuideIndex();
   if (id === 'pg-my')          renderMy();
   if (id === 'pg-mgmt')        renderMgmt();
@@ -3177,6 +3427,10 @@ function go(id, opts) {
   if (id === 'pg-result')      { renderFinalArea(); const rm = S.matches[S.mid]; if (rm) renderResultSummary(rm); }
   if (id === 'pg-tournaments') loadParkgolfNews();
   if (id === 'pg-video')       loadYoutubeVideos('대회');
+  if (id === 'pg-market')      renderMarket();
+  if (id === 'pg-product')     renderProduct();
+  if (id === 'pg-tradein')     renderTradein();
+  if (id === 'pg-market-admin') renderMarketAdmin();
   // 맛집 화면은 구장 상세에서 구장을 고른 뒤 검색한다 (독립 진입 시 안내 문구만 표시)
 }
 function goTab(t) {

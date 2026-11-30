@@ -35,15 +35,15 @@ def main():
             # ── 2. 전체 사용방법 ──
             pg.click("#pg-home .help-text-btn"); time.sleep(0.3)
             check("홈 상단 '사용방법' → 사용방법 페이지", on(pg, 'pg-guide'))
-            check("주제 10개 표시", pg.locator("#guide-index li").count() == 10)
-            pg.click("#guide-index li >> nth=2 >> button"); time.sleep(0.3)
+            check("주제 10개 표시", pg.locator("#guide-index li").count() == 13)
+            pg.click("#guide-index li:has-text('함께 치기') >> button"); time.sleep(0.3)
             check("주제 '함께 치기' 1단계 표시", "1 / 4 단계" in pg.inner_text("#guide-detail") or "1 / 4" in pg.inner_text("#guide-detail"), pg.inner_text("#guide-detail")[:60])
             pg.click("#guide-detail button:has-text('다음')"); time.sleep(0.2); pg.click("#guide-detail button:has-text('다음')"); time.sleep(0.2)
             check("다음 두 번 → 3 / 4 단계", "3 / 4" in pg.inner_text("#guide-detail"))
             pg.click("#guide-detail button:has-text('이전')"); time.sleep(0.2)
             check("이전 → 2 / 4 단계", "2 / 4" in pg.inner_text("#guide-detail"))
             pg.click("#guide-detail .gd-close"); time.sleep(0.2)
-            check("목록으로 돌아가기", pg.locator("#guide-index li").count() == 10 and not pg.locator("#guide-detail").is_visible())
+            check("목록으로 돌아가기", pg.locator("#guide-index li").count() == 13 and not pg.locator("#guide-detail").is_visible())
             pg.click("#pg-guide .hub-back"); time.sleep(0.3)
             check("사용방법 → MY 로 뒤로", on(pg, 'pg-my'))
             # ── 3. 화면별 도움말: 점수 입력 중 열고 닫아도 입력값 유지 ──

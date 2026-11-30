@@ -17,7 +17,7 @@ def flow(pg, label, vw):
     # 1. 비회원 홈
     check(f"[{label}] 1 비회원 홈 접속", on(pg, 'pg-home'))
     # 2. 경기 메뉴 → 3. 로그인 화면
-    pg.click("#tab-mgmt"); time.sleep(0.3)
+    pg.click("#pg-home .svc:has-text('경기 관리')"); time.sleep(0.3)
     check(f"[{label}] 2-3 경기 메뉴 선택 시 로그인 화면", on(pg, 'pg-login'))
     # 4. 로그인 완료 → 5. 원래 화면(경기관리)으로 자동 이동
     pg.check("#privacy-agree"); pg.fill("#l-name", "가나다"); pg.fill("#l-phone", "010-0000-0000")
@@ -32,7 +32,7 @@ def flow(pg, label, vw):
     pg.click("#pg-groups .bar-home"); time.sleep(0.3)
     check(f"[{label}] 9 조편성 화면에서 홈으로 이동", on(pg, 'pg-home'))
     # 로그인 상태에서는 경기관리 재진입 시 로그인 화면이 나오지 않는다
-    pg.click("#tab-mgmt"); time.sleep(0.3)
+    pg.click("#pg-home .svc:has-text('경기 관리')"); time.sleep(0.3)
     check(f"[{label}] 10 로그인 상태에서 경기관리 재진입 (추가 로그인 없음)", on(pg, 'pg-mgmt'))
     pg.click("#pg-mgmt button:has-text('점수 입력')"); time.sleep(0.5)
     # 8. 점수 입력 (+ 버튼) 후 홈으로: 저장 대기 중인 입력도 저장되어야 한다
@@ -44,7 +44,7 @@ def flow(pg, label, vw):
     stored = pg.evaluate(f"(() => {{ const m = S.matches[Object.keys(S.matches)[0]]; return m && m.sd && m.sd[{pname!r}] ? m.sd[{pname!r}][0] : null; }})()")
     check(f"[{label}] 9 홈 이동 시 점수 저장됨", str(stored) == val, f"stored={stored} shown={val}")
     # 11. 다시 경기 진입: 기존 점수 유지
-    pg.click("#tab-mgmt"); time.sleep(0.3)
+    pg.click("#pg-home .svc:has-text('경기 관리')"); time.sleep(0.3)
     pg.click("#pg-mgmt button:has-text('점수 입력')"); time.sleep(0.5)
     again = pg.inner_text("#score-focus .sf-row >> nth=0 >> .sf-num").split("타")[0].strip()
     check(f"[{label}] 11 재진입 후 기존 점수 유지", again == val, f"{again} vs {val}")
