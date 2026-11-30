@@ -729,6 +729,34 @@ body.no-scroll{overflow:hidden}
 .mk-status--brand p{color:#E8EDF3}
 .mk-showroom-brand{background:var(--g2);color:#fff;border-radius:20px;padding:22px;display:grid;gap:8px}
 .mk-showroom-brand p{margin:0;color:#E8EDF3}
+/* ── 3.1 홈 편집형 구성: 카드·아이콘·대문자 라벨을 줄이고 텍스트와 여백으로 위계를 만든다 ── */
+#pg-home .hub-h1{word-break:keep-all;font-size:clamp(26px,6.9vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:var(--tx)}
+#pg-home .home-hero p{font-size:18px;color:var(--tx2);margin-top:10px;line-height:1.6}
+#pg-home .first-visit{background:transparent;border:1px solid var(--bd);border-radius:0;box-shadow:none}
+#pg-home .svc-grid{display:block;padding:8px 20px 0}
+#pg-home .svc{display:block;width:100%;min-height:0;padding:20px 0 20px 16px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;box-shadow:none;border-left:4px solid transparent}
+#pg-home .svc-ico{display:none}
+#pg-home .svc-t{display:block;font-size:20px;font-weight:800;color:var(--tx)}
+#pg-home .svc-d{display:block;font-size:16px;color:var(--tx2);margin-top:4px}
+#pg-home .svc-market{border-left-color:var(--o3)}
+#pg-home .svc-venue{border-left-color:var(--b2)}
+#pg-home .svc-meet{border-left-color:var(--pu)}
+#pg-home .svc-mgmt{border-left-color:var(--gold3)}
+#pg-home .svc-mgmt .hub-lock{font-size:14px;font-weight:700;color:var(--gold)}
+#pg-home .home-sec{padding:28px 20px 0}
+#pg-home .home-sec-hd h2{font-size:22px;font-weight:800;color:var(--tx)}
+#pg-home .home-row .svc-ico{display:none}
+#pg-home .home-row{border-bottom:1px solid var(--bd);border-radius:0;padding:18px 0;background:transparent;box-shadow:none}
+#pg-home .home-row-t b{font-size:18px;font-weight:800}
+#pg-home .mk-home .mk-banner{border-radius:0;padding:26px 22px;background:var(--g2)}
+#pg-home .mk-banner-k{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;opacity:1;color:#D7DEE8}
+#pg-home .mk-banner-t{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+#pg-home .mk-banner-s{background:none;padding:0;margin-top:10px;font-size:16px;font-weight:600;color:#D7DEE8}
+#pg-home .mk-quick{grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--bd)}
+#pg-home .mk-quick-b{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;justify-content:flex-start;text-align:left;padding:14px 4px;min-height:52px}
+#pg-home .mk-quick-b:nth-child(odd){border-right:1px solid var(--bd)}
+.hub-footer{padding:36px 20px 120px;border-top:1px solid var(--bd);color:var(--tx2);font-size:15px;line-height:1.7;display:grid;gap:6px}
+.hub-footer b{color:var(--tx);font-size:16px}
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -975,6 +1003,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </section>
 
  <section id="hub-member" class="hub-member-wrap" aria-live="polite"></section>
+ <footer class="hub-footer"><b>PARKDA</b><span>운영 사업자 류(Ryu)</span><span>사업자등록 세부 정보와 연락처는 확정 후 게시합니다.</span></footer>
  <input type="hidden" id="join-code">
 </div>
 
