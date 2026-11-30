@@ -88,8 +88,8 @@ def main():
             pg.goto(BASE); time.sleep(0.6)
             check("비회원 첫 화면은 홈(로그인 강제 없음)", pg.evaluate("document.getElementById('pg-home').classList.contains('on')"))
             titles = pg.eval_on_selector_all(".svc-grid .svc .svc-t", "els => els.map(e => e.textContent.trim())")
-            expected = ["구장 찾기", "함께 치기", "대회 정보", "경기 관리"]
-            check("핵심 서비스 4개 순서 (구장→함께→대회→경기관리)", titles == expected, " / ".join(titles))
+            expected = ["용품마켓", "구장찾기", "함께치기", "경기관리"]
+            check("핵심 서비스 4개 순서 (용품마켓→구장찾기→함께치기→경기관리)", titles == expected, " / ".join(titles))
             check("하단 메뉴 5개 (홈·용품·구장·모임·MY)", pg.eval_on_selector_all("#tabbar .tab-lbl", "els => els.map(e => e.textContent.trim())") == ["홈", "용품", "구장", "모임", "MY"])
             check("상단 지역 선택·통합검색 존재", pg.locator("#hub-q").count() == 1 and pg.locator("#hub-region").count() == 1)
             check("지역 선택 목록 채워짐", pg.locator("#hub-region option").count() >= 18, f"options={pg.locator('#hub-region option').count()}")
@@ -98,7 +98,7 @@ def main():
             check("로고 이미지 포함", pg.locator(".hub-logo").count() == 1)
 
             # ── B. 비회원: 회원 전용 기능은 로그인으로 안내 ──
-            pg.click(".svc:has-text('경기 관리')")
+            pg.click(".svc:has-text('경기관리')")
             time.sleep(0.2)
             check("비회원: 경기관리 클릭 시 로그인 화면", pg.evaluate("document.getElementById('pg-login').classList.contains('on')"))
             pg.evaluate("go('pg-home')")
@@ -162,7 +162,7 @@ def main():
             pg.click("button[onclick='doLogin()']"); time.sleep(0.6)
             check("로그인 후 홈 회원 영역 표시", "가상관리" in pg.inner_text("#hub-member"))
             check("로그인 후 상단 링크가 '내 경기'로 바뀜", "내 경기" in pg.evaluate("document.getElementById('hub-auth').innerHTML"))
-            pg.click(".svc:has-text('경기 관리')"); time.sleep(0.3)
+            pg.click(".svc:has-text('경기관리')"); time.sleep(0.3)
             check("회원: 경기관리 페이지 진입", pg.evaluate("document.getElementById('pg-mgmt').classList.contains('on')"))
             pg.click("button.hub-act-big >> nth=0"); time.sleep(0.3)
             check("회원: 새 경기 만들기 화면 진입 (기존 기능)", pg.evaluate("document.getElementById('pg-create').classList.contains('on')"))

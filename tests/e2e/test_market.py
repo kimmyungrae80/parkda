@@ -20,9 +20,9 @@ def run(pg, label, vw):
     check(f"[{label}] 하단 메뉴 홈/용품/구장/모임/MY", tabs == ['홈', '용품', '구장', '모임', 'MY'], str(tabs))
     check(f"[{label}] 경기 탭은 하단 메뉴에서 제거 (홈·MY 로 접근)", pg.locator("#tab-mgmt").count() == 0)
     check(f"[{label}] 홈에 PARKDA MARKET 배너", pg.locator("#pg-home .mk-banner").count() == 1)
-    check(f"[{label}] 홈 경기 관리 카드 유지", pg.locator("#pg-home .svc:has-text('경기 관리')").count() == 1)
+    check(f"[{label}] 홈 경기 관리 카드 유지", pg.locator("#pg-home .svc:has-text('경기관리')").count() == 1)
 
-    pg.click("#pg-home .svc:has-text('경기 관리')"); time.sleep(0.3)
+    pg.click("#pg-home .svc:has-text('경기관리')"); time.sleep(0.3)
     check(f"[{label}] 비회원 경기 관리 → 로그인 화면", on(pg, 'pg-login'))
 
     pg.evaluate("go('pg-home')"); time.sleep(0.3)
