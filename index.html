@@ -861,6 +861,10 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
  .dafun-hero .dafun-photo-slot{min-height:200px;}
  .dafun-actions .dafun-primary,.dafun-actions .dafun-ghost{flex:1 1 100%;}
 }
+/* ── 최종 정렬: 홈 모든 섹션을 980px 가운데 정렬로 통일 ── */
+#pg-home .home-sec,#pg-home .first-visit,#pg-home .hub-member-wrap>*,#pg-home .home-top-row {max-width:980px!important;margin-left:auto!important;margin-right:auto!important;width:auto!important;box-sizing:border-box;}
+#pg-home .home-sec {padding-left:24px!important;padding-right:24px!important;}
+#pg-home .home-sec:nth-of-type(even) {max-width:980px!important;}
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -902,6 +906,13 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 .adm-card b{display:block;font-size:30px;font-weight:800;color:#171b26;line-height:1.2}
 .adm-card span{font-size:15px;font-weight:700;color:#475467}
 @media (max-width:390px){.sf-num{font-size:52px;min-width:80px}.sf-btn{font-size:32px}}
+/* ── 정렬·모서리 최종 통일: 서비스·목록·섹션 모두 980px 가운데, 카드 20px ── */
+#pg-home .svc-grid {max-width:980px!important;margin:0 auto 70px!important;padding:0 24px!important;box-sizing:border-box;}
+#pg-home .svc {border-radius:20px!important;}
+#pg-home .home-row {border:1px solid var(--pd-divider)!important;border-radius:20px!important;padding:18px 20px!important;margin-bottom:10px;background:#fff!important;}
+#pg-home .home-list {border:0!important;padding:0!important;}
+#pg-home .home-row:hover {background:#fbfdfc!important;}
+@media(max-width:560px){#pg-home .svc-grid{padding:0 18px!important}}
 </style>
 </head>
 <body>
