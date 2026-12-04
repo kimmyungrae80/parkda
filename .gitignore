@@ -20,3 +20,4 @@ data/imports/kpga7330/*/
 data/imports/kpga7330/*.json
 
 .env*
+public/

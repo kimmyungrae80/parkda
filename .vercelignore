@@ -9,6 +9,7 @@ docs
 db
 .env*
 preview
+public
 data/raw
 data/processed
 tools/community-admin.cjs
