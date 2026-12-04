@@ -823,6 +823,44 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
 @media(max-width:560px){#pg-home .home-top-row{min-height:62px}#pg-home .home-hero{padding:60px 20px 50px!important}#pg-home .home-hero .hub-h1{font-size:clamp(35px,9vw,46px)!important}#pg-home .pd-editorial-actions button{font-size:16px}#pg-home .pd-editorial-service-heading{padding-top:56px}#pg-home .svc-grid{gap:10px!important;padding:0 16px!important;margin-bottom:38px!important}#pg-home .svc{padding:17px 14px!important;min-height:149px}#pg-home .svc .svc-t{font-size:18px!important}#pg-home .svc .svc-d{font-size:13px!important}#pg-home .home-sec{padding:64px 18px!important}#pg-home .home-sec:nth-of-type(even){padding-left:18px!important;padding-right:18px!important}#pg-home .home-sec-hd h2{font-size:31px!important}}
 @media(prefers-reduced-motion:reduce){#pg-home .svc{transition:none!important;}}
 
+
+/* ── 다펀컴퍼니 영역: 딥 퍼플 + 따뜻한 화이트, 옐로그린은 버튼·작은 강조만 ── */
+.dafun-top-btn{border:1px solid #3b1f5c;background:#fff;color:#3b1f5c;border-radius:980px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;}
+.dafun-home,.dafun-page{--dafun-ink:#2a1640;--dafun-purple:#3b1f5c;--dafun-warm:#faf6f0;--dafun-lime:#c6e04a;--dafun-muted:#5e5470;}
+.dafun-home{background:var(--dafun-warm)!important;border-radius:0;}
+.dafun-home h2,.dafun-page h1,.dafun-page h2{color:var(--dafun-ink);letter-spacing:-.04em;font-weight:780;line-height:1.2;margin:0;}
+.dafun-kicker{margin:0 0 10px;color:var(--dafun-purple);font-size:14px;font-weight:700;letter-spacing:.02em;}
+.dafun-home h2{font-size:clamp(30px,4.4vw,52px);}
+.dafun-lead{margin:16px 0 0;color:var(--dafun-muted);font-size:clamp(16px,1.8vw,20px);}
+.dafun-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+.dafun-primary{background:var(--dafun-lime);color:var(--dafun-ink);border:0;border-radius:980px;padding:13px 22px;font-weight:700;font-size:16px;min-height:48px;cursor:pointer;}
+.dafun-primary:hover{filter:brightness(.96);}
+.dafun-ghost{background:transparent;color:var(--dafun-purple);border:1.5px solid var(--dafun-purple);border-radius:980px;padding:12px 20px;font-weight:700;font-size:16px;min-height:48px;cursor:pointer;}
+.dafun-link{background:none;border:0;padding:0;color:var(--dafun-purple);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;}
+.dafun-page{background:#fff;}
+.dafun-page .hub-pad{max-width:1100px;margin:0 auto;}
+.dafun-hero{padding:44px 4px 28px;text-align:left;}
+.dafun-hero h1{font-size:clamp(36px,6vw,72px);}
+.dafun-hero p:not(.dafun-kicker){color:var(--dafun-muted);font-size:clamp(17px,2vw,22px);margin:14px 0 0;}
+.dafun-photo-slot{display:flex;align-items:center;justify-content:center;min-height:240px;border-radius:24px;background:linear-gradient(135deg,#e7dcf2 0%,#f4eefa 55%,#faf6f0 100%);color:var(--dafun-purple);font-weight:700;font-size:16px;text-align:center;padding:24px;}
+.dafun-hero .dafun-photo-slot{min-height:300px;margin-top:24px;}
+.dafun-biz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(48px,7vw,96px) 0;border-top:1px solid #ece6f2;}
+.dafun-biz-festival .dafun-photo-slot{order:-1;}
+.dafun-biz-shop .dafun-photo-slot{order:-1;}
+.dafun-biz h2{font-size:clamp(30px,4vw,46px);}
+.dafun-biz p{color:var(--dafun-muted);font-size:17px;line-height:1.6;margin:14px 0 0;}
+.dafun-biz .dafun-note{font-size:15px;color:#6b6178;}
+.dafun-biz .dafun-primary,.dafun-biz .dafun-ghost{margin-top:24px;}
+.dafun-biz .dafun-actions{margin-top:24px;}
+.dafun-biz-text .dafun-primary{box-shadow:none;}
+.dafun-source{margin:24px 0 80px;color:#6b6178;font-size:14px;border-top:1px solid #ece6f2;padding-top:20px;}
+@media(max-width:760px){
+ .dafun-biz{grid-template-columns:1fr;gap:20px;padding:44px 0;}
+ .dafun-biz .dafun-photo-slot,.dafun-biz-festival .dafun-photo-slot,.dafun-biz-shop .dafun-photo-slot{order:0;min-height:180px;}
+ .dafun-hero{padding:28px 0 16px;}
+ .dafun-hero .dafun-photo-slot{min-height:200px;}
+ .dafun-actions .dafun-primary,.dafun-actions .dafun-ghost{flex:1 1 100%;}
+}
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -993,7 +1031,8 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <a class="hub-brand" href="#" onclick="go('pg-home');return false" aria-label="PARKDA 2.0 홈"><img class="hub-logo" src="assets/parkda-logo.png" width="399" height="371" alt="PARKDA 홈으로"></a>
  <label class="hub-sr" for="hub-region">지역 선택</label>
  <select id="hub-region" class="home-region" aria-label="지역 선택"></select>
- <button class="help-text-btn" type="button" onclick="go('pg-guide')">사용방법</button>
+ <button class="dafun-top-btn" type="button" onclick="go('pg-dafun')">다펀컴퍼니</button>
+<button class="help-text-btn" type="button" onclick="go('pg-guide')">사용방법</button>
 <button class="icon-btn" type="button" onclick="go('pg-my')" aria-label="알림 (아직 알림이 없어요)"><svg aria-hidden="true"><use href="#i-bell"/></svg></button>
  <span id="hub-auth" hidden></span>
  </div>
@@ -1029,7 +1068,16 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  </nav>
 
- <section class="home-sec" aria-labelledby="sec-venue">
+ <section class="home-sec dafun-home" aria-labelledby="sec-dafun">
+ <p class="dafun-kicker">다펀컴퍼니</p>
+ <h2 id="sec-dafun">또 다른 나를 만난다.</h2>
+ <p class="dafun-lead">파크골프에서 시작하는 여행, 축제, 배움과 즐길 거리.</p>
+ <div class="dafun-actions">
+  <button type="button" class="dafun-primary" onclick="go('pg-dafun')">다펀 사업 둘러보기</button>
+  <button type="button" class="dafun-ghost" onclick="dafunInquiry('협업')">대회·여행 협업 문의</button>
+ </div>
+</section>
+<section class="home-sec" aria-labelledby="sec-venue">
  <div class="home-sec-hd"><h2 id="sec-venue">새로운 구장을 만나보세요.</h2><button class="home-more" type="button" onclick="go('pg-venues')">더 보기</button></div>
  <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
  </section>
@@ -1332,6 +1380,72 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </div>
 </div>
 
+<div class="pg hub dafun-page" id="pg-dafun">
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>다펀컴퍼니</h2></div>
+ <div class="hub-pad">
+ <header class="dafun-hero">
+  <p class="dafun-kicker">다펀컴퍼니</p>
+  <h1>또 다른 나를 만난다.</h1>
+  <p>파크골프에서 시작하는 여행, 축제, 배움과 즐길 거리.</p>
+  <div class="dafun-photo-slot" role="img" aria-label="현장 사진 준비 중">현장 사진 준비 중</div>
+ </header>
+
+ <article class="dafun-biz dafun-biz-travel">
+  <div class="dafun-biz-text">
+   <h2>여행</h2>
+   <p>스포츠 여행과 캠프, 파크골프 단체 여행, 시니어 수학여행.</p>
+   <p class="dafun-note">여행지 소개(아티타야·보르네오·치앙마이·홋카이도)는 공개 가능한 사업 자료를 확인한 뒤 게시합니다.</p>
+   <button type="button" class="dafun-primary" onclick="dafunInquiry('여행')">여행·단체 문의</button>
+  </div>
+  <div class="dafun-photo-slot" role="img" aria-label="여행 사진 준비 중">여행 사진 준비 중</div>
+ </article>
+
+ <article class="dafun-biz dafun-biz-festival">
+  <div class="dafun-biz-text">
+   <h2>축제</h2>
+   <p>파크골프 대회, 문화 페스티벌, 공연·체험, 지자체·협회 공동기획.</p>
+   <p class="dafun-note">다펀 기획 행사는 다펀컴퍼니 주최입니다. 파크다 대회 정보는 <button type="button" class="dafun-link" onclick="go('pg-tournaments')">여기서 보기</button></p>
+   <button type="button" class="dafun-primary" onclick="dafunInquiry('축제')">대회·축제 협업 문의</button>
+  </div>
+  <div class="dafun-photo-slot" role="img" aria-label="축제 사진 준비 중">축제 사진 준비 중</div>
+ </article>
+
+ <article class="dafun-biz dafun-biz-edu">
+  <div class="dafun-biz-text">
+   <h2>교육</h2>
+   <p>시니어 스쿨, 파크골프 입문, 문화·교육 프로그램.</p>
+   <p class="dafun-note">일정과 가격은 준비되는 대로 공지합니다. 현재 <strong>준비 중</strong>입니다.</p>
+   <button type="button" class="dafun-primary" onclick="dafunInquiry('교육')">교육 프로그램 문의</button>
+  </div>
+  <div class="dafun-photo-slot" role="img" aria-label="교육 사진 준비 중">교육 사진 준비 중</div>
+ </article>
+
+ <article class="dafun-biz dafun-biz-media">
+  <div class="dafun-biz-text">
+   <h2>미디어</h2>
+   <p>파크골프 유튜브 생중계, 하이라이트, 선수 인터뷰, 행사 영상 제작.</p>
+   <p class="dafun-note">공개된 영상은 바로 볼 수 있습니다. 경기 타수·순위 연동 중계는 구현 상태에 맞춰 안내합니다.</p>
+   <div class="dafun-actions">
+    <button type="button" class="dafun-ghost" onclick="go('pg-video')">공개 영상 보기</button>
+    <button type="button" class="dafun-primary" onclick="dafunInquiry('미디어')">방송·영상 제작 문의</button>
+   </div>
+  </div>
+  <div class="dafun-photo-slot" role="img" aria-label="미디어 사진 준비 중">미디어 사진 준비 중</div>
+ </article>
+
+ <article class="dafun-biz dafun-biz-shop">
+  <div class="dafun-biz-text">
+   <h2>쇼핑</h2>
+   <p>파크골프·스포츠·여행용품. 파크다 용품마켓에서 함께 보실 수 있습니다.</p>
+   <p class="dafun-note">다펀 상품은 판매처와 판매 상태가 확인된 경우에만 표시합니다. 현재 <strong>준비 중</strong>입니다.</p>
+   <button type="button" class="dafun-ghost" onclick="go('pg-market')">용품마켓 보기</button>
+  </div>
+  <div class="dafun-photo-slot" role="img" aria-label="쇼핑 사진 준비 중">쇼핑 사진 준비 중</div>
+ </article>
+
+ <p class="dafun-source">출처 구분: 파크다 대회 정보는 파크다가 정리한 목록이고, 다펀 기획 행사는 다펀컴퍼니가 주최합니다.</p>
+ </div>
+</div>
 <div class="pg hub" id="pg-video">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>파크골프 유튜브</h2></div>
  <div class="hub-pad">
@@ -3512,7 +3626,7 @@ const TAB_MAP = { 'pg-home':'home','pg-market':'market','pg-product':'market','p
   'pg-mgmt':'mgmt','pg-create':'mgmt','pg-groups':'mgmt','pg-score':'mgmt','pg-result':'mgmt','pg-matches':'mgmt','pg-ranking':'mgmt','pg-matching':'mgmt',
   'pg-my':'my','pg-login':'my','pg-tournaments':'home','pg-video':'home','pg-food':'home' };
 
-const HUB_PAGES = ['pg-home','pg-market','pg-product','pg-showroom','pg-tradein','pg-market-admin','pg-venues','pg-course','pg-tournaments','pg-mgmt','pg-video','pg-food','pg-club','pg-together','pg-clubs','pg-console','pg-my'];
+const HUB_PAGES = ['pg-dafun','pg-home','pg-market','pg-product','pg-showroom','pg-tradein','pg-market-admin','pg-venues','pg-course','pg-tournaments','pg-mgmt','pg-video','pg-food','pg-club','pg-together','pg-clubs','pg-console','pg-my'];
 function go(id, opts) {
   opts = opts || {};
   if (id === 'pg-matches') id = 'pg-mgmt';  // 경기 목록은 경기관리 허브로 통합
@@ -5217,6 +5331,10 @@ function copyShare(){const t=document.getElementById('share-box').textContent;na
 function fbCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
 function V(id){return document.getElementById(id)?.value||'';}
 function QV(sel){return document.querySelector(sel)?.value||'';}
+function dafunInquiry(kind) {
+  // 공식 문의 채널이 확정되기 전까지는 연결하지 않고 안내만 표시한다
+  toast('다펀컴퍼니 ' + kind + ' 문의 채널은 준비 중이에요');
+}
 function toast(msg){const el=document.getElementById('toast');el.textContent=String(msg).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u274C\uFE0F\u200D]/gu,'').trim();el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2700);}
 
 init();
