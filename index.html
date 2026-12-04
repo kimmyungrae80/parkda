@@ -813,7 +813,7 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
 #pg-home .pd-editorial-actions button,#pg-home .home-more,#pg-home .mk-quick-b {color:var(--pd-green)!important;}
 #pg-home .svc .svc-ico {background:linear-gradient(135deg,#e3f1e8,#f4faf6)!important;color:var(--pd-green)!important;}
 #pg-home .svc .svc-d {color:#5f6b64!important;}
-#pg-home .home-sec:nth-of-type(even) {background:#f8fbf9!important;}
+#pg-home .home-sec:nth-of-type(even) {background:transparent!important;max-width:980px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-shadow:0 0 0 100vmax #f7f6f2!important;clip-path:inset(0 -100vmax);}
 #pg-home .home-empty {background:var(--pd-green-soft)!important;color:#5f6b64!important;}
 #pg-home .mk-banner {background:linear-gradient(135deg,#e6f3eb,#f5faf7)!important;border:0!important;}
 #pg-home .mk-banner .mk-banner-k {color:var(--pd-green)!important;}
@@ -1092,7 +1092,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <ul class="home-list">
  <li><button class="home-row" type="button" onclick="go('pg-tournaments')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="home-row-t"><b>다가오는 대회</b><span>지난 대회와 공식 자료</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row" type="button" onclick="go('pg-video')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="home-row-t"><b>파크골프 영상</b><span>대회·레슨·장비 영상</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-food')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row" type="button" onclick="homeFood()"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row home-club" type="button" onclick="go('pg-club')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="home-row-t"><b>Club Pro 안내</b><span>회원·출석·회비를 한곳에서 (준비 중)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row" type="button" onclick="go('pg-clubs')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>동호회</b><span>가입 신청, 공지, 정기모임 (데모)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  </ul>
@@ -3331,6 +3331,13 @@ async function renderHomeSections() {
   box.innerHTML = meets.length
     ? meets.map(m => `<li><button class="home-row" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>${escHtml(m.title)}</b><span>${escHtml(m.date)} ${escHtml(m.time)} · ${escHtml(m.venueName)} · ${PD_MEET.activeCount(m)}/${m.capacity}명</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>`).join('')
     : '<li class="home-empty">모집 중인 모임이 없어요. 함께 치기에서 모임을 만들어 보세요.</li>';
+}
+async function homeFood() {
+  const hr = document.getElementById('hub-region');
+  const region = hr ? hr.value : '';
+  const courses = (await getCourses()).filter(c => c.name && c.map_visible && c.latitude != null && c.longitude != null && (!region || c.region === region));
+  if (!courses.length) { toast('위치가 확인된 구장이 없어요. 구장 찾기에서 골라 주세요'); go('pg-venues'); return; }
+  location.hash = '#/course/' + courses[0].id;   // 구장 상세 화면에 주변 맛집이 함께 나와요
 }
 function renderMy() {
   const box = document.getElementById('my-body');
