@@ -1,0 +1,56 @@
+[
+  {
+    "file": "bangkok-course.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/artitaya/summary/1.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=RXR2HJSY",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "190a365527e2430544b52ad3d723a2b30e32ea980e7b859566a47f09d37da0f1"
+  },
+  {
+    "file": "bangkok-sunset.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/artitaya/summary/2.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=RXR2HJSY",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "c22889ed6d7fef5bb4c3f3c4177bda4aec5d50d42ea75f738695f6108c4f8173"
+  },
+  {
+    "file": "chiang-mai-course.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/chiang/summary/3.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=SKI92HYQ",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "d98b451b06cad70784279d7f3f024201d00e08cc6abb85e586b54b66f0cdc6cf"
+  },
+  {
+    "file": "chiang-mai-fairway.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/chiang/summary/8.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=SKI92HYQ",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "39d3c08f4192535e2ef16ad47a17f2dfed03162e576da27add7aa1eafbfd460a"
+  },
+  {
+    "file": "borneo-course.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/borneo/summary/1.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=DSO89IMN",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "ccf375270222c69dc3d5c42dd1eaa6d35e2c848ef9450203932dd9c8ae580a25"
+  },
+  {
+    "file": "hokkaido-course.jpg",
+    "source_image": "https://www.artitaya.com/images/contents/hk/summary/1.jpg",
+    "source_page": "https://www.artitaya.com/sub.php?code=hkIntroduction",
+    "checked_date": "2026-12-05",
+    "owner": "아티타야 / 원저작권자",
+    "usage": "사용자의 다펀컴퍼니 제휴 소개 사진 게재 요청",
+    "sha256": "407bd8ca7f3068e08adb4c41815b2a84d172912f37506278d848217658b7d038"
+  }
+]
