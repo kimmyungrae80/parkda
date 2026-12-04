@@ -5,3 +5,6 @@ tests
 supabase
 docs
 .git
+
+db
+.env*

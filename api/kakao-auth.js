@@ -4,6 +4,7 @@ const ALLOWED_REDIRECTS = new Set([
   'https://www.parkda.co.kr/',
   'https://parkda.co.kr/',
 ]);
+const community = require('../lib/server/community');
 
 function send(res, status, body) {
   res.statusCode = status;
@@ -12,21 +13,21 @@ function send(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-async function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  let raw = '';
-  for await (const chunk of req) raw += chunk;
-  try { return JSON.parse(raw || '{}'); } catch (e) { return null; }
-}
 
 module.exports = async function handler(req, res) {
+  const started = performance.now();
+  const { metric } = require('@vercel/functions');
+  res.on('finish', () => { metric('community.auth_requests', 1, { outcome: res.statusCode < 400 ? 'ok' : 'error' }); metric('community.auth_duration_ms', performance.now()-started); });
   if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
+  if (!community.sameOrigin(req)) return send(res, 403, { error: 'invalid_origin' });
   const key = process.env.KAKAO_REST_KEY;
-  if (!key) return send(res, 503, { error: 'not_configured' });
+  if (!key || !process.env.COMMUNITY_SESSION_SECRET) return send(res, 503, { error: 'not_configured' });
 
-  const body = await readBody(req);
+  const body = await community.body(req).catch(() => null);
   const code = body && typeof body.code === 'string' ? body.code : '';
   const redirectUri = body && typeof body.redirect_uri === 'string' ? body.redirect_uri : '';
+  const [state, signature] = community.cookie(req, '__Host-parkda_oauth').split('.');
+  if (!state || !community.equal(signature, community.sign(state)) || !community.equal(state, body?.state)) return send(res, 403, { error: 'invalid_state' });
   if (!code || code.length > 300 || !ALLOWED_REDIRECTS.has(redirectUri)) {
     return send(res, 400, { error: 'invalid_request' });
   }
@@ -56,6 +57,8 @@ module.exports = async function handler(req, res) {
     const me = await meRes.json();
     const nickname = (me.kakao_account && me.kakao_account.profile && me.kakao_account.profile.nickname)
       || (me.properties && me.properties.nickname) || '카카오사용자';
+    if (!/^\d+$/.test(String(me.id))) return send(res, 502, { error: 'invalid_user' });
+    community.setSession(res, 'kakao:' + me.id, String(nickname).slice(0, 80));
     return send(res, 200, { id: String(me.id), nickname });
   } catch (e) {
     return send(res, 502, { error: 'upstream_error' });
