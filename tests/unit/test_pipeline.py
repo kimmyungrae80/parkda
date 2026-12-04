@@ -44,14 +44,14 @@ pub = json.loads((ROOT / "data/verified/courses.json").read_text(encoding="utf-8
 ids = [r["id"] for r in pub]
 check("공개 목록: id 중복 없음", len(ids) == len(set(ids)))
 check("공개 목록: 모든 구장에 출처 URL", all(r["source_url"] and r["source_url"].startswith("http") for r in pub))
-check("공개 목록: 공식 출처만 (공공데이터·공식 페이지)", all(s["source_type"] in ("public", "official_page") for r in pub for s in r["sources"]))
-check("공개 목록: 허용된 검증 상태만", all(r["verification_status"] in ("official_dataset", "official_page_checked") for r in pub))
+check("공개 목록: 허용된 공개 출처 및 검토된 보도", all(s["source_type"] in ("public", "official_page", "public_evidence") for r in pub for s in r["sources"]))
+check("공개 목록: 허용된 검증 상태만", all(r["verification_status"] in ("official_dataset", "official_page_checked", "public_report_checked") for r in pub))
 check("공개 목록: 저장소 Excel 출처 흔적 없음", "parkda.v2" not in json.dumps(pub, ensure_ascii=False))
 check("공개 목록: 테스트 이름 없음", not any(common.TEST_PATTERN.search(r["name"]) for r in pub))
 check("공개 목록: 좌표 출처가 표시된 항목은 OSM 출처 표기 포함",
       all(r.get("coordinate_note") for r in pub if r.get("coordinate_source") == "osm_nominatim"))
 check("공개 목록: 좌표가 있으면 출처 표시", all(r.get("coordinate_source") for r in pub if r["latitude"] is not None))
-check("공개 목록: 공식 확인 구장 2곳 (부산 대저·화명)", sum(1 for r in pub if r["verification_status"] == "official_page_checked") == 2)
+check("공개 목록: 기존 공식 확인 구장 보존 (부산 대저·화명)", all(any(r["id"] == ident and r["verification_status"] == "official_page_checked" for r in pub) for ident in ("pg-8d8925200101", "pg-b93491a32fbd")))
 tours = json.loads((ROOT / "data/verified/tournaments.json").read_text(encoding="utf-8"))
 check("대회: 모든 항목에 출처와 라이선스", all(t["source_url"] and t["source_license"] for t in tours))
 check("대회: 개최일 기록 있음", all(t["date_start"] for t in tours))

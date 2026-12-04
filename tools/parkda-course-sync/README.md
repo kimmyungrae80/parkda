@@ -56,3 +56,7 @@ B도 별도 배치에서 같은 순서로 실행한다. A 승인 반영 후 `/ap
 `npm run test:course-sync` — Python 정규화/매칭, Node API, 실제 PostgreSQL 엔진(PGlite) migration·RPC·RLS·승인·rollback 검증. 테스트는 합성 fixture만 사용하며 운영 DB에 연결하지 않는다.
 
 한계: 사용자 후속 지시에 따라 연결된 브라우저에서 공개 DOM 전체 순회를 실행해 A 575건/B 88건을 수집했다. 별도 Node collector 실행 자체는 미검증이며, 실제 카드·인증 컬럼 형식에 맞춰 파서를 보정했다. 페이지 구조가 바뀌면 count mismatch로 중단한다. checkpoint 파일을 남겨 페이지 단위 재개하며, 중단 기간 중 목록이 변경되었다면 checkpoint를 새 경로로 다시 시작한다. source A의 단순 지도 마커 선택에는 고유 상세 URL/ID가 공개되지 않아 synthetic key로 명시한다. 인증일은 인증번호의 연도에서 추측하지 않는다.
+
+## 현재 정적 서비스 데이터 반영
+
+실제 서비스가 정적 JSON을 사용하는 환경에서는 운영자 명시 승인 후 `python3 tools/parkda-course-sync/publish-static.py --execute --approval-note '사용자 승인 기록'`으로 검증된 항목을 통합할 수 있다. 원본 381개 ID 및 값이 있는 필드를 보존하며 모호한 항목을 보류한다. source C에서 별도 증거로 확인한 운영 변경만 명시적으로 갱신한다. 백업 및 적용 해시/승인 이력을 남기고 같은 입력을 다시 실행해도 중복 추가하지 않는다. 이 경로는 Supabase 서비스 역할 키를 사용하지 않는다. 승인되지 않은 정기 수집에서 실행하지 않는다.
