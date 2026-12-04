@@ -25,6 +25,16 @@ module.exports=wrap('public',async(req,res)=>{
     }
     sync='connected';
   }
+  if(process.env.DATABASE_URL) {
+    try {
+      const rows=await require('../lib/server/community').db().query('SELECT course_id,published_data AS data,updated_at FROM community_course_details WHERE updated_at IS NOT NULL');
+      for(const row of rows) {
+        const before=merged.get(row.course_id);if(!before)continue;
+        const addressChanged=row.data.address && row.data.address!==before.address;
+        merged.set(row.course_id,{...before,...row.data,community_updated_at:row.updated_at,...(addressChanged?{latitude:null,longitude:null,map_visible:false,coordinate_match:'unknown'}:{})});
+      }
+    } catch(e) { console.warn('community_catalogue_unavailable'); }
+  }
   return send(res,200,{courses:Array.from(merged.values()).map(present),sync});
 });
 module.exports.present=present;

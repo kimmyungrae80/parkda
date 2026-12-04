@@ -994,7 +994,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  #pg-home .help-text-btn{font-size:14px;padding:0 10px;}
 }
 @media(max-width:560px){
- #pg-home{display:flex;flex-direction:column;}
+ #pg-home.on{display:flex;flex-direction:column;}
  #pg-home>*{width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
  #pg-home>*{order:10;}
  #pg-home>.home-top{order:0;} #pg-home>.home-hero{order:1;} #pg-home>.home-search{order:2;}
@@ -1003,6 +1003,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 }
 @media(max-width:560px){#pg-home .home-sec,#pg-home .mk-home{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;}}
 </style>
+<link rel="stylesheet" href="assets/layout-refinements.css">
 </head>
 <body>
 <div id="app">
@@ -1298,7 +1299,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-showroom">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">PARKDA 대치 쇼룸</h2></div>
  <div class="hub-pad mk-page">
- <div class="mk-status mk-status--brand" role="status"><b>쇼룸 개설 준비 중이에요.</b><p>주소, 전화번호, 운영시간은 확정 후에 안내드려요. 확정되지 않은 정보는 적지 않았어요.</p></div>
+ <div class="mk-status mk-status--brand" role="status"><b>쇼룸 개설 준비 중이에요.</b><p>오픈 일정과 이용 안내는 이곳에 게시됩니다.</p></div>
  <section aria-labelledby="sr-1"><h2 class="hub-sub" id="sr-1">전시 상품</h2><p class="hub-note">전시 상품은 쇼룸 오픈 후 확인할 수 있어요.</p></section>
  <section aria-labelledby="sr-2"><h2 class="hub-sub" id="sr-2">방문 예약</h2><p class="hub-note">방문 예약은 쇼룸 오픈 후 받을 예정이에요. 지금은 예약이 되지 않아요.</p>
  <button class="hub-btn-big" type="button" disabled>방문 예약 (준비 중)</button></section>
@@ -1330,7 +1331,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <label class="mk-lbl">연락처 <span class="mk-req">필수</span><input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>
  <label class="mk-check"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다 (연락 목적, 접수 후 1년 보관)</label>
  <p class="mk-note" id="ti-msg" aria-live="polite"></p>
- <button class="hub-btn-big" id="ti-submit" type="submit" disabled>신청 접수 (서버 연결 후 사용)</button>
+ <button class="hub-btn-big" id="ti-submit" type="submit" disabled>신청 접수 준비 중</button>
  </form>
  </div>
 </div>
@@ -1338,7 +1339,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-market-admin">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-my')">‹ MY</button><h2 class="hub-h2">판매관 관리 (준비 중)</h2></div>
  <div class="hub-pad mk-page">
- <div class="mk-status" role="status"><b>관리자 화면은 서버 인증이 연결된 뒤 열려요.</b><p class="mk-note" id="ma-server-note"></p></div>
+ <div class="mk-status" role="status"><b>판매관 관리 준비 중</b><p class="mk-note" id="ma-server-note"></p></div>
  <h2 class="hub-sub">도착원가 계산기 (저장 안 함)</h2>
  <p class="hub-note">일본 매입가와 환율로 국내 도착원가와 예상 마진을 계산해요. 관세율은 품목 기준으로 확인한 값을 넣어 주세요.</p>
  <form class="mk-form" onsubmit="marketCalc(event)">
@@ -1385,7 +1386,6 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <input id="venue-q" class="hub-input" type="search" placeholder="구장 이름 (예: 한강)" autocomplete="off">
  <button class="hub-btn" type="submit">검색</button>
  </form>
- <p class="hub-note">구장 정보는 공식 자료로 확인한 내용입니다. 방문 전 운영 여부를 꼭 확인하세요.</p>
  <div class="hub-toggle" role="group" aria-label="보기 방식">
  <button id="venue-view-list" class="hub-tab on" onclick="setVenueView('list')">목록</button>
  <button id="venue-view-map" class="hub-tab" onclick="setVenueView('map')">지도</button>
@@ -1404,7 +1404,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-together">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>함께 치기</h2><button class="help-btn" type="button" onclick="openHelp('pg-together')">도움말</button></div>
  <div class="hub-pad">
- <p class="hub-msg hub-demo">데모 기능입니다. 모임은 이 기기에만 저장되고 운영 서버에 기록되지 않습니다. 전화번호는 공개되지 않습니다.</p>
+ <p class="hub-msg hub-demo">모임은 이 기기에 저장됩니다.</p>
  <div class="hub-toggle" role="tablist">
  <button id="tg-tab-list" class="hub-tab on" onclick="setTgTab('list')">모임 보기</button>
  <button id="tg-tab-create" class="hub-tab" onclick="setTgTab('create')">모임 만들기</button>
@@ -1418,12 +1418,12 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </div>
  <div id="tg-view-create" hidden>
  <form class="hub-box" onsubmit="createMeeting(event)">
- <label class="hub-check">모임 이름 <input id="tg-title" class="hub-input" maxlength="40" required></label>
- <label class="hub-check">구장 <select id="tg-venue" class="hub-input" required></select></label>
- <label class="hub-check">날짜 <input id="tg-date" class="hub-input" type="date" required></label>
- <label class="hub-check">시간 <input id="tg-time" class="hub-input" placeholder="예: 오전 8시"></label>
- <label class="hub-check">모집 인원 (2~4명) <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
- <label class="hub-check">메모 (선택) <input id="tg-memo" class="hub-input" maxlength="200"></label>
+ <label class="hub-field">모임 이름 <input id="tg-title" class="hub-input" maxlength="40" required></label>
+ <label class="hub-field">구장 <select id="tg-venue" class="hub-input" required></select></label>
+ <label class="hub-field">날짜 <input id="tg-date" class="hub-input" type="date" required></label>
+ <label class="hub-field">시간 <input id="tg-time" class="hub-input" placeholder="예: 오전 8시"></label>
+ <label class="hub-field">모집 인원 (2~4명) <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
+ <label class="hub-field">메모 (선택) <input id="tg-memo" class="hub-input" maxlength="200"></label>
  <button class="hub-btn-big" type="submit">모임 만들기</button>
  </form>
  </div>
@@ -1438,13 +1438,13 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-clubs">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>동호회</h2><button class="help-btn" type="button" onclick="openHelp('pg-clubs')">도움말</button></div>
  <div class="hub-pad">
- <p class="hub-msg hub-demo">데모 기능입니다. 동호회·가입 신청·공지는 이 기기에만 저장됩니다. 운영자 권한은 서버 인증 전까지 임시로 이 기기에서만 확인되며, 운영에 사용할 수 없습니다.</p>
+ <p class="hub-msg hub-demo">동호회 활동은 이 기기에 저장됩니다.</p>
  <div id="club-list" class="hub-list"></div>
  <form class="hub-box" onsubmit="createClub(event)">
  <h3 class="hub-sub">동호회 만들기</h3>
- <label class="hub-check">동호회 이름 <input id="club-name" class="hub-input" maxlength="40" required></label>
- <label class="hub-check">지역 <select id="club-region" class="hub-input" required></select></label>
- <label class="hub-check">소개 <input id="club-intro" class="hub-input" maxlength="200"></label>
+ <label class="hub-field">동호회 이름 <input id="club-name" class="hub-input" maxlength="40" required></label>
+ <label class="hub-field">지역 <select id="club-region" class="hub-input" required></select></label>
+ <label class="hub-field">소개 <input id="club-intro" class="hub-input" maxlength="200"></label>
  <button class="hub-btn-big" type="submit">동호회 만들기</button>
  </form>
  </div>
@@ -1453,7 +1453,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-tournaments">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>전국 파크골프 대회 정보</h2></div>
  <div class="hub-pad">
- <p class="hub-note">최근 확인·수정된 대회 정보부터 보여드려요. 일정과 참가 신청은 반드시 주최 측 공지에서 확인하세요.</p>
+ <p class="hub-note">최근 확인·수정된 대회 정보부터 보여드려요.</p>
  <div class="hub-box">
  <div class="hub-box-h"><h3>대회 · 뉴스 · 최신화 순</h3></div>
  <div id="news-body" class="hub-list"></div>
@@ -2194,7 +2194,12 @@ async function kakaoLogin() {
     return;
   }
   // 리다이렉트 방식: 인가 후 같은 주소로 돌아오면 kakaoHandleRedirect 가 code 를 처리한다.
-  Kakao.Auth.authorize({ redirectUri: location.origin + '/', prompt: 'select_account' });
+  try {
+    const r = await fetch('/api/community?action=login-state');
+    if (!r.ok) throw new Error('login_state');
+    const { state } = await r.json();
+    Kakao.Auth.authorize({ redirectUri: location.origin + '/', prompt: 'select_account', state });
+  } catch (e) { toast('카카오 로그인 연결을 다시 시도해 주세요'); }
 }
 
 function _showKakaoFallback(msg) {
@@ -2219,11 +2224,17 @@ async function kakaoHandleRedirect() {
     const r = await fetch('/api/kakao-auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: q.get('code'), redirect_uri: location.origin + '/' })
+      body: JSON.stringify({ code: q.get('code'), state: q.get('state'), redirect_uri: location.origin + '/' })
     });
     if (!r.ok) throw new Error('auth_' + r.status);
     const me = await r.json();
     applyKakaoProfile(me.id, me.nickname);
+    const returnHash = sessionStorage.getItem('pd_community_return');
+    if (returnHash && /^#\/course\/[\w-]+$/.test(returnHash)) {
+      sessionStorage.removeItem('pd_community_return');
+      history.replaceState(null, '', returnHash);
+      await openCourseFromHash();
+    }
   } catch (e) {
     toast('카카오 로그인에 실패했어요. 다시 시도해 주세요');
   }
@@ -2351,10 +2362,10 @@ async function init() {
 
 /* ══ 공개 페이지 (P3): 공식 출처 구장 데이터 · 상세 페이지 · 지도 · 주변 검색 · 즐겨찾기 ══ */
 const REGIONS = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
-const PENDING = '정보 확인 중';
+const PENDING = '미등록';
 const STATUS_LABEL = {
   official_page_checked: '공식 페이지 직접 확인',
-  official_dataset: '공공데이터 기준 (현장 확인 전)',
+  official_dataset: '공공데이터',
   public_report_checked: '공개 보도 교차 확인',
 };
 let _courses = null, _tournaments = null, _leafletReady = null;
@@ -2497,7 +2508,7 @@ async function filterVenues() {
     (!favOnly || fav.includes(c.id)) &&
     words.every(w => ((c.name || '') + ' ' + (c.address || '') + ' ' + (c.city || '') + ' ' + (c.region || '')).toLowerCase().includes(w)));
   const withCoord = _shown.filter(c => c.map_visible).length;
-  const summary = `<p class="hub-note">검색 결과 ${_shown.length}곳 · 지도에 표시 가능 ${withCoord}곳 (전체 ${courses.length}곳). 좌표가 없는 구장도 목록에서 볼 수 있어요. 전국 전체 구장이 아니며 지역을 넓혀 가고 있어요.</p>`;
+  const summary = `<p class="hub-note">검색 결과 ${_shown.length}곳 · 지도 ${withCoord}곳 · 전체 ${courses.length}곳</p>`;
   if (!_shown.length) {
     list.innerHTML = summary + hubMsg(courses.length ? '조건에 맞는 구장이 없어요. 지역이나 검색어를 바꿔 보세요.' : '아직 등록된 구장이 없어요.');
     return;
@@ -2513,9 +2524,9 @@ function venueCardHtml(c, i, isFav) {
       <h3 class="hub-vt"><a href="#/course/${escHtml(c.id)}">${escHtml(c.name)}</a></h3>
       <button class="hub-fav${isFav ? ' on' : ''}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="즐겨찾기" onclick="onFavClick('${escHtml(c.id)}', this)">${isFav ? '★' : '☆'}</button>
     </div>
-    <p class="hub-vs">${val(c.address)}</p>
-    <p class="hub-vs">${val(c.holes, '홀')} · 이용료 ${val(c.fee)}</p>
-    ${(c.flags || []).includes('closed_suspected') ? '<p class="hub-badge hub-badge-warn">폐쇄·휴장 가능성 (확인 필요)</p>' : ''}
+    ${c.address ? `<p class="hub-vs">${escHtml(c.address)}</p>` : ''}
+    ${c.holes || c.fee ? `<p class="hub-vs">${[c.holes ? escHtml(c.holes+'홀') : '',c.fee ? '이용료 '+escHtml(c.fee) : ''].filter(Boolean).join(' · ')}</p>` : ''}
+    ${(c.flags || []).includes('closed_suspected') ? '<p class="hub-badge hub-badge-warn">폐쇄·휴장 가능성 (정보 업데이트 필요)</p>' : ''}
     <p class="hub-badge">${escHtml(STATUS_LABEL[c.verification_status] || '')}</p>
     <div class="hub-acts"><a class="hub-act hub-act-g" href="#/course/${escHtml(c.id)}">상세 보기</a></div>
   </article>`;
@@ -2581,6 +2592,10 @@ async function openCourseFromHash() {
   renderCourse(c);
   return true;
 }
+function courseDetailRow(label,value) {
+  if (value == null || value === '' || /^(미확인|정보 확인 중)$/.test(String(value))) return '';
+  return `<dt>${escHtml(label)}</dt><dd>${escHtml(String(value))}</dd>`;
+}
 function renderCourse(c) {
   const body = document.getElementById('course-body');
   const hasCoord = !!c.map_visible && c.latitude != null && c.longitude != null;  // 검증된 좌표만 위치로 사용
@@ -2590,10 +2605,10 @@ function renderCourse(c) {
     : `https://map.kakao.com/?q=${encodeURIComponent(c.address || c.name)}`;
   const phone = c.phone ? `<a href="tel:${escHtml(String(c.phone).replace(/[^0-9+]/g, ''))}">${escHtml(c.phone)}</a>` : `<span class="hub-pending">${PENDING}</span>`;
   const coordNote = c.coordinate_match === 'official_coord'
-    ? `<p class="hub-vs">위치: 공공데이터 제공 좌표</p>`
+    ? ''
     : (hasCoord
-        ? `<p class="hub-vs">위치: 주소 기반 자동 좌표 (실제 위치와 차이 가능). © OpenStreetMap contributors</p>`
-        : `<p class="hub-vs">위치: <span class="hub-pending">위치 확인 중</span> — 지도에 표시하지 않고 주소 검색 링크를 제공합니다.</p>`);
+        ? `<p class="hub-vs">© OpenStreetMap contributors</p>`
+        : '');
   const sources = (c.sources || []).map(s => `<li><a href="${escHtml(safeUrl(s.source_url))}" target="_blank" rel="noopener noreferrer">${escHtml(s.source_name)}</a> · 수집 ${escHtml(s.collected_at)}${s.dataset_updated ? ' · 자료 수정일 ' + escHtml(s.dataset_updated) : ''}</li>`).join('');
   body.innerHTML = `
     <article class="hub-course">
@@ -2602,19 +2617,22 @@ function renderCourse(c) {
         <button class="hub-fav${isFav ? ' on' : ''}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="즐겨찾기" onclick="onFavClick('${escHtml(c.id)}', this)">${isFav ? '★' : '☆'}</button>
       </div>
       <p class="hub-badge">${escHtml(STATUS_LABEL[c.verification_status] || '')} · 확인일 ${escHtml(c.verified_at || c.sources?.[0]?.collected_at || '')}</p>
+      ${c.community_updated_at ? `<p class="hub-badge">회원 제보 반영 · ${escHtml(communityDate(c.community_updated_at))}</p>` : ''}
       <dl class="hub-dl">
-        <dt>운영 상태</dt><dd>${escHtml(({open:'운영 안내 확인',trial:'시범운영',seasonal_closed:'시즌 운영 종료·휴장',temporarily_closed:'이용 중단',planned:'개장 예정',expansion:'확장 시설 확인'})[c.operating_status] || '미확인')}${c.status_note ? ' · ' + escHtml(c.status_note) : ''}</dd>
-        <dt>공인인증</dt><dd>${c.certification_status === 'valid' ? '유효기간과 출처가 확인된 공인인증' : '미확인'}${(c.certifications || []).map(cert => `<p>${escHtml(cert.certification_number || '인증번호 미확인')} · ${escHtml(cert.current_status === 'valid' ? '유효' : cert.current_status === 'expired' ? '만료' : '유효기간 미확인')} · ${escHtml(cert.valid_from || '시작일 미확인')} ~ ${escHtml(cert.valid_until || '종료일 미확인')}</p>`).join('')}</dd>
-        <dt>주소</dt><dd>${val(c.address)}</dd>
-        <dt>지역</dt><dd>${val(c.region)}${c.city ? ' · ' + escHtml(c.city) : ''}</dd>
-        <dt>홀 수</dt><dd>${val(c.holes, '홀')}${c.course_count ? ' · ' + escHtml(String(c.course_count)) + '코스' : ''}</dd>
-        <dt>이용료</dt><dd>${val(c.fee)}</dd>
-        <dt>운영시간</dt><dd>${val(c.opening_hours)}</dd>
-        <dt>휴장일</dt><dd>${val(c.closed_days)}</dd>
-        <dt>예약 방법</dt><dd>${val(c.reservation_method)}${c.reservation_url ? ` <a href="${escHtml(safeUrl(c.reservation_url))}" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>` : ''}</dd>
-        <dt>전화</dt><dd>${phone}</dd>
-        <dt>운영 주체</dt><dd>${val(c.operator)}</dd>
-        <dt>주차·화장실</dt><dd>${val(c.parking)} · ${val(c.restroom)}</dd>
+        ${c.operating_status ? courseDetailRow('운영 상태', courseOperatingLabel(c) + (c.status_note ? ' · ' + c.status_note : '')) : ''}
+        ${c.certification_status === 'valid' ? courseDetailRow('공인인증','유효한 공인인증') : ''}
+        ${courseDetailRow('주소',c.address)}
+        ${courseDetailRow('지역',[c.region,c.city].filter(Boolean).join(' · '))}
+        ${courseDetailRow('홀 수',c.holes ? c.holes+'홀'+(c.course_count ? ' · '+c.course_count+'코스' : '') : '')}
+        ${courseDetailRow('이용료',c.fee)}
+        ${courseDetailRow('운영시간',c.opening_hours)}
+        ${courseDetailRow('휴장일',c.closed_days)}
+        ${courseDetailRow('예약 방법',c.reservation_method)}
+        ${c.reservation_url ? `<dt>예약 링크</dt><dd><a href="${escHtml(safeUrl(c.reservation_url))}" target="_blank" rel="noopener noreferrer">예약하기 ↗</a></dd>` : ''}
+        ${c.phone ? `<dt>전화</dt><dd>${phone}</dd>` : ''}
+        ${courseDetailRow('운영 주체',c.operator)}
+        ${courseDetailRow('주차',c.parking)}
+        ${courseDetailRow('화장실',c.restroom)}
       </dl>
       <div class="hub-acts">
         <a class="hub-act hub-act-g" href="${escHtml(safeUrl(directions))}" target="_blank" rel="noopener noreferrer">길찾기 ↗</a>
@@ -2623,7 +2641,7 @@ function renderCourse(c) {
       ${coordNote}
       <div class="hub-box">
         <div class="hub-box-h"><h3>주변 맛집·카페</h3></div>
-        <p class="hub-note">구장 좌표 기준 검색입니다 (현재 위치 아님).</p>
+        <p class="hub-note">구장 주변 음식점과 카페</p>
         <div class="hub-tabs" role="group" aria-label="검색 종류">
           <button class="hub-tab on" id="food-cat-FD6" onclick="setFoodCat('FD6')">음식점</button>
           <button class="hub-tab" id="food-cat-CE7" onclick="setFoodCat('CE7')">카페</button>
@@ -2646,7 +2664,7 @@ function renderCourse(c) {
       <div class="hub-box">
         <h3>자료 출처</h3>
         <ul class="hub-ul">${sources}</ul>
-        <p class="hub-note">정보는 공개 자료 기준입니다. 방문 전 운영 여부와 요금을 확인해 주세요.</p>
+
       </div>
     </article>`;
   window._course = c;
@@ -2656,6 +2674,7 @@ function renderCourse(c) {
   loadCourseTournaments(c);
   loadCourseVideos(c);
   body.insertAdjacentHTML('beforeend', venueReportHtml(c));
+  restoreCommunityDraft();
 }
 function setFoodCat(cat) {
   window._foodCat = cat;
@@ -2820,7 +2839,7 @@ function flushPendingScoreSave() {
 }
 
 /* ══ 함께 치기 · 동호회 (데모: 이 기기에만 저장, 서버 연결 전. 규칙은 lib/ 의 순수 함수 사용) ══ */
-const DEMO_BANNER = '데모 기능입니다. 데이터는 이 기기에만 저장되며 운영 서버에 기록되지 않습니다. 권한 검사는 서버 인증 전까지 임시입니다.';
+const DEMO_BANNER = '이 기기에 저장된 활동입니다.';
 function demoGet(key, def) { try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; } catch (e) { return def; } }
 function demoSet(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function meName() { return S.user ? S.user.name : ''; }   // 표시 이름만 사용 (전화번호는 저장·표시하지 않음). 동명이인은 구분되지 않는 데모 한계
@@ -3165,7 +3184,7 @@ function renderPro() {
   const box = document.getElementById('pro-body');
   if (!box) return;
   const plan = proPlan();
-  const banner = `<p class="hub-msg hub-demo">데모 화면입니다. 실제 결제는 열려 있지 않아요. 'Pro 체험'은 이 기기에서 기능을 미리 보는 기능이며 구독·결제 상태와 무관합니다. 운영 서버 권한이 아닙니다.</p>`;
+  const banner = `<p class="hub-msg hub-demo">무료 체험 화면입니다. 결제되지 않습니다.</p>`;
   const planBox = `<div class="hub-box"><p class="hub-vs">현재 화면: <b>${plan === 'club_pro' ? 'Pro 체험 (이 기기)' : '무료'}</b></p>
     <button class="hub-btn" data-dm="pro-plan">${plan === 'club_pro' ? '무료 화면으로 보기' : 'Pro 체험 켜기 (결제 없음)'}</button></div>`;
   const clubs = proManagedClubs();
@@ -3490,13 +3509,14 @@ function renderMy() {
   const box = document.getElementById('my-body');
   if (!box) return;
   if (!S.user) {
-    box.innerHTML = `<p class="hub-note" style="margin:0">로그인하면 내 경기와 동호회를 한곳에서 볼 수 있어요. 구장·대회·영상은 로그인 없이도 볼 수 있어요.</p>
+    box.innerHTML = `<div id="community-account"></div><p class="hub-note" style="margin:0">로그인하면 내 경기와 동호회를 한곳에서 볼 수 있어요. 구장·대회·영상은 로그인 없이도 볼 수 있어요.</p>
       <button class="hub-btn-big" type="button" onclick="go('pg-login')">로그인 또는 가입</button>
     <button class="hub-btn-ghost" type="button" onclick="needLogin('pg-mgmt')">경기 관리 (로그인 필요)</button>
     <button class="hub-btn-ghost" type="button" onclick="go('pg-guide')">사용방법</button>`;
+    renderCommunityAccount();
     return;
   }
-  box.innerHTML = `<p class="hub-vs" style="margin:0">이 기기에서만 유지되는 로그인이에요 (서버 인증 아님)</p>
+  box.innerHTML = `<div id="community-account"></div>
     <h2 class="hub-h2" style="margin:0">${escHtml(S.user.name)}님</h2>
     <p class="hub-vs" style="margin:0">${escHtml(S.user.club ? S.user.club + (S.user.region ? ' · ' + S.user.region : '') : (S.user.role || '일반회원'))}</p>
     <button class="hub-btn-big" type="button" onclick="needLogin('pg-mgmt')">경기 관리</button>
@@ -3504,6 +3524,7 @@ function renderMy() {
     <button class="hub-btn-ghost" type="button" onclick="go('pg-club')">Club Pro 안내</button>
     <button class="hub-btn-ghost" type="button" onclick="go('pg-guide')">사용방법</button>
     <button class="hub-btn-ghost" type="button" onclick="doLogout()">로그아웃</button>`;
+  renderCommunityAccount();
 }
 /* ══ 점수 입력 화면: 현재 홀 패널 · +/- · 자동 저장 ══ */
 let _saveT = null, _saveMsg = '', _saveKind = '';
@@ -3766,13 +3787,7 @@ function firstVisitSeen(stopForever) {
   const box = document.getElementById('first-visit'); if (box) box.hidden = true;
 }
 
-function venueReportHtml(c) {
-  return `<div class="hub-box"><h3 class="hub-sub">정보 수정 제보</h3>
-    <label class="hub-sr" for="vr-${escHtml(c.id)}">수정할 내용</label>
-    <textarea id="vr-${escHtml(c.id)}" class="hub-input" maxlength="300" rows="2" placeholder="잘못된 정보나 수정할 내용 (개인정보는 적지 마세요)"></textarea>
-    <button class="hub-btn" data-dm="venue-report" data-id="${escHtml(c.id)}">제보 보내기 (데모)</button>
-    <p class="hub-vs">데모: 제보는 이 기기에만 저장되며 운영팀에 전달되지 않습니다.</p></div>`;
-}
+function venueReportHtml(c) { return communityReportForm(c); }
 
 /* ══ 페이지 이동 ══ */
 const NO_TAB = ['pg-login','pg-create','pg-groups','pg-score','pg-admin'];
@@ -3910,8 +3925,10 @@ async function saveMeta() {
   }
 }
 function showHome() { go('pg-home'); }
-function doLogout() {
+async function doLogout() {
   if (!confirm('로그아웃 하시겠어요?')) return;
+  try { const r = await fetch('/api/community?action=logout',{method:'POST'}); if(!r.ok) throw new Error(); }
+  catch(e) { toast('로그아웃을 다시 시도해 주세요'); return; }
   lsSet('user', null); S.user = null; _afterLogin = null;
   go('pg-home', { replace: true });  // 로그아웃 후에는 공개 홈 (로그인 화면으로 보내지 않음)
   toast('로그아웃했어요');
@@ -5520,5 +5537,6 @@ window.addEventListener('appinstalled', ()=>{
   document.getElementById('install-btn').style.display='none';
 });
 </script>
+<script src="assets/community-ui.js"></script>
 </body>
 </html>

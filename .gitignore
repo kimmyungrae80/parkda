@@ -18,3 +18,5 @@ data/imports/kpga7330/*/
 .vercel/
 
 data/imports/kpga7330/*.json
+
+.env*
