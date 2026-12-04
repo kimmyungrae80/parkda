@@ -88,8 +88,9 @@ def main():
             pg.goto(BASE); time.sleep(0.6)
             check("비회원 첫 화면은 홈(로그인 강제 없음)", pg.evaluate("document.getElementById('pg-home').classList.contains('on')"))
             titles = pg.eval_on_selector_all(".svc-grid .svc .svc-t", "els => els.map(e => e.textContent.trim())")
-            expected = ["용품마켓", "구장찾기", "함께치기", "경기관리"]
-            check("핵심 서비스 4개 순서 (용품마켓→구장찾기→함께치기→경기관리)", titles == expected, " / ".join(titles))
+            # 편집형 리뉴얼(PARKDA EDITORIAL 2026): 플랫폼 기능을 먼저, 용품마켓은 마지막
+            expected = ["구장찾기", "함께치기", "경기관리", "용품마켓"]
+            check("핵심 서비스 4개 순서 (구장찾기→함께치기→경기관리→용품마켓)", titles == expected, " / ".join(titles))
             check("하단 메뉴 5개 (홈·용품·구장·모임·MY)", pg.eval_on_selector_all("#tabbar .tab-lbl", "els => els.map(e => e.textContent.trim())") == ["홈", "용품", "구장", "모임", "MY"])
             check("상단 지역 선택·통합검색 존재", pg.locator("#hub-q").count() == 1 and pg.locator("#hub-region").count() == 1)
             check("지역 선택 목록 채워짐", pg.locator("#hub-region option").count() >= 18, f"options={pg.locator('#hub-region option').count()}")
@@ -214,7 +215,8 @@ def main():
                 sw = pg.evaluate("document.documentElement.scrollWidth")
                 check(f"반응형 {w}px: 가로 스크롤 없음", sw <= w, f"scrollWidth={sw}")
                 cols = pg.evaluate("getComputedStyle(document.querySelector('.svc-grid')).gridTemplateColumns.split(' ').length")
-                expect_cols = 2  # 핵심 서비스 카드는 모든 폭에서 2열 (390px 에서도 글씨가 잘리지 않음)
+                # 편집형 리뉴얼 CSS: 901px 이상 4열, 900px 이하 2열 (390px 에서도 글씨가 잘리지 않음)
+                expect_cols = 2 if w <= 900 else 4
                 check(f"반응형 {w}px: 핵심 서비스 카드 {expect_cols}열", cols == expect_cols, f"cols={cols}")
                 if w in (390, 1280):
                     pg.screenshot(path=str(OUT / f"p1_home_{w}.png"), full_page=True)

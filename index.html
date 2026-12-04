@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>⛳ PARKDA</title>
 
 <!-- PWA -->
@@ -757,6 +757,55 @@ body.no-scroll{overflow:hidden}
 #pg-home .mk-quick-b:nth-child(odd){border-right:1px solid var(--bd)}
 .hub-footer{padding:36px 20px 120px;border-top:1px solid var(--bd);color:var(--tx2);font-size:15px;line-height:1.7;display:grid;gap:6px}
 .hub-footer b{color:var(--tx);font-size:16px}
+
+/* PARKDA EDITORIAL 2026 */
+/* PARKDA editorial enhancement: scoped to landing page where possible. */
+:root { --pd-ink:#1d1d1f; --pd-muted:#515154; --pd-paper:#fff; --pd-surface:#f5f5f7; --pd-link:#0066cc; --pd-divider:#e5e5e7; }
+body.hub-wide, body.hub-wide #app { background:#fff; }
+body.hub-wide #app {max-width:none!important;width:100%;margin:0 auto;}
+body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background:#fff;color:var(--pd-ink);}
+#pg-home .home-top { background:rgba(255,255,255,.96)!important;color:var(--pd-ink)!important;border-bottom:1px solid var(--pd-divider);box-shadow:none!important; }
+#pg-home .home-top-row {max-width:1220px;margin:auto;min-height:76px;padding:8px clamp(18px,4vw,44px);}
+#pg-home .hub-logo {max-height:57px!important;max-width:130px!important;object-fit:contain;}
+#pg-home .home-hero {background:var(--pd-surface)!important;color:var(--pd-ink)!important;text-align:center;padding:clamp(50px,7vw,102px) 24px clamp(46px,6vw,82px)!important;border-radius:0!important;box-shadow:none!important;}
+#pg-home .home-hero::before,#pg-home .home-hero::after {display:none!important}
+#pg-home .pd-editorial-eyebrow {margin:0 0 18px;color:#5c666d;font-size:15px;font-weight:600;letter-spacing:0;}
+#pg-home .home-hero .hub-h1 {margin:0 auto 20px;max-width:1000px;color:var(--pd-ink)!important;font-family:inherit;font-size:clamp(37px,5.9vw,76px)!important;line-height:1.15!important;letter-spacing:-.06em;font-weight:780!important;text-shadow:none!important;}
+#pg-home .home-hero>p:not(.pd-editorial-eyebrow) {color:var(--pd-muted)!important;max-width:740px;margin:0 auto;font-size:clamp(17px,1.9vw,22px)!important;line-height:1.6;word-break:keep-all;}
+#pg-home .pd-editorial-actions {display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:29px auto 30px;}
+#pg-home .pd-editorial-actions button {background:none;border:0;padding:13px 5px;color:var(--pd-link);font-size:18px;min-height:48px;font-weight:700;cursor:pointer;}
+#pg-home .pd-editorial-actions button span {margin-left:5px;font-size:23px;vertical-align:-1px;}
+#pg-home .home-search {max-width:700px;margin:24px auto 0!important;}
+#pg-home .pd-editorial-service-heading {max-width:1220px;margin:0 auto;padding:72px 24px 24px;}
+#pg-home .pd-editorial-service-heading h2 {font-size:clamp(29px,3vw,40px);letter-spacing:-.055em;color:var(--pd-ink);margin:0 0 9px;font-weight:750;}
+#pg-home .pd-editorial-service-heading p {font-size:17px;color:var(--pd-muted);margin:0;}
+#pg-home .svc-grid {display:grid!important;max-width:1220px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin:0 auto 70px!important;padding:0 24px!important;}
+#pg-home .svc {background:#fff!important;border:1px solid var(--pd-divider)!important;box-shadow:none!important;min-width:0;text-align:left!important;padding:25px 22px!important;border-radius:14px!important;transition:background .18s,border-color .18s,transform .18s;}
+#pg-home .svc:hover {transform:translateY(-2px);border-color:#c5d0db!important;}
+#pg-home .svc .svc-t {font-size:21px!important;font-weight:740;color:var(--pd-ink)!important;}
+#pg-home .svc .svc-d {font-size:14px!important;color:#59616b!important;line-height:1.55!important;}
+#pg-home .svc .svc-ico {width:52px;height:52px;border-radius:13px;box-shadow:none!important;}
+#pg-home .svc-venue .svc-ico {background:#edf3fb!important;color:#315d91!important;}
+#pg-home .svc-meet .svc-ico {background:#f1edf7!important;color:#725293!important;}
+#pg-home .svc-mgmt .svc-ico {background:#fbf3df!important;color:#85641f!important;}
+#pg-home .svc-market .svc-ico {background:#fbefe5!important;color:#ac5a29!important;}
+#pg-home .home-sec {max-width:1220px!important;width:100%;margin:0 auto!important;padding:clamp(58px,7vw,105px) 24px!important;background:#fff!important;border:0!important;box-shadow:none!important;}
+#pg-home .home-sec:nth-of-type(even) {background:#f8f9fa!important;max-width:none!important;padding-left:max(24px,calc((100% - 1172px)/2))!important;padding-right:max(24px,calc((100% - 1172px)/2))!important;}
+#pg-home .home-sec-hd {align-items:flex-end!important;gap:18px;}
+#pg-home .home-sec-hd h2,#pg-home .pd-editorial-more-heading {font-size:clamp(30px,4vw,53px)!important;letter-spacing:-.055em!important;line-height:1.2!important;color:var(--pd-ink)!important;font-weight:750!important;word-break:keep-all;}
+#pg-home .home-more {color:var(--pd-link)!important;font-weight:700!important;white-space:nowrap;min-height:44px;}
+#pg-home .home-list {border-radius:0!important;box-shadow:none!important;}
+#pg-home .home-row {background:transparent!important;border-bottom:1px solid var(--pd-divider)!important;border-radius:0!important;box-shadow:none!important;}
+#pg-home .mk-home {margin-top:0!important;border-top:1px solid var(--pd-divider)!important;}
+#pg-home .mk-banner {background:#eff1f4!important;color:var(--pd-ink)!important;border:1px solid #d9dce3!important;border-radius:10px!important;box-shadow:none!important;}
+#pg-home .mk-banner .mk-banner-t {color:var(--pd-ink)!important;}
+#pg-home .mk-banner .mk-banner-k {color:#59616b!important;}
+#pg-home .mk-banner .mk-banner-s {color:#59616b!important;background:#fff!important;}
+#pg-home button:focus-visible,#pg-home a:focus-visible,#pg-home input:focus-visible {outline:3px solid #2069b2!important;outline-offset:3px;}
+@media(max-width:900px){#pg-home .svc-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:560px){#pg-home .home-top-row{min-height:62px}#pg-home .home-hero{padding:60px 20px 50px!important}#pg-home .home-hero .hub-h1{font-size:clamp(35px,9vw,46px)!important}#pg-home .pd-editorial-actions button{font-size:16px}#pg-home .pd-editorial-service-heading{padding-top:56px}#pg-home .svc-grid{gap:10px!important;padding:0 16px!important;margin-bottom:38px!important}#pg-home .svc{padding:17px 14px!important;min-height:149px}#pg-home .svc .svc-t{font-size:18px!important}#pg-home .svc .svc-d{font-size:13px!important}#pg-home .home-sec{padding:64px 18px!important}#pg-home .home-sec:nth-of-type(even){padding-left:18px!important;padding-right:18px!important}#pg-home .home-sec-hd h2{font-size:31px!important}}
+@media(prefers-reduced-motion:reduce){#pg-home .svc{transition:none!important;}}
+
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -934,8 +983,10 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </header>
 
  <section class="home-hero" aria-labelledby="home-h1">
- <h1 class="hub-h1" id="home-h1">좋은 파크골프채, 좋은 가격에.</h1>
- <p>일본 직수입 중고 파크골프 전문관 · 파크골프의 시작부터 즐거움까지.</p>
+ <p class="pd-editorial-eyebrow">파크골프의 시작부터 즐거움까지</p>
+ <h1 class="hub-h1" id="home-h1">파크골프가 더 즐거워지는 곳.</h1>
+ <p>새로운 구장을 만나고, 함께 경기하고, 즐거운 일상을 만들어보세요.</p>
+ <div class="pd-editorial-actions"><button type="button" onclick="go('pg-venues')">구장 찾기 <span aria-hidden="true">›</span></button><button type="button" onclick="go('pg-together')">함께 치기 <span aria-hidden="true">›</span></button></div>
  <form class="home-search" onsubmit="hubSearch(event)" role="search">
  <label class="hub-sr" for="hub-q">구장·지역 통합검색</label>
  <input id="hub-q" type="search" placeholder="구장 이름이나 지역 (예: 한강)" autocomplete="off">
@@ -952,16 +1003,39 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
     </div>
     <button type="button" class="hub-link fv-never" onclick="firstVisitSeen(true)">다시 보지 않기</button>
   </section>
+<div class="pd-editorial-service-heading"><h2>오늘은 무엇을 할까요?</h2><p>필요한 서비스를 바로 이용해 보세요.</p></div>
 <nav class="svc-grid" aria-label="핵심 서비스">
- <button class="svc svc-market" type="button" onclick="go('pg-market')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-t">용품마켓</span><span class="svc-d">상품 찾기·상태 등급 확인</span></button>
  <button class="svc svc-venue" type="button" onclick="go('pg-venues')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><span class="svc-t">구장찾기</span><span class="svc-d">지역별 구장 위치와 정보</span></button>
  <button class="svc svc-meet" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="svc-t">함께치기</span><span class="svc-d">함께 칠 사람과 모임 찾기</span></button>
  <button class="svc svc-mgmt" type="button" onclick="needLogin('pg-mgmt')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><span class="svc-t">경기관리</span><span class="svc-d">조편성·점수·결과 <span class="hub-lock">로그인</span></span></button>
+ <button class="svc svc-market" type="button" onclick="go('pg-market')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-t">용품마켓</span><span class="svc-d">상품 찾기·상태 등급 확인</span></button>
+
  </nav>
+
+ <section class="home-sec" aria-labelledby="sec-venue">
+ <div class="home-sec-hd"><h2 id="sec-venue">새로운 구장을 만나보세요.</h2><button class="home-more" type="button" onclick="go('pg-venues')">더 보기</button></div>
+ <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
+ </section>
+
+ <section class="home-sec" aria-labelledby="sec-meet">
+ <div class="home-sec-hd"><h2 id="sec-meet">혼자보다 함께라서 즐겁습니다.</h2><button class="home-more" type="button" onclick="go('pg-together')">더 보기</button></div>
+ <ul class="home-list" id="home-meetings"></ul>
+ </section>
+
+ <section class="home-sec" aria-labelledby="sec-more">
+ <h2 class="pd-editorial-more-heading" id="sec-more">파크골프를 더 즐겁게.</h2>
+ <ul class="home-list">
+ <li><button class="home-row" type="button" onclick="go('pg-tournaments')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="home-row-t"><b>다가오는 대회</b><span>지난 대회와 공식 자료</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row" type="button" onclick="go('pg-video')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="home-row-t"><b>파크골프 영상</b><span>대회·레슨·장비 영상</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row" type="button" onclick="go('pg-food')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row home-club" type="button" onclick="go('pg-club')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="home-row-t"><b>Club Pro 안내</b><span>회원·출석·회비를 한곳에서 (준비 중)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row" type="button" onclick="go('pg-clubs')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>동호회</b><span>가입 신청, 공지, 정기모임 (데모)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ </ul>
+ </section>
 
  <section class="home-sec mk-home" aria-labelledby="sec-market">
  <button class="mk-banner" type="button" onclick="go('pg-market')">
- <span class="mk-banner-k">PARKDA MARKET</span>
+ <span class="mk-banner-k">용품마켓 · 대치 쇼룸</span>
  <span class="mk-banner-t" id="sec-market">일본 직수입 중고 파크골프채</span>
  <span class="mk-banner-d">좋은 파크골프채, 부담 없는 가격으로.</span>
  <span class="mk-banner-s">판매 준비 중</span>
@@ -979,27 +1053,6 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </div>
  <div class="home-sec-hd"><h2>새로 입고된 상품</h2><button class="home-more" type="button" onclick="go('pg-market')">전체 보기</button></div>
  <ul class="home-list" id="home-market-new"><li class="home-empty">판매 준비 중이에요. 실제 재고가 확보되면 이곳에 보여드려요.</li></ul>
- </section>
-
- <section class="home-sec" aria-labelledby="sec-venue">
- <div class="home-sec-hd"><h2 id="sec-venue">내 주변 구장</h2><button class="home-more" type="button" onclick="go('pg-venues')">더 보기</button></div>
- <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
- </section>
-
- <section class="home-sec" aria-labelledby="sec-meet">
- <div class="home-sec-hd"><h2 id="sec-meet">모집 중인 모임</h2><button class="home-more" type="button" onclick="go('pg-together')">더 보기</button></div>
- <ul class="home-list" id="home-meetings"></ul>
- </section>
-
- <section class="home-sec" aria-labelledby="sec-more">
- <h2 class="hub-sr" id="sec-more">더 알아보기</h2>
- <ul class="home-list">
- <li><button class="home-row" type="button" onclick="go('pg-tournaments')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="home-row-t"><b>다가오는 대회</b><span>지난 대회와 공식 자료</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-video')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="home-row-t"><b>파크골프 영상</b><span>대회·레슨·장비 영상</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-food')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row home-club" type="button" onclick="go('pg-club')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="home-row-t"><b>Club Pro 안내</b><span>회원·출석·회비를 한곳에서 (준비 중)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-clubs')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>동호회</b><span>가입 신청, 공지, 정기모임 (데모)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- </ul>
  </section>
 
  <section id="hub-member" class="hub-member-wrap" aria-live="polite"></section>

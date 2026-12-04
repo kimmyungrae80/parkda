@@ -73,7 +73,7 @@ def run(pg, label, vw):
     # ── 4. 모임 생성 → 5. 참가 ──
     login(pg, A); go(pg, 'pg-together')
     pg.click("#tg-tab-create"); time.sleep(0.8)
-    pg.fill("#tg-title", MEET); pg.fill("#tg-date", "2026-11-05"); pg.fill("#tg-time", "오전 8시"); pg.fill("#tg-cap", "2")
+    pg.fill("#tg-title", MEET); pg.fill("#tg-date", (datetime.date.today() + datetime.timedelta(days=30)).isoformat()); pg.fill("#tg-time", "오전 8시"); pg.fill("#tg-cap", "2")
     pg.click("#tg-view-create button[type=submit]"); time.sleep(0.6)
     check(f"[{label}] 모임 생성", MEET in pg.inner_text("#tg-list"))
     login(pg, B, to='pg-together')

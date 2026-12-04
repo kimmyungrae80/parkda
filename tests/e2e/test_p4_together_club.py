@@ -53,7 +53,8 @@ def main():
             login_as(pg, "가나다")
             pg.click("#tg-tab-create"); time.sleep(0.5)
             pg.fill("#tg-title", "가상 아침 모임")
-            pg.fill("#tg-date", "2026-11-05"); pg.fill("#tg-time", "오전 8시"); pg.fill("#tg-cap", "2")
+            # 날짜 입력은 오늘 이후여야 제출된다(min=오늘). 고정 날짜가 지나면 실패하므로 실행 시점 기준 30일 뒤를 쓴다.
+            pg.fill("#tg-date", (datetime.date.today() + datetime.timedelta(days=30)).isoformat()); pg.fill("#tg-time", "오전 8시"); pg.fill("#tg-cap", "2")
             pg.click("#tg-view-create button[type=submit]"); time.sleep(0.6)
             check("모임 생성 후 목록에 표시", "가상 아침 모임" in pg.inner_text("#tg-list"))
             check("모임장 본인 확정 참가 1명", "1/2명" in pg.inner_text("#tg-list") or "모집 1" in pg.inner_text("#tg-list") or "모집 1/2" in pg.inner_text("#tg-list"))
