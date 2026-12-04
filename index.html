@@ -1417,9 +1417,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-tournaments">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>전국 파크골프 대회 정보</h2></div>
  <div class="hub-pad">
- <p class="hub-note">대회 소식과 뉴스를 모아 보여드려요. 일정과 참가 신청은 반드시 주최 측 공지에서 확인하세요.</p>
+ <p class="hub-note">최근 확인·수정된 대회 정보부터 보여드려요. 일정과 참가 신청은 반드시 주최 측 공지에서 확인하세요.</p>
  <div class="hub-box">
- <div class="hub-box-h"><h3>대회 · 뉴스</h3></div>
+ <div class="hub-box-h"><h3>대회 · 뉴스 · 최신화 순</h3></div>
  <div id="news-body" class="hub-list"></div>
  </div>
  </div>
@@ -2690,20 +2690,25 @@ function videoCardHtml(v) {
   </a>`;
 }
 
-/* ── 대회 목록: 공식 자료의 대회만 (예정/지난 구분) ── */
+/* ── 대회 목록: 최근 확인·수정 순, 같은 날짜는 최근 개최일 순 ── */
+function sortTournamentsByFreshness(list) {
+  const timestamp = value => {
+    const time = value ? Date.parse(value) : NaN;
+    return Number.isFinite(time) ? time : 0;
+  };
+  const freshness = t => Math.max(timestamp(t.updated_at), timestamp(t.checked_at), timestamp(t.dataset_updated), timestamp(t.created_at));
+  return [...list].sort((a, b) => freshness(b) - freshness(a) || timestamp(b.date_start) - timestamp(a.date_start));
+}
 async function loadParkgolfNews() {
   const body = document.getElementById('news-body');
   if (!body) return;
   let list;
   try { list = await getTournaments(); }
   catch (e) { body.innerHTML = hubMsg('대회 정보를 불러오지 못했어요.') + searchLinksHtml(); return; }
-  const upcoming = list.filter(t => t.period === '예정 대회');
-  const past = list.filter(t => t.period !== '예정 대회');
-  let html = '';
-  html += upcoming.length
-    ? `<h3 class="hub-sub">예정 대회</h3>` + upcoming.map(tournamentCardHtml).join('')
-    : hubMsg('공식 자료로 확인된 예정 대회가 없어요. 주최 기관 공지를 직접 확인해 주세요.');
-  if (past.length) html += `<h3 class="hub-sub">지난 대회 (공식 자료 기준)</h3>` + past.map(tournamentCardHtml).join('');
+  const sorted = sortTournamentsByFreshness(list);
+  const html = sorted.length
+    ? sorted.map(tournamentCardHtml).join('')
+    : hubMsg('공식 자료로 확인된 대회가 없어요. 주최 기관 공지를 직접 확인해 주세요.');
   body.innerHTML = html + searchLinksHtml();
 }
 function tournamentCardHtml(t) {
