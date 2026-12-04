@@ -143,7 +143,7 @@ def main():
             # ── E2. 대회 정보: 외부 검색 링크 (프록시 없음) ──
             pg.evaluate("go('pg-tournaments')"); time.sleep(0.3)
             links = pg.eval_on_selector_all("#news-body a.hub-ext", "els => els.map(e => [e.getAttribute('href'), e.getAttribute('rel'), e.getAttribute('target')])")
-            check("대회 정보: 예정 대회 없음 안내 + 지난 대회(공식 자료) 표시", "예정 대회가 없어요" in pg.inner_text("#news-body") and "지난 대회" in pg.inner_text("#news-body"))
+            check("대회 정보: 공식 자료 목록 또는 빈 안내 + 외부 검색 링크 표시", ("공식 자료로 확인된 대회가 없어요" in pg.inner_text("#news-body") or pg.locator("#news-body .hub-venue").count() > 0) and "파크골프 대회" in pg.inner_text("#news-body"))
             check("대회 정보: 외부 검색 링크 2개 (https, noopener, 새 창)",
                   len(links) == 2 and all(h.startswith("https://") and "noopener" in r and t == "_blank" for h, r, t in links), f"count={len(links)}")
             check("외부 뉴스 프록시 요청 없음 (allorigins)", not any("allorigins" in u for u in blocked), "")
