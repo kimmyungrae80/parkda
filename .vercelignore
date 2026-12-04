@@ -8,3 +8,7 @@ docs
 
 db
 .env*
+preview
+data/raw
+data/processed
+tools/community-admin.cjs
