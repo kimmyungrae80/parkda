@@ -966,6 +966,42 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 #pg-home .home-list {border:0!important;padding:0!important;}
 #pg-home .home-row:hover {background:#fbfdfc!important;}
 @media(max-width:560px){#pg-home .svc-grid{padding:0 18px!important}}
+/* ── 모바일 레이아웃 (MOBILE-FIRST, 560px 이하) ── */
+@media(max-width:560px){
+ #pg-home .home-top-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand region bell" "dafun help auth";gap:8px;padding:10px 16px!important;min-height:0!important;max-width:none!important;}
+ #pg-home .home-top .hub-brand{grid-area:brand;min-width:0;}
+ #pg-home .home-top .hub-logo{height:56px;width:auto;}
+ #pg-home .home-region{grid-area:region;min-width:0;width:100%;font-size:16px!important;min-height:44px;}
+ #pg-home .home-top .icon-btn{grid-area:bell;width:44px;height:44px;}
+ #pg-home .dafun-top-btn{grid-area:dafun;min-height:44px;padding:0 14px;font-size:14px;justify-self:start;}
+ #pg-home .help-text-btn{grid-area:help;min-height:44px;font-size:15px;justify-self:stretch;}
+ #pg-home #hub-auth{grid-area:auth;justify-self:end;}
+ #pg-home .home-hero{padding:24px 20px 20px!important;}
+ #pg-home .home-hero .hub-h1{font-size:clamp(30px,8.6vw,40px)!important;line-height:1.2!important;text-wrap:balance;word-break:keep-all;margin-bottom:12px!important;}
+ #pg-home .home-hero>p:not(.pd-editorial-eyebrow){font-size:15px!important;line-height:1.55!important;margin-top:8px!important;}
+ #pg-home .home-search{margin-top:14px;}
+ #pg-home .home-search input{font-size:16px!important;min-height:52px;}
+ #pg-home .home-search button{min-height:52px;}
+ #pg-home .svc-grid{margin-top:8px!important;}
+ #pg-home .svc{min-height:0!important;padding:16px 14px!important;}
+ #pg-home .svc-grid{-webkit-text-size-adjust:100%;}
+}
+@media(max-width:360px){
+ #pg-home .home-top-row{gap:6px;padding:8px 12px!important;}
+ #pg-home .home-hero{padding:20px 16px 16px!important;}
+ #pg-home .home-hero .hub-h1{font-size:28px!important;}
+ #pg-home .dafun-top-btn{padding:0 10px;font-size:13px;}
+ #pg-home .help-text-btn{font-size:14px;padding:0 10px;}
+}
+@media(max-width:560px){
+ #pg-home{display:flex;flex-direction:column;}
+ #pg-home>*{width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
+ #pg-home>*{order:10;}
+ #pg-home>.home-top{order:0;} #pg-home>.home-hero{order:1;} #pg-home>.home-search{order:2;}
+ #pg-home>.pd-editorial-service-heading{order:3;} #pg-home>.svc-grid{order:4;} #pg-home>#first-visit{order:5;}
+ #pg-home .home-hero .hub-h1{max-width:11em;margin-left:auto!important;margin-right:auto!important;}
+}
+@media(max-width:560px){#pg-home .home-sec,#pg-home .mk-home{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;}}
 </style>
 </head>
 <body>
@@ -1109,7 +1145,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="pd-editorial-actions"><button type="button" onclick="go('pg-venues')">구장 찾기 <span aria-hidden="true">›</span></button><button type="button" onclick="go('pg-together')">함께 치기 <span aria-hidden="true">›</span></button></div>
  <form class="home-search" onsubmit="hubSearch(event)" role="search">
  <label class="hub-sr" for="hub-q">구장·지역 통합검색</label>
- <input id="hub-q" type="search" placeholder="구장 이름이나 지역 (예: 한강)" autocomplete="off">
+ <input id="hub-q" type="search" placeholder="구장 이름 또는 지역" autocomplete="off">
  <button type="submit">검색</button>
  </form>
  </section>
