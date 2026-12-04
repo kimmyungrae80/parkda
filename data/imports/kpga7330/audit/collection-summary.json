@@ -1,0 +1,70 @@
+{
+  "checked_date_kst": "2026-12-05",
+  "existing_count": 381,
+  "collected_association": 663,
+  "targeted_research": 12,
+  "private_staging": 675,
+  "production_imported": 0,
+  "sources": {
+    "A": {
+      "source": "A",
+      "expected_count": 575,
+      "actual_count": 575,
+      "unique_count": 575,
+      "complete": true,
+      "success_rate": 1.0,
+      "counts": {
+        "new": 274,
+        "matched": 24,
+        "duplicate": 76,
+        "conflict": 7,
+        "review": 194
+      },
+      "pending": 575,
+      "imported": 0,
+      "production_writes": 0,
+      "republication_permission": false,
+      "staging_uploaded": false
+    },
+    "B": {
+      "source": "B",
+      "expected_count": 88,
+      "actual_count": 88,
+      "unique_count": 88,
+      "complete": true,
+      "success_rate": 1.0,
+      "counts": {
+        "new": 40,
+        "matched": 4,
+        "duplicate": 14,
+        "conflict": 1,
+        "review": 29
+      },
+      "pending": 88,
+      "imported": 0,
+      "production_writes": 0,
+      "republication_permission": false,
+      "staging_uploaded": false
+    },
+    "C": {
+      "source": "C",
+      "expected_count": 12,
+      "actual_count": 12,
+      "unique_count": 12,
+      "complete": true,
+      "success_rate": 1.0,
+      "counts": {
+        "new": 7,
+        "matched": 0,
+        "duplicate": 1,
+        "conflict": 0,
+        "review": 4
+      },
+      "pending": 12,
+      "imported": 0,
+      "production_writes": 0,
+      "republication_permission": false,
+      "staging_uploaded": false
+    }
+  }
+}
