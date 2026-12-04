@@ -817,7 +817,7 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
 #pg-home .svc-mgmt .svc-ico {background:#e7ecf3!important;color:#2f4a63!important;}
 #pg-home .svc-market .svc-ico {background:#f6e6dc!important;color:#9a4f2a!important;}
 #pg-home .svc .svc-d {color:#5f6b64!important;}
-#pg-home .home-sec:nth-of-type(even) {background:#f7f6f2!important;}
+#pg-home .home-sec:nth-of-type(even) {background:transparent!important;max-width:980px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-shadow:0 0 0 100vmax #f7f6f2!important;clip-path:inset(0 -100vmax);}
 #pg-home .home-empty {background:#f3f2ee!important;color:#5f5c55!important;}
 #pg-home .mk-banner {background:#f5f3ee!important;border:0!important;}
 #pg-home .mk-banner .mk-banner-k {color:#5f5c55!important;}
@@ -887,6 +887,10 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
  .dafun-hero .dafun-photo-slot{min-height:200px;}
  .dafun-actions .dafun-primary,.dafun-actions .dafun-ghost{flex:1 1 100%;}
 }
+/* ── 최종 정렬: 홈 모든 섹션을 980px 가운데 정렬로 통일 ── */
+#pg-home .home-sec,#pg-home .first-visit,#pg-home .hub-member-wrap>*,#pg-home .home-top-row {max-width:980px!important;margin-left:auto!important;margin-right:auto!important;width:auto!important;box-sizing:border-box;}
+#pg-home .home-sec {padding-left:24px!important;padding-right:24px!important;}
+#pg-home .home-sec:nth-of-type(even) {max-width:980px!important;}
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -928,6 +932,13 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 .adm-card b{display:block;font-size:30px;font-weight:800;color:#171b26;line-height:1.2}
 .adm-card span{font-size:15px;font-weight:700;color:#475467}
 @media (max-width:390px){.sf-num{font-size:52px;min-width:80px}.sf-btn{font-size:32px}}
+/* ── 정렬·모서리 최종 통일: 서비스·목록·섹션 모두 980px 가운데, 카드 20px ── */
+#pg-home .svc-grid {max-width:980px!important;margin:0 auto 70px!important;padding:0 24px!important;box-sizing:border-box;}
+#pg-home .svc {border-radius:20px!important;}
+#pg-home .home-row {border:1px solid var(--pd-divider)!important;border-radius:20px!important;padding:18px 20px!important;margin-bottom:10px;background:#fff!important;}
+#pg-home .home-list {border:0!important;padding:0!important;}
+#pg-home .home-row:hover {background:#fbfdfc!important;}
+@media(max-width:560px){#pg-home .svc-grid{padding:0 18px!important}}
 </style>
 </head>
 <body>
@@ -1118,7 +1129,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <ul class="home-list">
  <li><button class="home-row" type="button" onclick="go('pg-tournaments')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="home-row-t"><b>다가오는 대회</b><span>지난 대회와 공식 자료</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row" type="button" onclick="go('pg-video')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="home-row-t"><b>파크골프 영상</b><span>대회·레슨·장비 영상</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-food')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
+ <li><button class="home-row" type="button" onclick="homeFood()"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span>구장을 고르면 식당을 찾아드려요</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row home-club" type="button" onclick="go('pg-club')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="home-row-t"><b>Club Pro 안내</b><span>회원·출석·회비를 한곳에서 (준비 중)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  <li><button class="home-row" type="button" onclick="go('pg-clubs')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>동호회</b><span>가입 신청, 공지, 정기모임 (데모)</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
  </ul>
@@ -3357,6 +3368,13 @@ async function renderHomeSections() {
   box.innerHTML = meets.length
     ? meets.map(m => `<li><button class="home-row" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>${escHtml(m.title)}</b><span>${escHtml(m.date)} ${escHtml(m.time)} · ${escHtml(m.venueName)} · ${PD_MEET.activeCount(m)}/${m.capacity}명</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>`).join('')
     : '<li class="home-empty">모집 중인 모임이 없어요. 함께 치기에서 모임을 만들어 보세요.</li>';
+}
+async function homeFood() {
+  const hr = document.getElementById('hub-region');
+  const region = hr ? hr.value : '';
+  const courses = (await getCourses()).filter(c => c.name && c.map_visible && c.latitude != null && c.longitude != null && (!region || c.region === region));
+  if (!courses.length) { toast('위치가 확인된 구장이 없어요. 구장 찾기에서 골라 주세요'); go('pg-venues'); return; }
+  location.hash = '#/course/' + courses[0].id;   // 구장 상세 화면에 주변 맛집이 함께 나와요
 }
 function renderMy() {
   const box = document.getElementById('my-body');
