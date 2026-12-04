@@ -1,0 +1,53 @@
+2026-11-01T09:21:42 P1 PASS 43/43
+PASS 비회원 첫 화면은 홈(로그인 강제 없음) 
+PASS 핵심 서비스 4개 순서 (구장→함께→대회→경기관리) 구장 찾기 / 함께 치기 / 대회 정보 / 경기 관리
+PASS 하단 메뉴 5개 (홈·구장·모임·경기·MY) 
+PASS 상단 지역 선택·통합검색 존재 
+PASS 지역 선택 목록 채워짐 options=18
+PASS 회원 전용 항목에만 로그인 표시 (경기관리) locks=1
+PASS 로고 이미지 포함 
+PASS 비회원: 경기관리 클릭 시 로그인 화면 
+PASS 구장 검색: 검증된 구장 이름으로 찾기 (비회원) count=1
+PASS 구장 검색: 지역 필터 부산 = 데이터의 부산 구장 수 count=5 data=5
+PASS 구장 상세 페이지: 고유 주소(#/course/…)로 열림 
+PASS 구장 상세: 출처·확인일 표시 
+PASS 구장 길찾기 링크 (키 없이 외부 지도) 
+PASS 구장 목록에 이미지 태그 없음 (외부 HTML 미삽입) 
+PASS 구장 주변 맛집: 좌표 기준 서버 경유 검색 결과 표시 
+PASS 대회 정보 페이지 열림 (비회원) 
+PASS 유튜브 영상 목록 표시 (서버 API 경유, 비회원) 가상 파크골프 영상
+가상채널 · 2026-01-01
+
+YouTube Da
+PASS 유튜브 탭 전환: 선택 상태 표시 
+PASS 대회 정보: 예정 대회 없음 안내 + 지난 대회(공식 자료) 표시 
+PASS 대회 정보: 외부 검색 링크 2개 (https, noopener, 새 창) count=2
+PASS 외부 뉴스 프록시 요청 없음 (allorigins) 
+PASS Club Pro: 비회원에게는 운영 동호회 없음 안내 + 무료 화면 ‹ 홈
+동호회 운영자 Club Pro
+도움말
+
+데모 화면입니다. 실제 결제는 열려 있지 않아요. 'Pro 체험'은 이 기기에서 기능을 미리 보는 기능이며 구독·결제 상태와 무관합니다. 운영 서버 권한이 아닙니다.
+
+
+PASS Club Pro: 결제 버튼 없음 (데모 체험 토글만) 
+PASS 로그인 후 홈 회원 영역 표시 
+PASS 로그인 후 상단 링크가 '내 경기'로 바뀜 
+PASS 회원: 경기관리 페이지 진입 
+PASS 회원: 새 경기 만들기 화면 진입 (기존 기능) 
+PASS 서비스워커 캐시: 외부 URL 없음 caches=['parkda-v2'] external=0
+PASS 미리보기(?local=1): Supabase 호출 0건 calls=0
+PASS 기존 게임 링크(?game=) 재방문 자동 참가 S.mid=TEST_PRESERVE_0001
+PASS 반응형 360px: 가로 스크롤 없음 scrollWidth=360
+PASS 반응형 360px: 핵심 서비스 카드 2열 cols=2
+PASS 반응형 390px: 가로 스크롤 없음 scrollWidth=390
+PASS 반응형 390px: 핵심 서비스 카드 2열 cols=2
+PASS 반응형 768px: 가로 스크롤 없음 scrollWidth=768
+PASS 반응형 768px: 핵심 서비스 카드 2열 cols=2
+PASS 반응형 1280px: 가로 스크롤 없음 scrollWidth=1280
+PASS 반응형 1280px: 핵심 서비스 카드 2열 cols=2
+PASS 접근성: 모든 버튼·링크·입력에 이름 있음 
+PASS 접근성: html lang=ko 
+PASS JavaScript 오류 없음 
+PASS 예기치 않은 대화상자 없음 
+PASS 외부 요청은 스텁/차단으로만 처리 (Supabase 실제 호출 없음) 차단된 외부 요청 20건
