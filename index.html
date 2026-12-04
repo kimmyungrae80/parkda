@@ -1317,6 +1317,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <form class="hub-search" onsubmit="venueSearchFromForm(event)" role="search">
  <label class="hub-sr" for="venue-region">지역 선택</label>
  <select id="venue-region" class="hub-input" aria-label="지역 선택" onchange="filterVenues()"></select>
+ <label class="hub-sr" for="venue-district">시·군·구</label><select id="venue-district" class="hub-input" aria-label="시·군·구" onchange="filterVenues()"><option value="">전체 시·군·구</option></select>
  <label class="hub-sr" for="venue-q">구장 이름</label>
  <input id="venue-q" class="hub-input" type="search" placeholder="구장 이름 (예: 한강)" autocomplete="off">
  <button class="hub-btn" type="submit">검색</button>
@@ -1874,6 +1875,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="card">
  <div class="card-hd"> 전체 현황</div>
  <div class="card-bd" id="admin-stats"></div>
+ <div class="card-bd"><a class="btn btn-gray" href="/admin/courses.html">구장 데이터 관리</a><p>서버에서 별도 관리자 권한을 확인합니다.</p></div>
  </div>
 
  <div style="padding:0 14px 8px;font-size:14px;font-weight:700;color:var(--gray4)">전체 경기 목록</div>
@@ -2280,7 +2282,13 @@ async function loadJson(path) {
   if (!r.ok) throw new Error(path);
   return r.json();
 }
-async function getCourses() { if (!_courses) _courses = await loadJson('data/verified/courses.json'); return _courses; }
+async function getCourses() {
+  if (!_courses) {
+    try { const r = await loadJson('/api/courses'); _courses = r.courses; if (!Array.isArray(_courses)) throw new Error('invalid_catalogue'); }
+    catch (e) { _courses = await loadJson('data/verified/courses.json'); }
+  }
+  return _courses;
+}
 async function getTournaments() { if (!_tournaments) _tournaments = await loadJson('data/verified/tournaments.json'); return _tournaments; }
 async function apiJson(url) {
   const r = await fetch(url);
@@ -2389,11 +2397,18 @@ async function filterVenues() {
   try { courses = await getCourses(); } catch (e) { list.innerHTML = hubMsg('구장 정보를 불러오지 못했어요.'); return; }
   const region = document.getElementById('venue-region').value;
   const q = document.getElementById('venue-q').value.trim().toLowerCase();
+  const districtSelect = document.getElementById('venue-district');
+  const districtOptions = [...new Set(courses.filter(c => !region || c.region === region).map(c => c.city || c.district).filter(Boolean))].sort();
+  const districtValue = districtSelect.value;
+  districtSelect.innerHTML = '<option value="">전체 시·군·구</option>' + districtOptions.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('');
+  districtSelect.value = districtOptions.includes(districtValue) ? districtValue : '';
+  const district = districtSelect.value;
   const favOnly = document.getElementById('venue-fav-only').checked;
   const fav = favIds();
   const words = q.split(/\s+/).filter(Boolean);
   _shown = courses.filter(c =>
     (!region || c.region === region) &&
+    (!district || (c.city || c.district) === district) &&
     (!favOnly || fav.includes(c.id)) &&
     words.every(w => ((c.name || '') + ' ' + (c.address || '') + ' ' + (c.city || '') + ' ' + (c.region || '')).toLowerCase().includes(w)));
   const withCoord = _shown.filter(c => c.map_visible).length;
@@ -2405,8 +2420,10 @@ async function filterVenues() {
   list.innerHTML = summary + _shown.map((c, i) => venueCardHtml(c, i, fav.includes(c.id))).join('');
   if (_venueView === 'map') renderVenueMap();
 }
+function courseOperatingLabel(c){return ({open:'운영 안내 확인',trial:'시범운영',seasonal_closed:'시즌 운영 종료·휴장',temporarily_closed:'이용 중단',planned:'개장 예정',expansion:'확장 시설 확인'})[c.operating_status] || '미확인';}
 function venueCardHtml(c, i, isFav) {
   return `<article class="hub-venue">
+    ${c.operating_status ? `<p class="hub-badge">${escHtml(courseOperatingLabel(c))}</p>` : ''}
     <div class="hub-vt-row">
       <h3 class="hub-vt"><a href="#/course/${escHtml(c.id)}">${escHtml(c.name)}</a></h3>
       <button class="hub-fav${isFav ? ' on' : ''}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="즐겨찾기" onclick="onFavClick('${escHtml(c.id)}', this)">${isFav ? '★' : '☆'}</button>
@@ -2500,6 +2517,8 @@ function renderCourse(c) {
       </div>
       <p class="hub-badge">${escHtml(STATUS_LABEL[c.verification_status] || '')} · 확인일 ${escHtml(c.verified_at || c.sources?.[0]?.collected_at || '')}</p>
       <dl class="hub-dl">
+        <dt>운영 상태</dt><dd>${escHtml(({open:'운영 안내 확인',trial:'시범운영',seasonal_closed:'시즌 운영 종료·휴장',temporarily_closed:'이용 중단',planned:'개장 예정',expansion:'확장 시설 확인'})[c.operating_status] || '미확인')}${c.status_note ? ' · ' + escHtml(c.status_note) : ''}</dd>
+        <dt>공인인증</dt><dd>${c.certification_status === 'valid' ? '유효기간과 출처가 확인된 공인인증' : '미확인'}${(c.certifications || []).map(cert => `<p>${escHtml(cert.certification_number || '인증번호 미확인')} · ${escHtml(cert.current_status === 'valid' ? '유효' : cert.current_status === 'expired' ? '만료' : '유효기간 미확인')} · ${escHtml(cert.valid_from || '시작일 미확인')} ~ ${escHtml(cert.valid_until || '종료일 미확인')}</p>`).join('')}</dd>
         <dt>주소</dt><dd>${val(c.address)}</dd>
         <dt>지역</dt><dd>${val(c.region)}${c.city ? ' · ' + escHtml(c.city) : ''}</dd>
         <dt>홀 수</dt><dd>${val(c.holes, '홀')}${c.course_count ? ' · ' + escHtml(String(c.course_count)) + '코스' : ''}</dd>
