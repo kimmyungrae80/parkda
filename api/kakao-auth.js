@@ -38,14 +38,22 @@ module.exports = async function handler(req, res) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' },
       body: new URLSearchParams({ grant_type: 'authorization_code', client_id: key, redirect_uri: redirectUri, code }),
     });
-    if (!tokenRes.ok) return send(res, 401, { error: 'token_exchange_failed' });
+    if (!tokenRes.ok) {
+      const e = await tokenRes.json().catch(() => ({}));
+      console.error('kakao token exchange failed', tokenRes.status, e.error, e.error_code, e.error_description);
+      return send(res, 401, { error: 'token_exchange_failed' });
+    }
     const token = await tokenRes.json();
     if (!token.access_token) return send(res, 401, { error: 'no_access_token' });
 
     const meRes = await fetch('https://kapi.kakao.com/v2/user/me', {
       headers: { Authorization: 'Bearer ' + token.access_token },
     });
-    if (!meRes.ok) return send(res, 502, { error: 'userinfo_failed' });
+    if (!meRes.ok) {
+      const e = await meRes.json().catch(() => ({}));
+      console.error('kakao userinfo failed', meRes.status, e.code, e.msg);
+      return send(res, 502, { error: 'userinfo_failed' });
+    }
     const me = await meRes.json();
     const nickname = (me.kakao_account && me.kakao_account.profile && me.kakao_account.profile.nickname)
       || (me.properties && me.properties.nickname) || '카카오사용자';
