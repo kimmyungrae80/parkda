@@ -1,0 +1,31 @@
+{
+  "name": "parkda",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sw.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib",
+    "test": "tests"
+  },
+  "scripts": {
+    "test:course-sync": "python3 -m unittest discover -s tools/parkda-course-sync -p \"test_*.py\" && node --test tests/unit/course-sync.test.js && node tests/db/course-sync.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimmyungrae80/parkda.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kimmyungrae80/parkda/issues"
+  },
+  "homepage": "https://github.com/kimmyungrae80/parkda#readme",
+  "dependencies": {
+    "@vercel/functions": "^3.12.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

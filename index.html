@@ -858,6 +858,33 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
 .dafun-biz .dafun-actions{margin-top:24px;}
 .dafun-biz-text .dafun-primary{box-shadow:none;}
 .dafun-source{margin:24px 0 80px;color:#6b6178;font-size:14px;border-top:1px solid #ece6f2;padding-top:20px;}
+
+/* 아티타야 실제 골프장 사진과 제휴 여행지 */
+.dafun-real-photo{display:block;position:relative;overflow:hidden;margin:0;border-radius:20px;background:#eff2ed;min-width:0;}
+.dafun-real-photo img{display:block;width:100%;height:auto;object-fit:cover;}
+.dafun-real-photo figcaption{padding:10px 14px;color:var(--dafun-muted);font-size:14px;line-height:1.5;background:#f5f3f7;}
+.dafun-concept-photo img{aspect-ratio:3/2;}
+.dafun-biz-festival .dafun-concept-photo,.dafun-biz-shop .dafun-concept-photo{order:-1;}
+@media(max-width:760px){.dafun-biz-festival .dafun-concept-photo,.dafun-biz-shop .dafun-concept-photo{order:0;}}
+.dafun-golf-hero{margin-top:28px;}.dafun-golf-hero img{max-height:360px;object-position:50% 60%;}
+.dafun-partner-jump{display:inline-block;margin-top:18px;font-size:16px;line-height:1.5;}
+.dafun-partner-section{padding:12px 0 72px;scroll-margin-top:28px;}
+.dafun-partner-heading{max-width:650px;margin-bottom:30px;}.dafun-partner-heading h2{font-size:clamp(30px,4vw,44px);}
+.dafun-partner-heading>p:last-child{margin:14px 0 0;color:var(--dafun-muted);font-size:17px;line-height:1.7;}
+.dafun-partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}
+.dafun-partner-card{overflow:hidden;border:1px solid #e6e1eb;border-radius:20px;background:#fff;min-width:0;}
+.dafun-partner-photo{display:block;overflow:hidden;background:#e4ece3;}.dafun-partner-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .25s ease;}
+.dafun-partner-photo:hover img{transform:scale(1.025);}.dafun-partner-card-body{padding:24px;}
+.dafun-partner-location{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:#665473;font-size:14px;font-weight:700;}
+.dafun-partner-location span{color:#3b1f5c;background:#f0ebf5;border-radius:20px;padding:4px 10px;white-space:nowrap;}
+.dafun-partner-card h3{margin:0;color:var(--dafun-ink);font-size:26px;line-height:1.3;letter-spacing:-.035em;}
+.dafun-partner-description{margin:12px 0 20px;color:var(--dafun-muted);font-size:16px;line-height:1.7;}
+.dafun-partner-official{display:inline-flex;align-items:center;min-height:44px;color:#3b1f5c;font-size:15px;font-weight:700;text-underline-offset:4px;}
+.dafun-partner-credit{margin:22px 0 0;color:#6b6178;font-size:14px;line-height:1.7;}.dafun-partner-credit a{color:inherit;text-underline-offset:3px;}
+.dafun-partner-section a:focus-visible,.dafun-partner-jump:focus-visible{outline:3px solid #724798;outline-offset:4px;}
+@media(max-width:600px){.dafun-partner-grid{grid-template-columns:1fr;gap:22px;}.dafun-partner-section{padding-bottom:44px;}.dafun-partner-card-body{padding:20px;}.dafun-partner-card h3{font-size:24px;}.dafun-partner-heading{margin-bottom:24px;}.dafun-golf-hero img{min-height:210px;}.dafun-biz-travel .dafun-real-photo img{min-height:190px;}}
+@media(prefers-reduced-motion:reduce){.dafun-partner-photo img{transition:none;}.dafun-partner-photo:hover img{transform:none;}}
+
 /* ── 가로 폭 축소: 내용 980px 가운데 정렬 (Apple식 여백) ── */
 #pg-home .home-top-row,#pg-home .svc-grid,#pg-home .home-sec,#pg-home .home-search,#pg-home .mk-quick,#pg-home .home-list,
 #pg-home .pd-editorial-service-heading,#pg-home .dafun-home,#pg-dafun .hub-pad,#pg-dafun .dafun-hero,#pg-dafun .dafun-source {max-width:980px!important;margin-left:auto!important;margin-right:auto!important;}
@@ -1353,6 +1380,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <form class="hub-search" onsubmit="venueSearchFromForm(event)" role="search">
  <label class="hub-sr" for="venue-region">지역 선택</label>
  <select id="venue-region" class="hub-input" aria-label="지역 선택" onchange="filterVenues()"></select>
+ <label class="hub-sr" for="venue-district">시·군·구</label><select id="venue-district" class="hub-input" aria-label="시·군·구" onchange="filterVenues()"><option value="">전체 시·군·구</option></select>
  <label class="hub-sr" for="venue-q">구장 이름</label>
  <input id="venue-q" class="hub-input" type="search" placeholder="구장 이름 (예: 한강)" autocomplete="off">
  <button class="hub-btn" type="submit">검색</button>
@@ -1425,9 +1453,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-tournaments">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>전국 파크골프 대회 정보</h2></div>
  <div class="hub-pad">
- <p class="hub-note">대회 소식과 뉴스를 모아 보여드려요. 일정과 참가 신청은 반드시 주최 측 공지에서 확인하세요.</p>
+ <p class="hub-note">최근 확인·수정된 대회 정보부터 보여드려요. 일정과 참가 신청은 반드시 주최 측 공지에서 확인하세요.</p>
  <div class="hub-box">
- <div class="hub-box-h"><h3>대회 · 뉴스</h3></div>
+ <div class="hub-box-h"><h3>대회 · 뉴스 · 최신화 순</h3></div>
  <div id="news-body" class="hub-list"></div>
  </div>
  </div>
@@ -1460,60 +1488,89 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
   <p class="dafun-kicker">Dafun Company</p>
   <h1>또 다른 나를 만난다.</h1>
   <p>파크골프에서 시작하는 여행, 축제, 배움과 즐길 거리.</p>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/hero.svg" alt="샘플 일러스트: 현장 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo dafun-golf-hero"><img src="assets/dafun/artitaya/bangkok-sunset.jpg" alt="방콕 아티타야 CC의 노을과 호수 옆 페어웨이" loading="lazy" decoding="async" width="1120" height="500"><figcaption>방콕 아티타야 CC · 사진 출처: 아티타야 공식 홈페이지</figcaption></figure>
  </header>
 
  <article class="dafun-biz dafun-biz-travel">
   <div class="dafun-biz-text">
    <h2>여행</h2>
    <p>스포츠 여행과 캠프, 파크골프 단체 여행, 시니어 수학여행.</p>
-   <p class="dafun-note">여행지 소개(아티타야·보르네오·치앙마이·홋카이도)는 공개 가능한 사업 자료를 확인한 뒤 게시합니다.</p>
+   <p class="dafun-note">다펀컴퍼니와 제휴한 아티타야의 해외 골프장 4곳을 만나보세요. 태국부터 말레이시아, 일본까지 여행지에 맞는 골프 여행을 함께 준비합니다.</p>
+   <button type="button" class="dafun-link dafun-partner-jump" onclick="dafunShowPartners()">제휴 골프장 살펴보기</button>
    <button type="button" class="dafun-primary" onclick="dafunInquiry('여행')">여행·단체 문의</button>
   </div>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/travel.svg" alt="샘플 일러스트: 여행 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo"><img src="assets/dafun/artitaya/chiang-mai-fairway.jpg" alt="태국 치앙마이 CC의 나무와 호수로 둘러싸인 그린" loading="lazy" decoding="async" width="1120" height="500"><figcaption>치앙마이 CC · 아티타야 공식 사진</figcaption></figure>
  </article>
+
+ <section class="dafun-partner-section" id="dafun-partner-courses" aria-labelledby="dafun-partner-title">
+  <div class="dafun-partner-heading"><p class="dafun-kicker">Dafun Company × Artitaya</p><h2 id="dafun-partner-title">라운드가 여행이 되는 곳.</h2><p>다펀컴퍼니의 제휴 파트너 아티타야와 함께하는 네 곳의 골프 여행.</p></div>
+  <div class="dafun-partner-grid">
+
+   <article class="dafun-partner-card">
+    <a class="dafun-partner-photo" href="https://www.artitaya.com/sub.php?code=RXR2HJSY" target="_blank" rel="noopener noreferrer" aria-label="아티타야 CC 공식 안내 새 창"><img src="assets/dafun/artitaya/bangkok-course.jpg" alt="방콕 아티타야 CC의 호수와 페어웨이" width="1120" height="500" loading="lazy" decoding="async"></a>
+    <div class="dafun-partner-card-body"><p class="dafun-partner-location">태국 · 방콕<span>36홀</span></p><h3>아티타야 CC</h3><p class="dafun-partner-description">호수와 나무가 어우러진 코스에서 즐기는 태국 골프 여행.</p><a class="dafun-partner-official" href="https://www.artitaya.com/sub.php?code=RXR2HJSY" target="_blank" rel="noopener noreferrer">공식 골프장 안내</a></div>
+   </article>
+
+   <article class="dafun-partner-card">
+    <a class="dafun-partner-photo" href="https://www.artitaya.com/sub.php?code=SKI92HYQ" target="_blank" rel="noopener noreferrer" aria-label="치앙마이 CC 공식 안내 새 창"><img src="assets/dafun/artitaya/chiang-mai-course.jpg" alt="치앙마이 CC의 산을 배경으로 펼쳐진 골프 코스" width="1120" height="500" loading="lazy" decoding="async"></a>
+    <div class="dafun-partner-card-body"><p class="dafun-partner-location">태국 · 치앙마이<span>27홀</span></p><h3>치앙마이 CC</h3><p class="dafun-partner-description">산과 녹음을 배경으로 서로 다른 매력의 코스를 만나는 여행.</p><a class="dafun-partner-official" href="https://www.artitaya.com/sub.php?code=SKI92HYQ" target="_blank" rel="noopener noreferrer">공식 골프장 안내</a></div>
+   </article>
+
+   <article class="dafun-partner-card">
+    <a class="dafun-partner-photo" href="https://www.artitaya.com/sub.php?code=DSO89IMN" target="_blank" rel="noopener noreferrer" aria-label="보르네오 CC 공식 안내 새 창"><img src="assets/dafun/artitaya/borneo-course.jpg" alt="보르네오 CC의 바다와 맞닿은 골프 코스" width="1120" height="500" loading="lazy" decoding="async"></a>
+    <div class="dafun-partner-card-body"><p class="dafun-partner-location">말레이시아 · 보르네오<span>18홀</span></p><h3>보르네오 CC</h3><p class="dafun-partner-description">남중국해를 마주한 해안 코스에서 누리는 라운드와 휴식.</p><a class="dafun-partner-official" href="https://www.artitaya.com/sub.php?code=DSO89IMN" target="_blank" rel="noopener noreferrer">공식 골프장 안내</a></div>
+   </article>
+
+   <article class="dafun-partner-card">
+    <a class="dafun-partner-photo" href="https://www.artitaya.com/sub.php?code=hkIntroduction" target="_blank" rel="noopener noreferrer" aria-label="홋카이도 CC 공식 안내 새 창"><img src="assets/dafun/artitaya/hokkaido-course.jpg" alt="홋카이도 CC의 고마가타케산과 초록빛 페어웨이" width="1120" height="500" loading="lazy" decoding="async"></a>
+    <div class="dafun-partner-card-body"><p class="dafun-partner-location">일본 · 홋카이도<span>36홀</span></p><h3>홋카이도 CC</h3><p class="dafun-partner-description">고마가타케산 풍경과 함께 오누마·프린스 두 코스를 즐기는 여행.</p><a class="dafun-partner-official" href="https://www.artitaya.com/sub.php?code=hkIntroduction" target="_blank" rel="noopener noreferrer">공식 골프장 안내</a></div>
+   </article>
+
+  </div>
+  <p class="dafun-partner-credit">사진·골프장 정보 출처: <a href="https://www.artitaya.com/" target="_blank" rel="noopener noreferrer">아티타야 공식 홈페이지</a>. 여행 일정과 이용 조건은 문의 시 확인해 주세요.</p>
+ </section>
 
  <article class="dafun-biz dafun-biz-festival">
   <div class="dafun-biz-text">
    <h2>축제</h2>
-   <p>파크골프 대회, 문화 페스티벌, 공연·체험, 지자체·협회 공동기획.</p>
+   <p>파크골프 대회에 노래자랑과 댄스파티를 더해, 함께 즐기고 어울리는 축제를 만듭니다.</p>
    <p class="dafun-note">다펀 기획 행사는 다펀컴퍼니 주최입니다. 파크다 대회 정보는 <button type="button" class="dafun-link" onclick="go('pg-tournaments')">여기서 보기</button></p>
    <button type="button" class="dafun-primary" onclick="dafunInquiry('축제')">대회·축제 협업 문의</button>
   </div>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/festival.svg" alt="샘플 일러스트: 축제 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/festival.webp" alt="노래자랑 무대와 댄스파티를 함께 즐기는 파크골프 축제 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>노래자랑 · 댄스파티 · AI 제작 이미지</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-edu">
   <div class="dafun-biz-text">
    <h2>교육</h2>
-   <p>시니어 스쿨, 파크골프 입문, 문화·교육 프로그램.</p>
+   <p>철학과 인문학으로 생각을 나누고, 파크골프 교육으로 몸과 마음의 배움을 이어갑니다.</p>
    <p class="dafun-note">일정과 가격은 준비되는 대로 공지합니다. 현재 <strong>준비 중</strong>입니다.</p>
    <button type="button" class="dafun-primary" onclick="dafunInquiry('교육')">교육 프로그램 문의</button>
   </div>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/education.svg" alt="샘플 일러스트: 교육 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/education.webp" alt="책과 파크골프 도구를 곁에 두고 철학과 인문학을 토론하는 성인 학습자들" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>철학 · 인문학 · 파크골프 교육 · AI 제작 이미지</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-media">
   <div class="dafun-biz-text">
    <h2>미디어</h2>
-   <p>파크골프 유튜브 생중계, 하이라이트, 선수 인터뷰, 행사 영상 제작.</p>
+   <p>파크골프 대회 현장을 라이브방송으로 전합니다. 생중계부터 하이라이트, 선수 인터뷰까지 함께합니다.</p>
    <p class="dafun-note">공개된 영상은 바로 볼 수 있습니다. 경기 타수·순위 연동 중계는 구현 상태에 맞춰 안내합니다.</p>
    <div class="dafun-actions">
     <button type="button" class="dafun-ghost" onclick="go('pg-video')">공개 영상 보기</button>
     <button type="button" class="dafun-primary" onclick="dafunInquiry('미디어')">방송·영상 제작 문의</button>
    </div>
   </div>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/media.svg" alt="샘플 일러스트: 미디어 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/media.webp" alt="파크골프 대회 경기 장면을 카메라와 모니터로 생중계하는 방송 제작진" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>파크골프 대회 라이브방송 · AI 제작 이미지</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-shop">
   <div class="dafun-biz-text">
    <h2>쇼핑</h2>
-   <p>파크골프·스포츠·여행용품. 파크다 용품마켓에서 함께 보실 수 있습니다.</p>
+   <p>33dafun의 파크골프 용품. 클럽과 공, 가방부터 장갑과 액세서리까지 라운드를 준비하는 즐거움을 담습니다.</p>
    <p class="dafun-note">다펀 상품은 판매처와 판매 상태가 확인된 경우에만 표시합니다. 현재 <strong>준비 중</strong>입니다.</p>
    <button type="button" class="dafun-ghost" onclick="go('pg-market')">용품마켓 보기</button>
   </div>
-  <figure class="dafun-photo-slot dafun-sample"><img src="assets/dafun/shop.svg" alt="샘플 일러스트: 쇼핑 (실제 행사 사진 아님)" loading="lazy" width="1200" height="800"><figcaption>샘플 이미지 · 실제 행사 아님</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/shop.webp" alt="33dafun 파크골프 클럽, 컬러 공, 가방, 장갑과 액세서리 구성 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>33dafun 용품 구성 예시 · AI 제작 이미지</figcaption></figure>
  </article>
 
  <p class="dafun-source">출처 구분: 파크다 대회 정보는 파크다가 정리한 목록이고, 다펀 기획 행사는 다펀컴퍼니가 주최합니다.</p>
@@ -1910,6 +1967,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="card">
  <div class="card-hd"> 전체 현황</div>
  <div class="card-bd" id="admin-stats"></div>
+ <div class="card-bd"><a class="btn btn-gray" href="/admin/courses.html">구장 데이터 관리</a><p>서버에서 별도 관리자 권한을 확인합니다.</p></div>
  </div>
 
  <div style="padding:0 14px 8px;font-size:14px;font-weight:700;color:var(--gray4)">전체 경기 목록</div>
@@ -2106,12 +2164,13 @@ function makeUniqueCode() {
 
 
 /* ══ 카카오 로그인 ══ */
-const KAKAO_KEY = 'eabfd4e97064004b40404d6a25b8c743'; // ← 카카오 앱 키 입력
+// 카카오 JavaScript 키 (공개 키: 프런트에 두어도 되며, 카카오 콘솔 > 플랫폼 키 > JavaScript 키)
+const KAKAO_JS_KEY = '1f61ed2143bb0567405d3c00a520cfce';
 
 function kakaoInit() {
   return new Promise((resolve) => {
     if (window.Kakao) {
-      try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_KEY); } catch(e) {}
+      try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY); } catch(e) {}
       resolve();
       return;
     }
@@ -2120,7 +2179,7 @@ function kakaoInit() {
     s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
     s.crossOrigin = 'anonymous';
     s.onload = () => {
-      try { Kakao.init(KAKAO_KEY); } catch(e) {}
+      try { Kakao.init(KAKAO_JS_KEY); } catch(e) {}
       resolve();
     };
     s.onerror = () => resolve(); // 실패해도 계속
@@ -2130,27 +2189,12 @@ function kakaoInit() {
 
 async function kakaoLogin() {
   await kakaoInit();
-  if (!window.Kakao || !Kakao.isInitialized()) {
-    _showKakaoFallback('카카오 앱 설정이 필요해요. 아래에 직접 입력해 주세요 ');
+  if (!window.Kakao || !KAKAO_JS_KEY || !Kakao.isInitialized() || typeof Kakao.Auth?.authorize !== 'function') {
+    _showKakaoFallback('카카오 로그인을 준비 중이에요. 아래에 직접 입력해 주세요 ');
     return;
   }
-  try {
-    Kakao.Auth.login({
-      success: function(auth) { handleKakaoAuth(); },
-      fail: function(e) {
-        try {
-          Kakao.Auth.authorize({
-            redirectUri: location.origin + location.pathname,
-            prompt: 'select_account'
-          });
-        } catch(e2) {
-          _showKakaoFallback('카카오 도메인 설정이 필요해요. 아래에 직접 입력해 주세요 ');
-        }
-      }
-    });
-  } catch(e) {
-    _showKakaoFallback('카카오 로그인을 사용할 수 없어요. 아래에 직접 입력해 주세요 ');
-  }
+  // 리다이렉트 방식: 인가 후 같은 주소로 돌아오면 kakaoHandleRedirect 가 code 를 처리한다.
+  Kakao.Auth.authorize({ redirectUri: location.origin + '/', prompt: 'select_account' });
 }
 
 function _showKakaoFallback(msg) {
@@ -2165,34 +2209,40 @@ function _showKakaoFallback(msg) {
   }, 400);
 }
 
-// 카카오 인증 후 사용자 정보 처리
-async function handleKakaoAuth() {
+// 카카오 인증 후 돌아온 주소의 code 를 서버에서 사용자 정보로 교환
+async function kakaoHandleRedirect() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('code') && !q.has('error')) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (q.has('error')) { toast('카카오 로그인을 취소했어요'); return; }
   try {
-    const token = Kakao.Auth.getAccessToken();
-    if (!token) return;
-    const res = await fetch('https://kapi.kakao.com/v2/user/me', {
-      headers: { Authorization: 'Bearer ' + token }
+    const r = await fetch('/api/kakao-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: q.get('code'), redirect_uri: location.origin + '/' })
     });
-    const data = await res.json();
-    const kakaoName = data.kakao_account?.profile?.nickname
-                   || data.properties?.nickname
-                   || '카카오사용자';
-    const kakaoId   = String(data.id);
-    const fakePhone = 'KK' + kakaoId.slice(-8);
-    const saved = lsGet('user');
-    if (saved && saved.phone === fakePhone) {
-      S.user = saved; finishLogin();
-      toast(` ${saved.name}님, 반갑습니다!`);
-    } else {
-      S.user = { name: kakaoName, phone: fakePhone,
-        club: '', region: '', role: '일반회원',
-        privacyAgreed: true, kakao: true };
-      lsSet('user', S.user);
-      finishLogin();
-      toast(` ${kakaoName}님, PARKDA에 오신 걸 환영해요!`);
-    }
-  } catch(e) {
-    toast('카카오 정보를 불러오지 못했어요: ' + e.message);
+    if (!r.ok) throw new Error('auth_' + r.status);
+    const me = await r.json();
+    applyKakaoProfile(me.id, me.nickname);
+  } catch (e) {
+    toast('카카오 로그인에 실패했어요. 다시 시도해 주세요');
+  }
+}
+window.addEventListener('DOMContentLoaded', kakaoHandleRedirect);
+
+function applyKakaoProfile(kakaoId, kakaoName) {
+  const fakePhone = 'KK' + String(kakaoId).slice(-8);
+  const saved = lsGet('user');
+  if (saved && saved.phone === fakePhone) {
+    S.user = saved; finishLogin();
+    toast(` ${saved.name}님, 반갑습니다!`);
+  } else {
+    S.user = { name: kakaoName, phone: fakePhone,
+      club: '', region: '', role: '일반회원',
+      privacyAgreed: true, kakao: true };
+    lsSet('user', S.user);
+    finishLogin();
+    toast(` ${kakaoName}님, PARKDA에 오신 걸 환영해요!`);
   }
 }
 
@@ -2305,6 +2355,7 @@ const PENDING = '정보 확인 중';
 const STATUS_LABEL = {
   official_page_checked: '공식 페이지 직접 확인',
   official_dataset: '공공데이터 기준 (현장 확인 전)',
+  public_report_checked: '공개 보도 교차 확인',
 };
 let _courses = null, _tournaments = null, _leafletReady = null;
 let _shown = [];           // 목록에 보이는 구장 (인덱스로만 참조)
@@ -2316,7 +2367,13 @@ async function loadJson(path) {
   if (!r.ok) throw new Error(path);
   return r.json();
 }
-async function getCourses() { if (!_courses) _courses = await loadJson('data/verified/courses.json'); return _courses; }
+async function getCourses() {
+  if (!_courses) {
+    try { const r = await loadJson('/api/courses'); _courses = r.courses; if (!Array.isArray(_courses)) throw new Error('invalid_catalogue'); }
+    catch (e) { _courses = await loadJson('data/verified/courses.json'); }
+  }
+  return _courses;
+}
 async function getTournaments() { if (!_tournaments) _tournaments = await loadJson('data/verified/tournaments.json'); return _tournaments; }
 async function apiJson(url) {
   const r = await fetch(url);
@@ -2425,11 +2482,18 @@ async function filterVenues() {
   try { courses = await getCourses(); } catch (e) { list.innerHTML = hubMsg('구장 정보를 불러오지 못했어요.'); return; }
   const region = document.getElementById('venue-region').value;
   const q = document.getElementById('venue-q').value.trim().toLowerCase();
+  const districtSelect = document.getElementById('venue-district');
+  const districtOptions = [...new Set(courses.filter(c => !region || c.region === region).map(c => c.city || c.district).filter(Boolean))].sort();
+  const districtValue = districtSelect.value;
+  districtSelect.innerHTML = '<option value="">전체 시·군·구</option>' + districtOptions.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('');
+  districtSelect.value = districtOptions.includes(districtValue) ? districtValue : '';
+  const district = districtSelect.value;
   const favOnly = document.getElementById('venue-fav-only').checked;
   const fav = favIds();
   const words = q.split(/\s+/).filter(Boolean);
   _shown = courses.filter(c =>
     (!region || c.region === region) &&
+    (!district || (c.city || c.district) === district) &&
     (!favOnly || fav.includes(c.id)) &&
     words.every(w => ((c.name || '') + ' ' + (c.address || '') + ' ' + (c.city || '') + ' ' + (c.region || '')).toLowerCase().includes(w)));
   const withCoord = _shown.filter(c => c.map_visible).length;
@@ -2441,8 +2505,10 @@ async function filterVenues() {
   list.innerHTML = summary + _shown.map((c, i) => venueCardHtml(c, i, fav.includes(c.id))).join('');
   if (_venueView === 'map') renderVenueMap();
 }
+function courseOperatingLabel(c){return ({open:'운영 안내 확인',trial:'시범운영',seasonal_closed:'시즌 운영 종료·휴장',temporarily_closed:'이용 중단',planned:'개장 예정',expansion:'확장 시설 확인'})[c.operating_status] || '미확인';}
 function venueCardHtml(c, i, isFav) {
   return `<article class="hub-venue">
+    ${c.operating_status ? `<p class="hub-badge">${escHtml(courseOperatingLabel(c))}</p>` : ''}
     <div class="hub-vt-row">
       <h3 class="hub-vt"><a href="#/course/${escHtml(c.id)}">${escHtml(c.name)}</a></h3>
       <button class="hub-fav${isFav ? ' on' : ''}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="즐겨찾기" onclick="onFavClick('${escHtml(c.id)}', this)">${isFav ? '★' : '☆'}</button>
@@ -2503,6 +2569,7 @@ async function renderVenueMap() {
 
 /* ── 구장 상세 (고유 주소: #/course/<id>) ── */
 async function openCourseFromHash() {
+  if (location.hash === '#/dafun') { go('pg-dafun'); return true; }
   const m = location.hash.match(/^#\/course\/([\w-]+)$/);
   if (!m) return false;
   const courses = await getCourses();
@@ -2536,6 +2603,8 @@ function renderCourse(c) {
       </div>
       <p class="hub-badge">${escHtml(STATUS_LABEL[c.verification_status] || '')} · 확인일 ${escHtml(c.verified_at || c.sources?.[0]?.collected_at || '')}</p>
       <dl class="hub-dl">
+        <dt>운영 상태</dt><dd>${escHtml(({open:'운영 안내 확인',trial:'시범운영',seasonal_closed:'시즌 운영 종료·휴장',temporarily_closed:'이용 중단',planned:'개장 예정',expansion:'확장 시설 확인'})[c.operating_status] || '미확인')}${c.status_note ? ' · ' + escHtml(c.status_note) : ''}</dd>
+        <dt>공인인증</dt><dd>${c.certification_status === 'valid' ? '유효기간과 출처가 확인된 공인인증' : '미확인'}${(c.certifications || []).map(cert => `<p>${escHtml(cert.certification_number || '인증번호 미확인')} · ${escHtml(cert.current_status === 'valid' ? '유효' : cert.current_status === 'expired' ? '만료' : '유효기간 미확인')} · ${escHtml(cert.valid_from || '시작일 미확인')} ~ ${escHtml(cert.valid_until || '종료일 미확인')}</p>`).join('')}</dd>
         <dt>주소</dt><dd>${val(c.address)}</dd>
         <dt>지역</dt><dd>${val(c.region)}${c.city ? ' · ' + escHtml(c.city) : ''}</dd>
         <dt>홀 수</dt><dd>${val(c.holes, '홀')}${c.course_count ? ' · ' + escHtml(String(c.course_count)) + '코스' : ''}</dd>
@@ -2657,20 +2726,25 @@ function videoCardHtml(v) {
   </a>`;
 }
 
-/* ── 대회 목록: 공식 자료의 대회만 (예정/지난 구분) ── */
+/* ── 대회 목록: 최근 확인·수정 순, 같은 날짜는 최근 개최일 순 ── */
+function sortTournamentsByFreshness(list) {
+  const timestamp = value => {
+    const time = value ? Date.parse(value) : NaN;
+    return Number.isFinite(time) ? time : 0;
+  };
+  const freshness = t => Math.max(timestamp(t.updated_at), timestamp(t.checked_at), timestamp(t.dataset_updated), timestamp(t.created_at));
+  return [...list].sort((a, b) => freshness(b) - freshness(a) || timestamp(b.date_start) - timestamp(a.date_start));
+}
 async function loadParkgolfNews() {
   const body = document.getElementById('news-body');
   if (!body) return;
   let list;
   try { list = await getTournaments(); }
   catch (e) { body.innerHTML = hubMsg('대회 정보를 불러오지 못했어요.') + searchLinksHtml(); return; }
-  const upcoming = list.filter(t => t.period === '예정 대회');
-  const past = list.filter(t => t.period !== '예정 대회');
-  let html = '';
-  html += upcoming.length
-    ? `<h3 class="hub-sub">예정 대회</h3>` + upcoming.map(tournamentCardHtml).join('')
-    : hubMsg('공식 자료로 확인된 예정 대회가 없어요. 주최 기관 공지를 직접 확인해 주세요.');
-  if (past.length) html += `<h3 class="hub-sub">지난 대회 (공식 자료 기준)</h3>` + past.map(tournamentCardHtml).join('');
+  const sorted = sortTournamentsByFreshness(list);
+  const html = sorted.length
+    ? sorted.map(tournamentCardHtml).join('')
+    : hubMsg('공식 자료로 확인된 대회가 없어요. 주최 기관 공지를 직접 확인해 주세요.');
   body.innerHTML = html + searchLinksHtml();
 }
 function tournamentCardHtml(t) {
@@ -5411,6 +5485,10 @@ function copyShare(){const t=document.getElementById('share-box').textContent;na
 function fbCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
 function V(id){return document.getElementById(id)?.value||'';}
 function QV(sel){return document.querySelector(sel)?.value||'';}
+function dafunShowPartners() {
+  const section = document.getElementById('dafun-partner-courses');
+  if (section) section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
 function dafunInquiry(kind) {
   // 공식 문의 채널이 확정되기 전까지는 연결하지 않고 안내만 표시한다
   toast('다펀컴퍼니 ' + kind + ' 문의 채널은 준비 중이에요');

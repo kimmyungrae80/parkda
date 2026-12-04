@@ -1,0 +1,1708 @@
+{
+  "created_at": "2026-12-04T15:42:17.046158+00:00",
+  "before_count": 381,
+  "after_count": 632,
+  "added": 251,
+  "updated_existing": 28,
+  "certifications_linked": 16,
+  "held": 393,
+  "before_sha256": "1e17e69052c0cc8ce58b08e4be5b71bc2cdfd076fc2ffc801417997212c336d7",
+  "after_sha256": "0106cbac61c3855ec454878ae20b9beb1ff70b4ae9bf1ff618516e526df2cee3",
+  "events": [
+    {
+      "source": "A",
+      "source_key": "synthetic:12d79911d3a866905886b369",
+      "id": "kpga-a5fa9ac5eb4a70dc",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a660f1c949cbc9a902821c59",
+      "id": "kpga-7181cf176b35ab31",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:cd4537a2c37fa029b1fa6035",
+      "id": "kpga-d95a7972eb71566e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:3d5477040ac8c0cd145a1d8e",
+      "id": "kpga-38b982c06795f779",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:3ceaeca3c02e9754a3e5ff89",
+      "id": "kpga-4fbc0288e54cf753",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e8c495f8ff64d8ad761507c0",
+      "id": "kpga-1ea17cf395fcd57c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:452ad3e7167e5eedc896408d",
+      "id": "kpga-1a3521e0af19eb45",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bb14e8491718798a3efae53e",
+      "id": "kpga-39d96fab33d599e1",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:85db71949afeab4ae0be4d94",
+      "id": "kpga-3eb452ad2b1a9ecb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1b4f6108ef378e94d6d9bb06",
+      "id": "kpga-56bd47a912348966",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6d0755698a0e9f72c10cc090",
+      "id": "kpga-3383e0b216792a7f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f2b8c531894622d7fc7f66a6",
+      "id": "kpga-d3fce33a71a7817c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:28ee99ebe87f0f5eff76f679",
+      "id": "kpga-9d4e1de3af609ea8",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d620e8ab2adc84220a1a5fd3",
+      "id": "kpga-6d5ee1b1e99fc599",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1196cf8e88e4e63cad02bf75",
+      "id": "kpga-a254f8cfb930cc00",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a461408e647721eed7bb920e",
+      "id": "kpga-205528f3c34fb5d3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:243264771aed76263ee56782",
+      "id": "kpga-5b7efde81ac6beba",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1a47c56d485ce2681df04683",
+      "id": "kpga-a166f457a33ec7b3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:037e41d194cd86146c12ba24",
+      "id": "kpga-302b6a02d1fa3082",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b76d5b3335c5c5ab8c13778d",
+      "id": "kpga-1a0a6b4a313fff4b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b3dbb0d60dd8b1f7865562a6",
+      "id": "pg-e66dc0485ec1",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:79e5c0e4661511fe9864756e",
+      "id": "kpga-27090eb91a3899ee",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4d4d33db17a48a4e572b3804",
+      "id": "kpga-9d9b17def464760f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6c9ad3b8aff362701824b1b0",
+      "id": "kpga-dc86341286486bfa",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bc328dc8c2920c5ccf89fb4b",
+      "id": "kpga-20f175abe393b7bb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:11eaff7da0703aa8c3496a99",
+      "id": "kpga-579c99e73a6a955e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1c3983813fdc89a2fb9e2957",
+      "id": "kpga-2da63b8dd4b61972",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1b719f90d7db197106f12dbe",
+      "id": "kpga-6d23b30ea3b9a4fe",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a6fe9c41b3dad360e0a27061",
+      "id": "kpga-03663b30a17f4980",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7fad4c46335c8a5a3bc9374c",
+      "id": "kpga-2500540be66cb87f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c2d90ba35dd15850642cf8a3",
+      "id": "kpga-80bc6d10fcd3844e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9d43f3f23fff6d973ee0e513",
+      "id": "kpga-3731775513c4df1d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:00157bce7350ac69278dbcd5",
+      "id": "kpga-1f3d302df8f00904",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bba8a7249f845ed9a1c8c9d9",
+      "id": "kpga-59e552a631b0ce9f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1ffffec1e9e5c9d36f1e39d9",
+      "id": "kpga-eb25238122e63237",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4609822f2ec58ca4ed08925f",
+      "id": "kpga-027b224b79131b00",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ee688b30c4002dc180f5c012",
+      "id": "kpga-76959bcd0053dbf7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6f42bb55dbe0483773a56b36",
+      "id": "kpga-0bd37b69bc1c4194",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ab99ca08daf03536bfd241ac",
+      "id": "kpga-721e62eceff66a0f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:45ff3e5f1233a7ebd081febb",
+      "id": "kpga-7283f138a579ee3d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d0d2a67b076dfd3bcf9820ef",
+      "id": "kpga-d146b96d934b5f9f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:702af3f139e199ca75df28a6",
+      "id": "kpga-86de91a33edfd279",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8ef4376be36d905aff8d250c",
+      "id": "kpga-5625badc1a09c823",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2ce4090561f1f576137a2410",
+      "id": "kpga-eeef019477fcc8f3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:12bd2b1a9a4ca484d06c59ee",
+      "id": "kpga-21efa93eb5d7abe4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d32ba5975dbb1441b700085d",
+      "id": "kpga-980eb3a308c1541a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8e3290aaa0e6bd7425d47320",
+      "id": "kpga-b8d0317625a4f3b3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:26b3725188c00f58b26976d6",
+      "id": "kpga-ea7426260cc5b46f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:71b1506fd58a6a039b9c49cd",
+      "id": "pg-27f6ed3af543",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:17000e80ea367b6e91399cc8",
+      "id": "kpga-591784fa9a184487",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:0fa6a83bcf6b7cd4ef88828b",
+      "id": "kpga-e2cac21e1f1913b9",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:386e7b45c9555ab5c3c36f37",
+      "id": "kpga-cebd367c05f38892",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:71f5d9de4b744061f15f832e",
+      "id": "kpga-88ad32664eb408ab",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8245fa78812eb41f5630e491",
+      "id": "kpga-41b65cab3337cb7a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:96d1c738ed7d098276d22cd3",
+      "id": "kpga-500c7850e0ca8570",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fd756a03a6bf44519b5800ae",
+      "id": "kpga-83c5594499a59fdc",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bf3640582b7593f1f2a98752",
+      "id": "kpga-998b8d7995a1ae22",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ccf1faf67d1f63bedfe9b16b",
+      "id": "kpga-0860d29a97b1315b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4ed0b15cdc9c7345fa188c12",
+      "id": "kpga-a55363d5d1770902",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fdd6f451705eef876420a297",
+      "id": "kpga-6c4205dc7d095bcc",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e90e60e7dffb184ad014173c",
+      "id": "pg-314d1996fb54",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:54a4e783486c1c76c370ac78",
+      "id": "kpga-2d81a3701a5be3b2",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a711ce166c9977d51c2d7fb4",
+      "id": "kpga-759aacf833b32b50",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6f4beb6157655ba2e8b008c8",
+      "id": "kpga-80e51311a5475b8a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:3daade55a4aded20eb226430",
+      "id": "pg-f89fcc34427d",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f6242230396f71d6e39fa15f",
+      "id": "kpga-be4e81ef2c6eb706",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7aa97a60c535ca8eda899067",
+      "id": "kpga-f6e2303345c5c81e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6244f9ed065d644e4140845f",
+      "id": "kpga-22e83d30dd96c41d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b671388bb96ab3f26b85962d",
+      "id": "kpga-12ad2ec94704e349",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4016d30552fb0fcad188ef7e",
+      "id": "kpga-609e1b59bae9ad17",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:dd3fba695d8079f4dca20ae8",
+      "id": "kpga-36b5f2db464731f8",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a56f76ff6bf6ed6501286ea7",
+      "id": "kpga-394d1cecd8c531eb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4eaf683bfed3c7dc280c1461",
+      "id": "kpga-4ed0e3f3302166ba",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:35b2f2454ee952d8bb2078db",
+      "id": "kpga-3f6cbb45f0bfb02d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f10ad60a1db6e921f3987b10",
+      "id": "kpga-84f1e65de6998de6",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:76ee42e0611d499329e1d876",
+      "id": "kpga-88f1fe47d95fd0b3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:28c23532f38a59055940a1d9",
+      "id": "kpga-5bd1c2c4a1d5aec4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e493a4ab6ce9f44c34c2ead8",
+      "id": "kpga-58460916ce3a5a1e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:0fd04b66976e41d5b98fe659",
+      "id": "kpga-7483ce8796912755",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b4e57fe11354e2ff529db45c",
+      "id": "kpga-224d8eb9ce0a43c0",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f0128d67dfcbdb81fc2b9a08",
+      "id": "kpga-aabb11d26eb33071",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:34f63b9de2d70a9392509f75",
+      "id": "kpga-081bbf321805955e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7aea42a6fd7602bf7039fb37",
+      "id": "kpga-8187ed25600d6422",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2e0caaec388ca20e529f25bd",
+      "id": "kpga-d921c00bb9eda8bf",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fa1d1f359892c572f91a56f1",
+      "id": "kpga-5d87dff76b1141a7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:71416c7386763326ba0f73df",
+      "id": "pg-169a34807f72",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b3a9bd423a990225c871ac98",
+      "id": "kpga-189a86fb4cc4ac8c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:516944a135764837fb296e3b",
+      "id": "kpga-2cc1e5f291bb9ec4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:27023ebf9e219b56c1bbe716",
+      "id": "pg-b4629ff334ee",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8cfc10905d5d7fba4087eebc",
+      "id": "kpga-936e5e96139197c0",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:25fb74e113b274e1d69398dd",
+      "id": "kpga-7f52ab560f4c0e3c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:625492b41050cd65577adedb",
+      "id": "kpga-0be5acdc6e136d67",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:35cff4185ce9ad66854d65c5",
+      "id": "kpga-888613635a7d5a93",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:61eee6974e87e6e426966341",
+      "id": "kpga-e407b6fd88ad6b42",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e251539c79aa23e773d51e73",
+      "id": "kpga-0c8cfcaea1b37d16",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ed2102c34f2444f41e9b49e6",
+      "id": "kpga-2de0e0a68f1f1e21",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6921dc763413c69fbad27bff",
+      "id": "kpga-4cefadab897ccf01",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e03f7a6dd28efdc51476f3f8",
+      "id": "kpga-829657ea5f3cf0a4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c9c87717ed06274057361ae3",
+      "id": "kpga-568019a4b42e6a56",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4c8f5d8d0e6f3b3031886eed",
+      "id": "kpga-b05ab8f7658745ae",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:01a91c6ab1bc21b45c68632d",
+      "id": "kpga-9b0e84393d5f2cf7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a2a9257506b685efbefbd499",
+      "id": "kpga-75afc01c7e60576d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b1817451327eaeeb0a475b65",
+      "id": "kpga-c8693a5760f3923a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:98048630281e07bcc14a6f29",
+      "id": "kpga-ce0c6cde84f189df",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a058bf17c4f438d8bca365f7",
+      "id": "kpga-754f95853f754316",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f9dd0c8ba6701dbe6c0377ec",
+      "id": "kpga-3f8e51c12934a3ea",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2035c6b035379e09a67f0665",
+      "id": "kpga-da4f4fd11777d5ff",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:702fc44ae5b18b38e1898faf",
+      "id": "kpga-007ccd2bc52228f5",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4ae88200bda5aa57ac205dd1",
+      "id": "kpga-1877eaf9b17ef0ca",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fc1cb5d0e60b648689aec89a",
+      "id": "kpga-c9079a79514f8260",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9bf08e06b76cc133acb8387d",
+      "id": "kpga-d60ea290a645f76b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2d7307770647e78253ca3b40",
+      "id": "kpga-125b52e6cae71e01",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:52cb723cf91c990ec9a9c277",
+      "id": "kpga-185080060dfc11cc",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:efb402be4e8e93a531cc7cca",
+      "id": "kpga-024601ae5efcf752",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5d86990ff3179892a6429c8b",
+      "id": "kpga-41b68e42442ed9cd",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:01537ba2fdfb8ac80611ab93",
+      "id": "kpga-82ff02bd4be504f4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c10bd8b4b227c8e0c09d96ea",
+      "id": "kpga-826c7bb811f18be3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bc993c161533155fe7e5cc0a",
+      "id": "kpga-85a0d869a034831f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2fcb9600810428ef49f7007f",
+      "id": "kpga-f82c27e1185e886e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:aa21d446d2ea2dd69abb6de5",
+      "id": "kpga-06716a9d2c394c52",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4e5921ed33fd4dca81d13866",
+      "id": "kpga-ba96c03a32fa8c77",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e9a687bc8fe1d9e542eee8fa",
+      "id": "kpga-85cc21ec0017cd4a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e8b9a9648da7d9e244df58fd",
+      "id": "kpga-ff6150407299e78f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:949d218fd1de1fb8a5f8a1f9",
+      "id": "kpga-8f4e5ad469bff7b7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c6916df76c1c571adcf563a9",
+      "id": "kpga-adc4f6d299ed0444",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c9eeabcbff8d8e8ff2565000",
+      "id": "kpga-2ea594620cffdb52",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:be81c3e65e7f9e58fa221993",
+      "id": "kpga-2bf5c3a2c3488959",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:26d42c5f777fb32076e3d0e4",
+      "id": "kpga-fe55dcfb3d88989a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bf275cf64b92dafd473a5a9f",
+      "id": "kpga-1d62ce7657b2b67d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:97afa13deeddb1592daa023a",
+      "id": "kpga-9d19063fab222415",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5a68cb5e3b7be681994b5829",
+      "id": "kpga-ba020495a7aa3951",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5b492390937887f7acedd385",
+      "id": "pg-574697ec5a4c",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f328895e9637d230e85de3f9",
+      "id": "pg-c2c492745c74",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:0ce483388b6b5835e28fbc7f",
+      "id": "kpga-5796cd37cebbac2c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:770ab4222b6346b2967333ed",
+      "id": "kpga-fb6e2a81f612a800",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:68a2a6c47a5ebdbad3acaa68",
+      "id": "kpga-7bb87f56e920904e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c4617ee4c221d6fb085c06a7",
+      "id": "kpga-a0439b20fd9c8161",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a3ad4e9179e6047a4520e35c",
+      "id": "kpga-80460080684ff634",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5a0f112174e231e1a658439e",
+      "id": "kpga-a8eb89ae7ab7f285",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:467a1efc013f58af16be6531",
+      "id": "kpga-08f11e415a9a8a1f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6661d06a32388fe1f80f8599",
+      "id": "kpga-ade411d6d302fc54",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:51fe3de790356d996db0869a",
+      "id": "kpga-0a8052265651d656",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6cd98c226bdd44f76b1e3f4b",
+      "id": "kpga-9ff89f2c7722a254",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:552ccc9927aa4d1f4af34d3d",
+      "id": "kpga-a57579a9afdf025f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d26bc2d2201850e8eb0f4d55",
+      "id": "kpga-49179584b0bbbe19",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d3003ad700da62bfc8901147",
+      "id": "kpga-6444f6fa4c5f0517",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1226931561867d9b7b503c60",
+      "id": "kpga-e1c86ebd0f1ae123",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9a5b5d6c9f4596b7db0d4a83",
+      "id": "kpga-0aa0d00fe5775431",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:12b3b54ba0138b50aeba52b0",
+      "id": "kpga-9dccf195663bdf25",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8391d4b37860dce8677ca8da",
+      "id": "kpga-f01c22619c33e758",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:054945f39369f355bb87a278",
+      "id": "kpga-14f150b177847f9f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9d7b314802d8e4e572d2bc73",
+      "id": "kpga-5f824676a92267b7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ee2e59718cea70e1f8fc9f88",
+      "id": "kpga-1f2da36cfc856986",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a9c94de1e48bf37d38fd3210",
+      "id": "kpga-e261078da553eb62",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2f65c19107c141ba822488b8",
+      "id": "kpga-cccb18082adcbe19",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:23b846ceaa5d3b12b1dab85d",
+      "id": "kpga-4903587bb782f5b6",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:8211c91fde8cc5ba95b152ad",
+      "id": "kpga-410f642e37a43f4e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:38d422667cf700ef8392a500",
+      "id": "kpga-23912c28780b9e70",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:051b96fa11fddcc03437f7c3",
+      "id": "pg-88b8f01cdac6",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c468e9c9708792540107dca7",
+      "id": "kpga-1f0b027e739f482b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:60f0909558b2fbf28addd324",
+      "id": "kpga-af3cfc465ea37d3b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fcdb4be80c4941677d91114e",
+      "id": "kpga-34d4f875055b23ae",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:01ae278aece48b1b0e997d8b",
+      "id": "pg-d479ef502681",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:593a7e865c9965069a7154f3",
+      "id": "kpga-891d91ba87d7b4c1",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bd9af587a8cf0f298e203a8d",
+      "id": "kpga-2ffdd732b2d80d5e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ec811bdd6098a93ec71b25c3",
+      "id": "kpga-29b1f4685bd10ddd",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f621f641d1e6a18dc0cab67e",
+      "id": "kpga-e8a495eb605a02ef",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:043967de4263e4ea72dafbca",
+      "id": "kpga-93a612a836278a87",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:587d72ff7e2ea52e76f0a6da",
+      "id": "kpga-cf0bb03fadea442d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:896bf0b363479c8e9b54cbe0",
+      "id": "kpga-1b48331c6e46c829",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:586398d2ace2dbbfe5b983a0",
+      "id": "kpga-ad20d805739ca1e7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e84b32d121894a45fecda836",
+      "id": "kpga-d6ebaa260b33faa7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4d30c831cfc3e1f53fd951cf",
+      "id": "kpga-1c393226c858abe3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c123eed142a4c12cd542ee2b",
+      "id": "pg-e7e75673e0c6",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d6ed05f86a58b7a6084a2457",
+      "id": "kpga-fbbe9375c1c7e733",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:043e73ecd7ed9a450a230aa0",
+      "id": "kpga-93322a558086c4b7",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2faf6ae0bb01b161a5c6f516",
+      "id": "kpga-289b6fe479e6fb2c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4338abd72bfa1bcb10f10c47",
+      "id": "kpga-ba64aab820a471b4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:0e625e743b462caca9a3da4c",
+      "id": "kpga-7a9e2eb9732c6e4b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fb25015415dfb6cb228f0db9",
+      "id": "kpga-df99e2c85058fd42",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9e4868fe95cf5c5be52df5e1",
+      "id": "kpga-e1a43f1ba7595b49",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c2c911e1cc047806cb0071bd",
+      "id": "kpga-4f9b8b41b0358e45",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:27fe1539778126bb2adf2724",
+      "id": "kpga-60b55665c14c3b61",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e933d604e8fcbfb8f03c867e",
+      "id": "kpga-494045150dd2284f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:338b2db0a1174132927b1053",
+      "id": "kpga-de373a81155ff568",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6c22ca7d1dac8ed120b46a50",
+      "id": "kpga-962c1a14d24f7c59",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5c49be70dcaadfa4e2f38496",
+      "id": "pg-01b93d0e253b",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:382de3251289e24a20e3e6aa",
+      "id": "pg-0af41a2b84c4",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5df28898a664a3139782f5be",
+      "id": "kpga-4109b3a219e5c68f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9d2ebec867b7902adb419e40",
+      "id": "kpga-2a0ef428151c1ddb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:073066c7b615a5316b6c1d55",
+      "id": "kpga-45cbd2c9bbe3fef1",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9b12e0dee57b07aa7f3e36a5",
+      "id": "pg-98ccb0039b02",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ba0e287abc68b47c6eadb775",
+      "id": "kpga-abd6632e0d78334e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:ebf4880b38b0c79cd130146c",
+      "id": "pg-8d6938d4eeb9",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5f7cfe4008b4f4fe5e3b9129",
+      "id": "kpga-1a52c881a1d62220",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:940ddcbab2dfdda94484f380",
+      "id": "kpga-7ac3149af124902b",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:cd6595a84a626f64f9b2b3ab",
+      "id": "kpga-50a381e739cd81a0",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:aafa8889ae86b6535f616d28",
+      "id": "kpga-924609ca651a6a94",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5e9d72403a442e651a7e932e",
+      "id": "pg-50c352b8424c",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:e7a03ba5d834f420ae626261",
+      "id": "kpga-d1b2054ba2979870",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1bc04391f715aa5e72e1af5c",
+      "id": "kpga-a3a43fd7edba4f3f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c568e6f9755c95e368d07a21",
+      "id": "kpga-0b97d668a0644f5f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4d623205cce30cd51e3e66ab",
+      "id": "pg-ac5a63c9dff0",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:915b70e0cebbf7f023ca779e",
+      "id": "kpga-8f239f0c0b2f5f5f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c549519c646eee03af81bd77",
+      "id": "kpga-2746a1a3ff6ce07d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c8bed4771a6cf8692218d89b",
+      "id": "pg-de7bc530d1c9",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:bbf27a14882c02e552a21351",
+      "id": "kpga-dec0af49fe2052bd",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9b6cc2f5f72c81cdcf120d35",
+      "id": "kpga-669a6cb59b761c26",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:04e8c1847e7e85273752d330",
+      "id": "kpga-5fd38404735b778a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9a1ebe43211bf545a221bbd8",
+      "id": "kpga-5eaae51c3708e705",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7b169de9c8788460dbc52d38",
+      "id": "pg-9c1ee6fecfbd",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:abd6369a4e5f90a879f871c0",
+      "id": "kpga-7d3ab262d7499c32",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7e712e88730a5b5d2c731f18",
+      "id": "pg-a3457e02c4e0",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d2667e00a55c0e73fdcc61b0",
+      "id": "pg-ceb3665b443b",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6f6392f11312d033b951389e",
+      "id": "kpga-49d071b49950cc85",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7c94fcc3d6e20f2fec42f490",
+      "id": "kpga-5c316ca00555a9a4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:709039ac8cbf5b7df4fbd631",
+      "id": "kpga-c1332b4b82f5f316",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a512cd3af3cc1857a3428522",
+      "id": "kpga-dc71274f942ce331",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6bff457923e4e970b0e3f941",
+      "id": "kpga-08a6a8c2e24f5155",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4b8925ea200c5bf67c8e727c",
+      "id": "kpga-2ee6871290ab6e06",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5ad36089fe273fbd40312998",
+      "id": "kpga-301c27965f073185",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:fd53260a2f60b8ae76de072f",
+      "id": "kpga-d73887fc4c59b906",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c9170e518cbe28aba341c3c5",
+      "id": "kpga-0438ba132e3d4085",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:08000083ae0324dd6808b695",
+      "id": "kpga-d07f8afaab267e1e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:6fe785f08627c60d5e238cdf",
+      "id": "kpga-1306c0d4e90d25f6",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:a64fbe75451ba58d9c67b995",
+      "id": "kpga-9fa89bcc37d59163",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:22297fc4067894b6884b0bf8",
+      "id": "kpga-0a85048ff8b4b67a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2b7a650a9d5f28cbc18e3338",
+      "id": "kpga-89b96ceb5830c71f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:22c667bdece641b6ea3da7e1",
+      "id": "kpga-f418b4874d27216a",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:d653425d561ad4b5e7cbd3e7",
+      "id": "kpga-e10faac8586bd631",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:11dd6831eee25f249d08178b",
+      "id": "kpga-da94ce2a82924986",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:29f5360d8bb65ebb385284c8",
+      "id": "kpga-a30d61c79f5897bb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c3e8eaa7ae3b434f3b934f67",
+      "id": "kpga-05065a03b93e5afb",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:318f7172713704d2dfd2e8c4",
+      "id": "kpga-499da23c566be74f",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:9b06dec6ed88d17bf1c3a133",
+      "id": "kpga-61cde92a4b986621",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:945975a0528138f2cef4bafe",
+      "id": "kpga-3e93320a335582e1",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:698d15bc7e0c2685a7974bf5",
+      "id": "kpga-5a98c86929a60f5c",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:1b6d77b0ab65847893b0a07d",
+      "id": "kpga-25bc3759c17747d2",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:7bb3d047d68b160ddf25e16c",
+      "id": "kpga-52162be682441e17",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:c2c1facce6fecc967f4e408a",
+      "id": "kpga-060cbcf4b612593e",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:46b19bbd1f9b6954b108cd67",
+      "id": "kpga-8851557466bc4b43",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b5edea995965596dd617752e",
+      "id": "kpga-aa568047dd6016e9",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f59dc8f153606651138183c6",
+      "id": "kpga-e580b2b1dc24ba02",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:01d20f3a6966d7f0fc7dfeb8",
+      "id": "pg-e8e3adac3cd2",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:b25d7aa35b00c24636cf5e19",
+      "id": "kpga-167303af5bfd1c68",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2fa420998610288d2b26d76b",
+      "id": "kpga-97d9a7322a28eeed",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:add17e343487c9595f8b743a",
+      "id": "pg-10ea1c49114c",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:4de1a287de2c167c5749e40b",
+      "id": "kpga-26affe5cecd4425d",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:984484f7cb39fb8d4cc5a52e",
+      "id": "kpga-97504bba2cf45aa0",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:90034a9ee261cbeae7b79a60",
+      "id": "kpga-2bf9e00b267d3aaa",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:5aa5d2b0563220bc4446686f",
+      "id": "kpga-d08f105b6cde11b4",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:f50ac57bf00190d1627a2c14",
+      "id": "pg-47aed7b0d507",
+      "action": "update"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:63ced409686771f524406f05",
+      "id": "kpga-fb0cc22d7db0f8e3",
+      "action": "new"
+    },
+    {
+      "source": "A",
+      "source_key": "synthetic:2bae85fb3924c355b1cd9ee3",
+      "id": "kpga-278e007daf0e27cb",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제085호2026년",
+      "id": "kpga-88798f385b8af1e3",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제080호2026년",
+      "id": "pg-88b8f01cdac6",
+      "action": "update"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제066호2026년",
+      "id": "kpga-b4d1d7bf4ecdc120",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제064호2025년",
+      "id": "kpga-ede7ed054b5c6f39",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제057호2025년",
+      "id": "kpga-e2cac21e1f1913b9",
+      "action": "update"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제050호2025년",
+      "id": "kpga-e3d6aa96ceb5433c",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제046호2024년",
+      "id": "kpga-b6b5bc335c9cbe52",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제038호2024년",
+      "id": "pg-d0384a69ff54",
+      "action": "update"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제026호2023년",
+      "id": "kpga-29e123428fab54f6",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제022호2023년",
+      "id": "kpga-b22655029707751f",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제015호2022년",
+      "id": "pg-ab8d00e3ff19",
+      "action": "update"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제012호2022년",
+      "id": "kpga-6609b125e9089520",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제008호2021년",
+      "id": "kpga-59027ff4c335572f",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제075호2026년",
+      "id": "pg-76d47ff8ccd0",
+      "action": "update"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제071호2026년",
+      "id": "kpga-3a556940dde268b1",
+      "action": "new"
+    },
+    {
+      "source": "B",
+      "source_key": "certificate:제070호2026년",
+      "id": "kpga-e602067e036f9449",
+      "action": "new"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:6bb59a02b4400ac9a1a86052",
+      "id": "kpga-59ce5e2b7da76adc",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:496a544ac4a8869ea1bc791c",
+      "id": "kpga-6b2f31c48cb93066",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:56d1407cc518cfb7a92496a7",
+      "id": "kpga-05eadcdfe97012c7",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:af927b4489c7ef893dac779f",
+      "id": "kpga-e3a5db57792aaa68",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:c6b330c0a48760dc6d10792c",
+      "id": "kpga-75a1f82db7932334",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:7a53b1f29136e6c9b7a58d18",
+      "id": "kpga-cf6f5bc156eb7bad",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:2bfd7b0006b86c7a02f947ea",
+      "id": "kpga-06e1aac897385515",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:526c3efd1e2ffc020cf1aa0b",
+      "id": "kpga-97504bba2cf45aa0",
+      "action": "verified_correction"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:7d00f116ce1eeda80bcee2f2",
+      "id": "kpga-a3b640d5bd64835d",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:d4ec24c9e4addcb1b618b9c4",
+      "id": "kpga-33e7eb8bb24aa40a",
+      "action": "new_evidence_checked"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:4c423803c8b3ca919e9c1d96",
+      "id": "pg-787f2cad6ae8",
+      "action": "verified_correction"
+    },
+    {
+      "source": "C",
+      "source_key": "synthetic:bc680fa0499dc2f49621a42d",
+      "id": "kpga-1fa3fef83ad51c28",
+      "action": "new_evidence_checked"
+    }
+  ],
+  "approval_note": "2026-12-05 사용자 명시 승인: 반영해주고 푸쉬해줘. 공개 사실정보의 보수적 통합; 불확실 항목 보류.",
+  "association_permission": "not_asserted",
+  "executed": true
+}

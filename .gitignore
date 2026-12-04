@@ -10,3 +10,11 @@ data/verified/quality_report.json
 __pycache__/
 *.pyc
 config/client.js
+
+node_modules/
+data/imports/kpga7330/*/
+!data/imports/kpga7330/audit/
+
+.vercel/
+
+data/imports/kpga7330/*.json
