@@ -2125,12 +2125,13 @@ function makeUniqueCode() {
 
 
 /* ══ 카카오 로그인 ══ */
-const KAKAO_KEY = 'eabfd4e97064004b40404d6a25b8c743'; // ← 카카오 앱 키 입력
+// 카카오 JavaScript 키 (공개 키: 프런트에 두어도 되며, 카카오 콘솔 > 플랫폼 키 > JavaScript 키)
+const KAKAO_JS_KEY = '1f61ed2143bb0567405d3c00a520cfce';
 
 function kakaoInit() {
   return new Promise((resolve) => {
     if (window.Kakao) {
-      try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_KEY); } catch(e) {}
+      try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY); } catch(e) {}
       resolve();
       return;
     }
@@ -2139,7 +2140,7 @@ function kakaoInit() {
     s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
     s.crossOrigin = 'anonymous';
     s.onload = () => {
-      try { Kakao.init(KAKAO_KEY); } catch(e) {}
+      try { Kakao.init(KAKAO_JS_KEY); } catch(e) {}
       resolve();
     };
     s.onerror = () => resolve(); // 실패해도 계속
@@ -2149,27 +2150,12 @@ function kakaoInit() {
 
 async function kakaoLogin() {
   await kakaoInit();
-  if (!window.Kakao || !Kakao.isInitialized()) {
-    _showKakaoFallback('카카오 앱 설정이 필요해요. 아래에 직접 입력해 주세요 ');
+  if (!window.Kakao || !KAKAO_JS_KEY || !Kakao.isInitialized() || typeof Kakao.Auth?.authorize !== 'function') {
+    _showKakaoFallback('카카오 로그인을 준비 중이에요. 아래에 직접 입력해 주세요 ');
     return;
   }
-  try {
-    Kakao.Auth.login({
-      success: function(auth) { handleKakaoAuth(); },
-      fail: function(e) {
-        try {
-          Kakao.Auth.authorize({
-            redirectUri: location.origin + location.pathname,
-            prompt: 'select_account'
-          });
-        } catch(e2) {
-          _showKakaoFallback('카카오 도메인 설정이 필요해요. 아래에 직접 입력해 주세요 ');
-        }
-      }
-    });
-  } catch(e) {
-    _showKakaoFallback('카카오 로그인을 사용할 수 없어요. 아래에 직접 입력해 주세요 ');
-  }
+  // 리다이렉트 방식: 인가 후 같은 주소로 돌아오면 kakaoHandleRedirect 가 code 를 처리한다.
+  Kakao.Auth.authorize({ redirectUri: location.origin + '/', prompt: 'select_account' });
 }
 
 function _showKakaoFallback(msg) {
@@ -2184,34 +2170,40 @@ function _showKakaoFallback(msg) {
   }, 400);
 }
 
-// 카카오 인증 후 사용자 정보 처리
-async function handleKakaoAuth() {
+// 카카오 인증 후 돌아온 주소의 code 를 서버에서 사용자 정보로 교환
+async function kakaoHandleRedirect() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('code') && !q.has('error')) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (q.has('error')) { toast('카카오 로그인을 취소했어요'); return; }
   try {
-    const token = Kakao.Auth.getAccessToken();
-    if (!token) return;
-    const res = await fetch('https://kapi.kakao.com/v2/user/me', {
-      headers: { Authorization: 'Bearer ' + token }
+    const r = await fetch('/api/kakao-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: q.get('code'), redirect_uri: location.origin + '/' })
     });
-    const data = await res.json();
-    const kakaoName = data.kakao_account?.profile?.nickname
-                   || data.properties?.nickname
-                   || '카카오사용자';
-    const kakaoId   = String(data.id);
-    const fakePhone = 'KK' + kakaoId.slice(-8);
-    const saved = lsGet('user');
-    if (saved && saved.phone === fakePhone) {
-      S.user = saved; finishLogin();
-      toast(` ${saved.name}님, 반갑습니다!`);
-    } else {
-      S.user = { name: kakaoName, phone: fakePhone,
-        club: '', region: '', role: '일반회원',
-        privacyAgreed: true, kakao: true };
-      lsSet('user', S.user);
-      finishLogin();
-      toast(` ${kakaoName}님, PARKDA에 오신 걸 환영해요!`);
-    }
-  } catch(e) {
-    toast('카카오 정보를 불러오지 못했어요: ' + e.message);
+    if (!r.ok) throw new Error('auth_' + r.status);
+    const me = await r.json();
+    applyKakaoProfile(me.id, me.nickname);
+  } catch (e) {
+    toast('카카오 로그인에 실패했어요. 다시 시도해 주세요');
+  }
+}
+window.addEventListener('DOMContentLoaded', kakaoHandleRedirect);
+
+function applyKakaoProfile(kakaoId, kakaoName) {
+  const fakePhone = 'KK' + String(kakaoId).slice(-8);
+  const saved = lsGet('user');
+  if (saved && saved.phone === fakePhone) {
+    S.user = saved; finishLogin();
+    toast(` ${saved.name}님, 반갑습니다!`);
+  } else {
+    S.user = { name: kakaoName, phone: fakePhone,
+      club: '', region: '', role: '일반회원',
+      privacyAgreed: true, kakao: true };
+    lsSet('user', S.user);
+    finishLogin();
+    toast(` ${kakaoName}님, PARKDA에 오신 걸 환영해요!`);
   }
 }
 
