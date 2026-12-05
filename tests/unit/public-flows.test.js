@@ -3,6 +3,7 @@ const P=require('../../lib/public-flows');
 test('public routes retain shareable Dafun, business, course and return context',()=>{
  assert.equal(P.parse(P.hashFor('pg-dafun')).id,'pg-dafun');
  assert.equal(P.parse(P.hashFor('pg-dafun',{section:'education'})).section,'education');
+ assert.equal(P.parse(P.hashFor('pg-dafun',{section:'international'})).section,'international');
  assert.equal(P.parse(P.hashFor('pg-video',{from:'dafun'})).from,'dafun');
  assert.equal(P.parse(P.hashFor('pg-course',{courseId:'park-123',view:'food'})).courseId,'park-123');
  assert.equal(P.parse('#/course/<script>'),null);
