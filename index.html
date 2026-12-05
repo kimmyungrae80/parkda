@@ -1016,6 +1016,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <link rel="stylesheet" href="assets/layout-refinements.css"><link rel="stylesheet" href="/assets/confirmation.css"><script src="/lib/confirm-action.js"></script>
 <script src="config/public-services.js"></script>
 <script src="lib/public-flows.js"></script>
+<script src="/lib/course-location.js"></script>
 </head>
 <body>
 <div id="app">
@@ -1436,7 +1437,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-tournaments">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>전국 파크골프 대회 정보</h2></div>
  <div class="hub-pad">
- <p class="hub-note">최근 확인·수정된 대회 정보부터 보여드려요.</p>
+ <p class="hub-note">진행 중·예정 대회를 먼저, 종료 대회는 최근 개최일순으로 보여드려요.</p>
  <div class="hub-box">
  <div class="hub-box-h"><h3>전국 대회 일정</h3></div>
  <div id="news-body" class="hub-list"></div>
@@ -2361,7 +2362,15 @@ async function getCourses() {
   }
   return _courses;
 }
-async function getTournaments() { if (!_tournaments) _tournaments = await loadJson('data/verified/tournaments.json'); return _tournaments; }
+let tournamentsLoadedAt=0,tournamentsMeta=null;
+async function getTournaments() {
+ if(!_tournaments||Date.now()-tournamentsLoadedAt>5*60*1000){
+  try{const d=await apiJson('/api/tournaments');if(!Array.isArray(d.items))throw Error('invalid_tournaments');_tournaments=d.items;tournamentsMeta=d;}
+  catch{_tournaments=await loadJson('data/verified/tournaments.json');tournamentsMeta={officialRefresh:'snapshot'};}
+  tournamentsLoadedAt=Date.now();
+ }
+ return _tournaments;
+}
 async function apiJson(url) {
   const r = await fetch(url);
   const j = await r.json().catch(() => ({}));
@@ -2745,22 +2754,25 @@ function setFoodRadius(r) {
   [1000, 3000, 5000].forEach(x => document.getElementById('food-r-' + x).classList.toggle('on', x === r));
   loadFood();
 }
+let foodRequest=0;
+function foodSearchLinks(c,cat){
+  const query=[c.region,c.city,c.name,cat==='CE7'?'카페':'맛집'].filter(Boolean).join(' '),q=encodeURIComponent(query);
+  return `<div class="hub-acts" aria-label="다른 지도에서 주변 검색"><a class="hub-act" href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener noreferrer">카카오맵 검색 ↗</a><a class="hub-act" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener noreferrer">네이버지도 검색 ↗</a></div>`;
+}
 async function loadFood() {
-  const list = document.getElementById('food-list');
-  const c = window._course;
-  if (!list || !c) return;
-  if (!c.map_visible || c.latitude == null || c.longitude == null) {
-    list.innerHTML = hubMsg('좌표가 등록되지 않아 주변 검색을 제공하지 않습니다. 주소 검색으로 구장 위치를 볼 수 있어요.');
-    return;
-  }
-  list.innerHTML = hubMsg('검색하고 있어요...');
-  try {
-    const f = await apiJson(`/api/food?x=${encodeURIComponent(c.longitude)}&y=${encodeURIComponent(c.latitude)}&radius=${window._foodRadius}&category=${window._foodCat}`);
-    if (!f.items.length) { list.innerHTML = hubMsg('이 반경 안에 검색된 곳이 없어요. 반경을 넓혀 보세요.'); return; }
-    list.innerHTML = `<p class="hub-note">${escHtml(f.source)}</p>` + f.items.map(foodCardHtml).join('');
-  } catch (e) {
-    list.innerHTML = hubMsg(apiMessage(e.code));
-  }
+  const list=document.getElementById('food-list'),c=window._course;
+  if(!list||!c)return;
+  const request=++foodRequest,cat=window._foodCat,radius=window._foodRadius,links=foodSearchLinks(c,cat);
+  const active=()=>request===foodRequest&&window._course===c&&list.isConnected;
+  list.innerHTML=hubMsg('구장 주변을 검색하고 있어요…')+links;
+  try{
+    const pos=await PARKDA_LOCATION.resolve(c);if(!active())return;
+    if(!pos){list.innerHTML=hubMsg('구장명·주소로 지도에서 주변 음식점을 찾아보세요.')+links;return;}
+    const f=await apiJson(`/api/food?x=${encodeURIComponent(pos.lng)}&y=${encodeURIComponent(pos.lat)}&radius=${radius}&category=${cat}`);if(!active())return;
+    const basis=pos.addressBased?'등록된 주소 기준 · ':'구장 위치 기준 · ';
+    const heading=`<p class="hub-note">${escHtml(c.name)} · ${basis}${radius/1000}km 이내 · 가까운 순${pos.addressBased?' (구장 입구와 차이가 있을 수 있어요)':''}</p>`;
+    list.innerHTML=heading+links+(!f.items.length?hubMsg('이 반경 안에 검색된 곳이 없어요. 3km·5km로 넓히거나 지도에서 찾아보세요.'):f.items.map(foodCardHtml).join(''))+'<p class="hub-note">카카오 로컬 검색 결과 · 별점이나 평점에 따른 추천 순위가 아닙니다.</p>';
+  }catch(e){if(active())list.innerHTML=hubMsg('주변 목록을 불러오지 못했어요. 지도에서 바로 찾아보세요.')+links;}
 }
 function foodCardHtml(p) {
   const dist = p.distanceM != null ? (p.distanceM >= 1000 ? `${(p.distanceM / 1000).toFixed(1)}km` : `${p.distanceM}m`) : '';
@@ -2820,12 +2832,13 @@ async function loadParkgolfNews() {
   catch (e) { body.innerHTML = hubMsg('대회 정보를 불러오지 못했어요.') + searchLinksHtml(); return; }
   const sorted=sortTournamentsByFreshness(list),groups={upcoming:[],ongoing:[],ended:[],unknown:[]};
   sorted.forEach(t=>groups[PARKDA_FLOW.tournamentStatus(t)].push(t));
+  groups.ended.sort((a,b)=>String(b.date_end||b.date_start||'').localeCompare(String(a.date_end||a.date_start||'')));
   const section=(key,label)=>`<section class="tournament-group" data-status="${key}"><h3 class="hub-sub">${label} · ${groups[key].length}건</h3>${groups[key].map(tournamentCardHtml).join('')}</section>`;
   let html=groups.ongoing.length?section('ongoing','진행 중 대회'):'';
   html+=groups.upcoming.length?section('upcoming','예정 대회'):'<section class="tournament-group" data-status="upcoming"><h3 class="hub-sub">예정 대회</h3><p class="hub-note">확인된 예정 대회가 아직 없습니다.</p></section>';
   if(groups.ended.length)html+=section('ended','종료 대회');
   if(groups.unknown.length)html+=section('unknown','개최일 미확인 자료');
-  body.innerHTML=html+searchLinksHtml();
+  body.innerHTML=`<p class="hub-note">공식 공지·주최 측 안내 ${list.length}건 · ${tournamentsMeta?.officialRefresh==='live'?'협회 최신 목록 연결':'마지막 확인 자료 표시'} · 종료 대회는 최근 개최일순</p>`+html+searchLinksHtml();
 }
 function tournamentCardHtml(t) {
   const dates = t.date_end && t.date_end !== t.date_start ? `${t.date_start} ~ ${t.date_end}` : (t.date_start || PENDING);
@@ -2835,11 +2848,14 @@ function tournamentCardHtml(t) {
     ${t.venue ? `<p class="hub-vs">장소 ${escHtml(t.venue)}</p>` : ''}
     ${t.organizer ? `<p class="hub-vs">주최 ${escHtml(t.organizer)}</p>` : ''}
     ${t.eligibility ? `<p class="hub-vs">참가 자격 ${escHtml(t.eligibility)}</p>` : ''}
+    ${t.registration_open_at||t.registration_close_at ? `<p class="hub-vs">접수 ${escHtml(t.registration_open_at?String(t.registration_open_at).slice(0,10):'시작일 미공개')} ~ ${escHtml(t.registration_close_at?new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(t.registration_close_at)):'마감일 미공개')}</p>` : ''}
     ${t.apply_period ? `<p class="hub-vs">접수 기간 ${escHtml(t.apply_period)}</p>` : ''}
+    ${t.registration_note ? `<p class="hub-vs">접수 안내 ${escHtml(t.registration_note)}</p>` : ''}
+    ${t.official_url ? `<p class="hub-vs"><a href="${escHtml(safeUrl(t.official_url))}" target="_blank" rel="noopener noreferrer">공식 대회 안내 ↗</a></p>` : ''}
     ${t.apply_url ? `<p class="hub-vs"><a href="${escHtml(safeUrl(t.apply_url))}" target="_blank" rel="noopener noreferrer">접수 링크 ↗</a></p>` : ''}
     ${t.result_url ? `<p class="hub-vs"><a href="${escHtml(safeUrl(t.result_url))}" target="_blank" rel="noopener noreferrer">결과 ↗</a></p>` : ''}
     ${t.contact ? `<p class="hub-vs">문의 ${escHtml(t.contact)}</p>` : ''}
-    <p class="hub-vs">출처: <a href="${escHtml(safeUrl(t.source_url))}" target="_blank" rel="noopener noreferrer">${escHtml(t.publisher || '공공데이터')} 공개 자료 ↗</a> · 확인일 ${escHtml(t.checked_at || '')} · ${escHtml(t.source_license || '')}</p>
+    <p class="hub-vs">출처: <a href="${escHtml(safeUrl(t.source_url))}" target="_blank" rel="noopener noreferrer">${escHtml(t.publisher || '공공데이터')} 공개 자료 ↗</a> · 확인일 ${escHtml(t.checked_at || '')}${t.source_license?' · '+escHtml(t.source_license):''}</p>
   </article>`;
 }
 function searchLinksHtml() {

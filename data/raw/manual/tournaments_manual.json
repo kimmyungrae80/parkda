@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "organizer": "마틴캐럿",
+    "region": "경남",
+    "publisher": "마틴캐럿",
+    "source_name": "마틴캐럿 공식 대회 포스터·신청 안내",
+    "source_url": "https://www.martincarat.com/news/?bmode=view&idx=175237674",
+    "official_url": "https://www.martincarat.com/apply8",
+    "contact": "1844-1837",
+    "checked_at": "2026-12-05",
+    "eligibility": "2026년 10월 31일까지 대한파크골프협회에 등록된 회원",
+    "registration_note": "공식 신청 안내: 성별·회차별 조기 마감. 남자 및 예선 1~4차는 접수마감으로 표시됨 (12월 5일 확인).",
+    "id": "martincarat-8-miryang-qualifying-3-4",
+    "title": "제8회 밀양 마틴캐럿 코리아컵 파크골프대회 (예선 3·4차)",
+    "date_start": "2026-12-05",
+    "date_end": "2026-12-06",
+    "venue": "삼랑진파크골프장"
+  },
+  {
+    "organizer": "마틴캐럿",
+    "region": "경남",
+    "publisher": "마틴캐럿",
+    "source_name": "마틴캐럿 공식 대회 포스터·신청 안내",
+    "source_url": "https://www.martincarat.com/news/?bmode=view&idx=175237674",
+    "official_url": "https://www.martincarat.com/apply8",
+    "contact": "1844-1837",
+    "checked_at": "2026-12-05",
+    "eligibility": "2026년 10월 31일까지 대한파크골프협회에 등록된 회원",
+    "registration_note": "공식 신청 안내: 성별·회차별 조기 마감. 남자 및 예선 1~4차는 접수마감으로 표시됨 (12월 5일 확인).",
+    "id": "martincarat-8-miryang-qualifying-5-6",
+    "title": "제8회 밀양 마틴캐럿 코리아컵 파크골프대회 (예선 5·6차)",
+    "date_start": "2026-12-12",
+    "date_end": "2026-12-13",
+    "venue": "하남파크골프장"
+  },
+  {
+    "organizer": "마틴캐럿",
+    "region": "경남",
+    "publisher": "마틴캐럿",
+    "source_name": "마틴캐럿 공식 대회 포스터·신청 안내",
+    "source_url": "https://www.martincarat.com/news/?bmode=view&idx=175237674",
+    "official_url": "https://www.martincarat.com/apply8",
+    "contact": "1844-1837",
+    "checked_at": "2026-12-05",
+    "eligibility": "2026년 10월 31일까지 대한파크골프협회에 등록된 회원",
+    "registration_note": "공식 신청 안내: 성별·회차별 조기 마감. 남자 및 예선 1~4차는 접수마감으로 표시됨 (12월 5일 확인).",
+    "id": "martincarat-8-miryang-final",
+    "title": "제8회 밀양 마틴캐럿 코리아컵 파크골프대회 (결선)",
+    "date_start": "2026-12-19",
+    "date_end": "2026-12-20",
+    "venue": "밀양파크골프장"
+  },
+  {
+    "id": "jinju-mayor-5-final",
+    "title": "제5회 진주시장배 전국파크골프대회 (결승)",
+    "date_start": "2026-12-03",
+    "date_end": "2026-12-04",
+    "venue": "진주 송백지구 파크골프장",
+    "region": "경남",
+    "organizer": "경남일보",
+    "publisher": "파크골프투데이",
+    "source_name": "대회 정보 게시판 주최·주관 공고",
+    "source_url": "https://www.parkgolftoday.kr/bbs/view.html?idxno=221&sc_category=",
+    "contact": "055-751-1075",
+    "checked_at": "2026-12-05"
+  }
+]

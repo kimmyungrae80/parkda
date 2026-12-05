@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "node tools/ensure_client_config.js",
-    "test:course-sync": "python3 -m unittest discover -s tools/parkda-course-sync -p \"test_*.py\" && node --test tests/unit/course-sync.test.js && node tests/db/course-sync.mjs"
+    "test:course-sync": "python3 -m unittest discover -s tools/parkda-course-sync -p \"test_*.py\" && node --test tests/unit/course-sync.test.js && node tests/db/course-sync.mjs",
+    "update:tournaments": "node tools/refresh-association-tournaments.cjs && python3 scripts/update_tournaments.py --skip-download"
   },
   "repository": {
     "type": "git",
