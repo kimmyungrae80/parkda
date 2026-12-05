@@ -231,3 +231,14 @@ html{scroll-padding-bottom:100px;}
 #tg-course-suggestions button{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;min-height:58px;padding:12px 14px;background:#fff;border:0;border-bottom:1px solid #edf0ed;font:inherit;font-size:16px;color:#202722;cursor:pointer}
 #tg-course-suggestions button span{font-size:14px;line-height:1.5;color:#5a655c}
 #tg-course-suggestions button:focus-visible,#tg-course-suggestions button:hover{background:#edf5ef;outline:2px solid #267052;outline-offset:-2px}
+/* A single search-and-select surface, with no second visible dropdown. */
+.course-search-control{display:grid!important;grid-template-columns:minmax(0,1fr) 64px;align-items:stretch;gap:8px;width:100%;min-width:0}
+.course-search-control input{min-width:0!important;width:100%!important;margin:0!important;font-size:16px!important}
+.course-search-control>button{flex:0 0 64px;min-height:48px;border:0;border-radius:12px;background:#267052;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.course-candidates[hidden],.course-picked[hidden],select[hidden]{display:none!important}
+.course-candidates{width:100%;max-height:34vh;overflow-y:auto;border:1px solid #cad7cd;border-radius:14px;background:#fff;overscroll-behavior:contain;margin-top:8px}
+.course-candidates>button{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;min-height:60px;padding:12px 14px;background:#fff;border:0;border-bottom:1px solid #e5ebe6;font:inherit;font-size:16px;color:#202722;cursor:pointer}
+.course-candidates>button>span{font-size:14px;line-height:1.5;color:#526057}
+.course-candidates>button:focus-visible,.course-candidates>button:hover{background:#edf5ef;outline:2px solid #267052;outline-offset:-2px}
+.course-picked{display:flex;flex-direction:column;gap:4px;border-radius:12px;background:#edf5ef;color:#205b39;padding:12px 14px;margin:10px 0 0;font-size:16px;line-height:1.5;word-break:keep-all}
+.course-picked span{font-size:14px;color:#526057}
