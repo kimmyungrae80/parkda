@@ -1615,7 +1615,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="fg"><label class="fl">날짜</label><input class="fi" id="c-date" type="date" aria-label="날짜"></div>
  <!-- 구장 선택 (Supabase venues DB 연동) -->
  <div class="fg">
- <label class="fl">구장 지역</label>
+ <label class="fl" for="c-region-sel">구장 지역</label>
  <select class="fi" id="c-region-sel" onchange="loadCourseVenues()" aria-label="구장 지역">
  <option value="">전국</option>
  <option>서울</option><option>경기</option><option>인천</option>
@@ -1627,8 +1627,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </select>
  </div>
  <div class="fg" id="c-venue-wrap">
- <label class="fl">구장 선택</label>
+ <label class="fl" for="c-venue-search">구장 검색·선택</label>
  <div class="course-search-control"><input type="search" class="fi" id="c-venue-search" role="combobox" aria-label="경기 구장 검색" aria-controls="c-course-candidates" aria-expanded="false" autocomplete="off" placeholder="구장명·지역·주소 입력" oninput="if(!event.isComposing)filterCourseOptions('c-venue-sel',this.value)" oncompositionend="filterCourseOptions('c-venue-sel',this.value)" onkeydown="courseCandidateKey(event,'c-course-candidates')"><button type="button" aria-label="경기 구장 검색 실행" onclick="filterCourseOptions('c-venue-sel',document.getElementById('c-venue-search').value)">검색</button></div>
+ <p id="c-course-status" class="course-picker-status" role="status" aria-live="polite"></p>
  <div id="c-course-candidates" class="course-candidates" role="listbox" aria-label="경기 구장 검색 결과" hidden></div><p id="c-venue-sel-picked" class="course-picked" hidden></p>
  <select id="c-venue-sel" hidden aria-hidden="true" tabindex="-1" onchange="onCourseSelect()"></select>
  </div>
@@ -5325,9 +5326,10 @@ function filterCourseOptions(id,q){
  const sel=document.getElementById(id),config=coursePickerConfig[id];if(!sel||!config)return;
  const input=document.getElementById(config.input),box=document.getElementById(config.box);clearCoursePick(id);
  if(id==='c-venue-sel'){document.getElementById('c-course').value='';document.getElementById('c-course').dataset.courseId='';}
- if(!q.trim()){box.hidden=true;input.setAttribute('aria-expanded','false');return;}
+ if(!q.trim()&&id!=='c-venue-sel'){box.hidden=true;input.setAttribute('aria-expanded','false');return;}
  if(sel.dataset.loading==='true'){box.textContent='구장 목록을 불러오는 중이에요. 입력한 검색어로 곧 검색합니다.';box.hidden=false;return;}
- const hits=courseSearchHits(sel._catalogueRows||[],q);
+ const rows=sel._catalogueRows||[],hits=courseSearchHits(rows,q);
+ if(id==='c-venue-sel'){const status=document.getElementById('c-course-status');if(status)status.textContent=q.trim()?(hits.length?'검색 결과 · 구장을 눌러 선택하세요':'검색 결과가 없어요. 아래에서 직접 입력할 수 있습니다.'):`${document.getElementById('c-region-sel').value||'전국'} 등록 구장 ${rows.length}곳 · 이름이나 주소로 검색하세요`;}
  renderCourseCandidates(box,hits,c=>{
   if(!(sel._catalogueRows||[]).includes(c))return;
   sel.value=sel._catalogueValue(c);input.value=c.name;box.hidden=true;input.setAttribute('aria-expanded','false');showCoursePicked(id+'-picked',c);
@@ -5342,7 +5344,7 @@ function courseCandidateKey(e,id){
  if(e.key==='ArrowDown'&&b){e.preventDefault();b.focus();}
 }
 function showManualCourse(){
- clearCoursePick('c-venue-sel');document.getElementById('c-venue-search').value='';document.getElementById('c-course-candidates').hidden=true;
+ clearCoursePick('c-venue-sel');document.getElementById('c-venue-search').value='';document.getElementById('c-venue-search').setAttribute('aria-expanded','false');document.getElementById('c-course-candidates').hidden=true;
  const input=document.getElementById('c-course');input.value='';input.dataset.courseId='';document.getElementById('c-course-wrap').style.display='block';input.focus();
 }
 async function searchClubCourse(id){
@@ -5613,7 +5615,8 @@ async function loadCourseVenues() {
   if (!wrap || !sel || !label) return;
   document.getElementById('c-course').value='';
   document.getElementById('c-course').dataset.courseId='';
-  const search=document.getElementById('c-venue-search');if(search)search.value='';document.getElementById('c-course-candidates').hidden=true;
+  const search=document.getElementById('c-venue-search');if(search){search.value='';search.setAttribute('aria-expanded','false');}document.getElementById('c-course-candidates').hidden=true;
+  document.getElementById('c-course-status').textContent='구장 목록을 불러오는 중이에요…';
   document.getElementById('c-course-wrap').style.display='none';clearCoursePick('c-venue-sel');
   wrap.style.display = 'block';
   sel.dataset.loading='true';sel._catalogueRows=[];sel.replaceChildren(new Option('구장 목록 불러오는 중…', ''));
@@ -5623,9 +5626,11 @@ async function loadCourseVenues() {
     if (document.getElementById('c-region-sel')?.value !== region) return;
     parkdaSetSelectOptions(sel, rows, '등록 구장 없음', v => String(v.id));
     label.textContent = rows.length ? `(지역 구장 ${rows.length}곳 · 목록에 없다면 직접 입력)` : '(목록에 없다면 직접 입력)';
+    filterCourseOptions('c-venue-sel',search?.value||'');
   } catch (err) {
     parkdaSetSelectOptions(sel, [], '구장 목록 연결 오류', v => String(v.id));
     label.textContent = '(목록 오류 · 직접 입력 가능)';
+    document.getElementById('c-course-status').textContent='구장 목록을 불러오지 못했어요. 직접 입력으로 경기를 만들 수 있습니다.';
     console.warn('PARKDA course catalogue unavailable', err);
   }
 }

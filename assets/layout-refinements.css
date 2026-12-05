@@ -263,3 +263,12 @@ html{scroll-padding-bottom:100px;}
 .course-picked{border:1px solid #d8e5d3;background:#eef5eb}
 .tabbar{background:rgba(255,255,255,.97);border-top:1px solid #e0e7dd;box-shadow:0 -3px 16px rgba(24,55,37,.035)}
 @media(prefers-reduced-motion:no-preference){.hub-act,.hub-tab,.hub-input,.fi,.course-search-control>button{transition:background-color .16s,border-color .16s,box-shadow .16s}}
+
+/* Keep region selection recognizable after shared field surface styling. */
+#c-region-sel{display:block;min-height:52px;padding-right:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23307653' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important}
+#pg-create .card-bd>.fg{min-width:0}
+#c-venue-wrap .course-search-control{grid-template-columns:minmax(0,1fr) 64px}
+.course-picker-status{margin:10px 0 0;color:#526057;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#c-course-candidates{margin-top:10px;max-height:260px;max-height:min(34vh,260px)}
+#c-course-candidates button{min-height:64px}
+#c-venue-wrap .course-picked{margin-top:10px}
