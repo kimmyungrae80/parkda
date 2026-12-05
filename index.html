@@ -1172,8 +1172,8 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
 
 <section class="home-sec" aria-labelledby="sec-venue">
- <div class="home-sec-hd"><h2 id="sec-venue">새로운 구장을 만나보세요.</h2><button class="home-more" type="button" onclick="go('pg-venues')">구장 목록 보기</button></div>
- <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
+ <div class="home-sec-hd"><h2 id="sec-venue">이번에는 어디서 칠까요?</h2><button class="home-more" type="button" onclick="go('pg-venues')">구장 목록 보기</button></div>
+ <p class="home-curation-intro">최근 문을 연 구장과 대한파크골프협회 공인 목록에 오른 구장을 만나보세요.</p><div class="home-course-tabs" role="group" aria-label="구장 소개 기준"><button type="button" data-home-course="new" aria-pressed="true">최근 3개월 개장</button><button type="button" data-home-course="certified" aria-pressed="false">협회 공인 목록</button></div><p id="home-course-basis" class="home-curation-intro" role="status"></p><ul class="home-course-grid" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul><button id="home-course-more" class="hub-btn-ghost" type="button" hidden>공인 목록 더 보기</button>
  </section>
 
  <section class="home-sec" aria-labelledby="sec-meet">
@@ -1183,13 +1183,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  <section class="home-sec" aria-labelledby="sec-more">
  <h2 class="pd-editorial-more-heading" id="sec-more">파크골프를 더 즐겁게.</h2>
- <ul class="home-list">
- <li><button class="home-row" type="button" onclick="go('pg-tournaments')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="home-row-t"><b>전국 대회 정보</b><span>예정·진행 중·종료 대회와 공식 안내</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-video')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="home-row-t"><b>파크골프 영상</b><span>대회·레슨·장비 영상</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="homeFood()"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span class="home-row-t"><b>구장 주변 맛집</b><span id="home-food-basis">구장을 선택하고 주변 음식점 찾기</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row home-club" type="button" onclick="go('pg-club')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="home-row-t"><b>Club Pro 안내</b><span>회원·출석·회비 기능 미리보기</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- <li><button class="home-row" type="button" onclick="go('pg-clubs')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>동호회</b><span>가입·공지·정기모임 기능 미리보기</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>
- </ul>
+ <ul class="home-feature-grid"><li><button class="home-feature-card" type="button" onclick="go('pg-tournaments')"><span class="home-feature-media"><img src="assets/home/tournaments.svg" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>전국 대회 정보</b><span>예정·진행 중·종료 대회와 공식 안내</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-video')"><span class="home-feature-media"><img id="home-video-thumb" src="assets/home/videos.svg" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>파크골프 영상</b><span id="home-video-caption">대회·레슨·장비 영상 모아보기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="homeFood()"><span class="home-feature-media"><img src="assets/home/food.svg" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>구장 주변 맛집</b><span id="home-food-basis">구장을 선택하고 주변 음식점 찾기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-club')"><span class="home-feature-media"><img src="assets/home/club-pro.svg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">기능 미리보기</span></span><span class="home-feature-copy"><b>Club Pro</b><span>회원·출석·회비 관리 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-clubs')"><span class="home-feature-media"><img src="assets/home/clubs.svg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">기능 미리보기</span></span><span class="home-feature-copy"><b>동호회</b><span>가입·공지·정기모임 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li> </ul>
  </section>
 
  <section class="home-sec mk-home" aria-labelledby="sec-market">
@@ -3546,14 +3540,13 @@ function approveEdit() {
 /* ══ 홈 섹션 · MY (기존 데이터만 읽는다) ══ */
 let _homeBound = false;
 async function renderHomeSections() {
+  window.PARKDA_HOME_FEATURES?.loadVideo();
   const foodBasis=document.getElementById('home-food-basis');if(foodBasis)foodBasis.textContent=window._course ? window._course.name+' 기준으로 찾기' : '구장을 선택하고 주변 음식점 찾기';
   const nearby = document.getElementById('home-nearby');
   if (!nearby) return;
   const region = '';
-  const courses = (await getCourses()).filter(c => c.name && (!region || c.region === region)).slice(0, 3);
-  nearby.innerHTML = courses.length
-    ? courses.map(c => `<li><a class="home-row" href="#/course/${escHtml(c.id)}"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="home-row-t"><b>${escHtml(c.name)}</b><span>${escHtml(c.address || c.region || '')}</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>`).join('')
-    : '<li class="home-empty">이 지역의 구장 정보가 아직 없어요. 구장 찾기에서 다시 골라 주세요.</li>';
+  try { await window.PARKDA_HOME_FEATURES?.loadCourses(await getCourses()); }
+  catch { nearby.innerHTML='<li class="home-empty">구장 소개를 불러오지 못했습니다. 구장 목록에서 다시 확인해 주세요.</li>'; }
   const box = document.getElementById('home-meetings');
   if (!box) return;
   const meets = PD_MEET.visibleTo(meetAll(), myBlocks()).filter(m => m.status === 'open' && (!region || m.region === region)).slice(0, 2);
@@ -5680,5 +5673,7 @@ window.addEventListener('appinstalled', ()=>{
 });
 </script>
 <script src="assets/community-ui.js"></script>
+<script src="/lib/home-course-selection.js"></script>
+<script src="/lib/home-features.js"></script>
 </body>
 </html>
