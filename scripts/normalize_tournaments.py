@@ -13,7 +13,7 @@ from common import CITY_REGION, region_of
 ROOT = Path(__file__).resolve().parents[1]
 PUB = ROOT / "data" / "raw" / "public"
 OUT = ROOT / "data" / "verified" / "tournaments.json"
-TODAY = dt.date(2026, 10, 27)
+TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
 
 
 def read_text(path):
@@ -32,7 +32,10 @@ def main():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         if meta.get("status") != "ok":
             continue
-        rows = list(csv.reader(io.StringIO(read_text(ROOT / meta["file"]), newline="")))
+        source_file = ROOT / meta["file"]
+        if not source_file.exists():
+            continue  # 다운로드되지 않은 원본은 건너뛰고 갱신 단계에서 기존 확인 자료 보존
+        rows = list(csv.reader(io.StringIO(read_text(source_file), newline="")))
         if not rows or "대회명" not in rows[0]:
             continue
         h = {x.strip(): i for i, x in enumerate(rows[0])}

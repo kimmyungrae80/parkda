@@ -22,15 +22,20 @@ def main():
     args = ap.parse_args()
     if not args.skip_download:
         subprocess.run([PY, str(ROOT / "scripts/collect_public_data.py"), "--keyword", "파크골프", "--max-pages", "2"], check=False)
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
     subprocess.run([PY, str(ROOT / "scripts/normalize_tournaments.py")], check=True)
-    items = json.loads(OUT.read_text(encoding="utf-8"))
+    items = previous + json.loads(OUT.read_text(encoding="utf-8"))
     if MANUAL.exists():
         for m in json.loads(MANUAL.read_text(encoding="utf-8")):
             if not (m.get("source_url") and m.get("title") and m.get("date_start")):
                 continue  # 출처·대회명·개최일이 없으면 넣지 않음
             items.append({"id": "manual-" + m.get("id", m["title"]), "source_name": m.get("source_name", "공식 공고"), **m,
                           "verification_status": "official_page_checked"})
-    today = dt.date.today().isoformat()
+    association = ROOT / "data" / "verified" / "association-tournaments.json"
+    if association.exists():
+        items.extend(json.loads(association.read_text(encoding="utf-8")))
+    items = list({t["id"]: t for t in items}.values())
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     for t in items:
         end = t.get("date_end") or t.get("date_start")
         t["period"] = "예정 대회" if end and end >= today else "지난 대회"
