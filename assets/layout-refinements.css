@@ -148,3 +148,20 @@ html{scroll-padding-bottom:100px;}
  .home-feature-copy>span:not(.home-feature-cta){font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.home-feature-card:hover img{transform:none}}
+
+/* Location previews use real coordinates or the verified address geocoder. */
+.home-course-card{padding:0;border:1px solid #e2e8df;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(26,55,36,.035)}
+.home-course-map{position:relative;min-width:0;min-height:210px;background:#e7eee3}
+.home-course-map-link{position:relative;display:block;width:100%;height:230px;overflow:hidden;color:#214c38;text-decoration:none}
+.home-course-map iframe{border:0;width:100%;height:100%;display:block;pointer-events:none}
+.home-course-map-placeholder{display:flex;height:100%;flex-direction:column;justify-content:center;gap:12px;padding:26px;background:linear-gradient(135deg,#e4ecdd,#f6f3e8);line-height:1.6}
+.home-course-map-placeholder strong{font-size:24px}.home-course-map-placeholder span{font-size:15px}
+.home-course-map-action{position:absolute;right:12px;top:12px;border:1px solid #d1ddcd;border-radius:980px;background:#fff;padding:10px 14px;font-size:14px;font-weight:650;box-shadow:0 2px 8px #23452b12}
+.home-course-map-label{position:absolute;left:12px;bottom:28px;background:#ffffffee;border-radius:8px;padding:5px 9px;font-size:12px}
+.home-course-info{padding:22px 24px}.home-course-card h3{margin:10px 0}.home-course-card h3 a{text-decoration:none}.home-course-card h3 a:hover{text-decoration:underline}
+.home-course-grid-new{grid-template-columns:minmax(0,1fr)}
+.home-course-grid-new .home-course-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.home-course-grid-new .home-course-map-link{height:100%;min-height:300px}
+.home-course-grid-new .home-course-info{padding:28px 32px}
+.home-course-map a:focus-visible{outline:3px solid #267052;outline-offset:-4px}
+@media(max-width:760px){.home-course-grid-new .home-course-card{grid-template-columns:minmax(0,1fr)}.home-course-map-link,.home-course-grid-new .home-course-map-link{height:230px;min-height:230px}.home-course-info,.home-course-grid-new .home-course-info{padding:20px 22px}.home-course-card{padding:0}}
