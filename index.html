@@ -1401,9 +1401,10 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div id="tg-list" class="hub-list"></div>
  </div>
  <div id="tg-view-create" hidden>
- <form class="hub-box" onsubmit="createMeeting(event)">
+ <p id="tg-form-status" class="hub-note" role="status"></p>
+ <form id="tg-form" class="hub-box" onsubmit="createMeeting(event)" oninput="saveTgDraft()" onchange="saveTgDraft()">
  <label class="hub-field">모임 이름 <input id="tg-title" class="hub-input" maxlength="40" required></label>
- <label class="hub-field">구장 <input class="hub-input" type="search" aria-label="모임 구장 검색" placeholder="구장명·지역·주소 검색" oninput="if(!event.isComposing)filterCourseOptions('tg-venue',this.value)" oncompositionend="filterCourseOptions('tg-venue',this.value)"><select id="tg-venue" class="hub-input" required></select></label>
+ <div class="hub-field"><label for="tg-search">구장 검색</label><input id="tg-search" class="hub-input" type="search" role="combobox" aria-label="모임 구장 검색" aria-controls="tg-course-suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="구장명·지역·주소 입력" oninput="if(!event.isComposing)scheduleTgCourseSearch()" oncompositionstart="clearTimeout(tgCourseTimer);++tgCourseVersion" oncompositionend="scheduleTgCourseSearch()" onkeydown="tgCourseKey(event)"><div id="tg-course-suggestions" role="listbox" aria-label="모임 구장 후보" hidden></div><label for="tg-venue">선택한 구장</label><select id="tg-venue" class="hub-input" required onchange="selectTgCourse(this.value)"></select></div>
  <label class="hub-field">날짜 <input id="tg-date" class="hub-input" type="date" required></label>
  <label class="hub-field">시간 <input id="tg-time" class="hub-input" placeholder="예: 오전 8시"></label>
  <label class="hub-field">모집 인원 (2~4명) <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
@@ -2407,6 +2408,7 @@ function toggleFav(id) {
 /* 회원 전용 기능 진입 전 로그인 확인 */
 // 로그인이 필요한 화면을 누르면 그 화면을 기억해 두고 로그인 화면으로 간다. 로그인 후 그 화면으로 돌아간다.
 let _afterLogin = null;
+let _tgResumeCreate=false;
 function needLogin(pageId) {
   if (S.user) { go(pageId); return; }
   _afterLogin = pageId;
@@ -2415,9 +2417,11 @@ function needLogin(pageId) {
 }
 // 로그인 성공 뒤 이동: 기억해 둔 화면이 있으면 그리로 (로그인 화면은 기록에서 대체), 없으면 홈
 function finishLogin() {
-  const target = _afterLogin; _afterLogin = null;
+  const meetingReturn=consumeTgReturn();
+  const target = meetingReturn?'pg-together':_afterLogin; _afterLogin = null;
   if (target && target !== 'pg-login') go(target, { replace: true });
   else go('pg-home', { replace: true });
+  if(meetingReturn)setTgTab('create');
 }
 function clubNotify() { toast('Club Pro는 준비 중이에요. 오픈 알림은 아직 받지 않아요'); }
 
@@ -2944,7 +2948,24 @@ function myBlocks() { const all = demoGet(DK.blocks, {}); return all[meName()] |
 function setMyBlocks(list) { const all = demoGet(DK.blocks, {}); all[meName()] = list; demoSet(DK.blocks, all); }
 
 /* ── 함께 치기 ── */
+function returnToTgLogin(){
+  _tgResumeCreate=true;try{sessionStorage.setItem('pd_tg_return','create');}catch{}
+  needLogin('pg-together');
+}
+function consumeTgReturn(){
+  let pending=_tgResumeCreate;try{pending=pending||sessionStorage.getItem('pd_tg_return')==='create';sessionStorage.removeItem('pd_tg_return');}catch{}
+  _tgResumeCreate=false;return pending;
+}
+let _tgDraftOwner=null,_tgFormVersion=0;
+const TG_DRAFT_FIELDS=['title','search','venue','date','time','cap','memo'];
+function saveTgDraft(){
+  const owner=S.user?.phone||_tgDraftOwner;if(!owner)return;
+  const draft={};TG_DRAFT_FIELDS.forEach(k=>draft[k]=document.getElementById('tg-'+k).value);
+  try{sessionStorage.setItem('pd_tg_draft_'+owner,JSON.stringify(draft));}catch{}
+}
 function setTgTab(t) {
+  if(t==='create'&&!S.user){setTgTab('list');returnToTgLogin();return;}
+  if(t==='list'){++tgCourseVersion;clearTimeout(tgCourseTimer);hideTgCourses();}
   _tgTab = t;
   ['list', 'create'].forEach(x => {
     document.getElementById('tg-tab-' + x).classList.toggle('on', x === t);
@@ -2953,11 +2974,46 @@ function setTgTab(t) {
   if (t === 'create') fillTgForm();
 }
 async function fillTgForm() {
-  const sel = document.getElementById('tg-venue');
-  if (!sel) return;
-  const courses = (await getCourses()).filter(c => c.name);
-  parkdaSetSelectOptions(sel,courses,'등록 구장 없음',c=>String(c.id));
-  document.getElementById('tg-date').min = PARKDA_FLOW.today();
+  const sel=document.getElementById('tg-venue'),owner=S.user?.phone;if(!sel||!owner)return;
+  const form=document.getElementById('tg-form'),status=document.getElementById('tg-form-status'),version=++_tgFormVersion;
+  form.inert=true;form.setAttribute('aria-busy','true');status.textContent='구장 목록을 불러오는 중…';
+  try{
+    if(_tgDraftOwner!==owner){form.reset();_tgDraftOwner=owner;}
+    const selected=sel.value,courses=(await getCourses()).filter(c=>c.name);
+    if(version!==_tgFormVersion||S.user?.phone!==owner||_tgTab!=='create')return;
+    parkdaSetSelectOptions(sel,courses,'등록 구장 없음',c=>String(c.id));sel.value=selected;
+    document.getElementById('tg-date').min=PARKDA_FLOW.today();
+    let draft;try{draft=JSON.parse(sessionStorage.getItem('pd_tg_draft_'+owner)||'null');}catch{}
+    if(draft&&typeof draft==='object')TG_DRAFT_FIELDS.forEach(k=>{if(typeof draft[k]==='string')document.getElementById('tg-'+k).value=draft[k];});
+    hideTgCourses();if(document.getElementById('tg-search').value&&!sel.value)renderTgCourses(++tgCourseVersion);
+    status.textContent='구장명·지역·주소를 입력하고 후보를 선택하세요.';
+  }catch{status.textContent='구장 목록을 불러오지 못했어요. 모임 만들기를 다시 눌러주세요.';}
+  finally{if(version===_tgFormVersion){form.inert=false;form.setAttribute('aria-busy','false');}}
+}
+let tgCourseTimer=null,tgCourseVersion=0;
+function hideTgCourses(){document.getElementById('tg-course-suggestions').hidden=true;document.getElementById('tg-search').setAttribute('aria-expanded','false');}
+function scheduleTgCourseSearch(){
+ clearTimeout(tgCourseTimer);const version=++tgCourseVersion;
+ document.getElementById('tg-venue').value='';saveTgDraft();
+ tgCourseTimer=setTimeout(()=>renderTgCourses(version),180);
+}
+async function renderTgCourses(version){
+ const input=document.getElementById('tg-search'),box=document.getElementById('tg-course-suggestions'),q=input.value.trim();
+ if(!q){hideTgCourses();return;}
+ const courses=await getCourses();if(version!==tgCourseVersion||!S.user||_tgTab!=='create')return;
+ const words=q.toLocaleLowerCase().split(/\s+/).filter(Boolean),hits=courses.filter(c=>words.every(w=>[c.name,c.region,c.city,c.address].join(' ').toLocaleLowerCase().includes(w))).slice(0,8);
+ box.replaceChildren();if(!hits.length){const p=document.createElement('p');p.className='hub-note';p.textContent='일치하는 구장이 없어요. 지역명이나 짧은 구장명으로 다시 검색해 주세요.';box.append(p);}
+ hits.forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');const name=document.createElement('strong'),address=document.createElement('span');name.textContent=c.name;address.textContent=c.address||[c.region,c.city].filter(Boolean).join(' ');b.append(name,address);b.onclick=()=>selectTgCourse(c.id);box.append(b);});
+ box.hidden=false;input.setAttribute('aria-expanded','true');
+}
+function selectTgCourse(id){
+ const sel=document.getElementById('tg-venue'),c=(sel._catalogueRows||[]).find(c=>String(c.id)===String(id));if(!c)return;
+ ++tgCourseVersion;clearTimeout(tgCourseTimer);sel.value=String(c.id);document.getElementById('tg-search').value=c.name;hideTgCourses();saveTgDraft();document.getElementById('tg-search').focus();
+}
+function tgCourseKey(e){
+ if(e.key==='Enter'&&!e.isComposing){const b=document.querySelector('#tg-course-suggestions:not([hidden]) button');if(b){e.preventDefault();b.click();return;}}
+ if(e.key==='Escape'){++tgCourseVersion;clearTimeout(tgCourseTimer);hideTgCourses();}
+ if(e.key==='ArrowDown'){const b=document.querySelector('#tg-course-suggestions:not([hidden]) button');if(b){e.preventDefault();b.focus();}}
 }
 function meetAll() { return demoGet(DK.meets, []); }
 async function renderTogether() {
@@ -3010,7 +3066,7 @@ function tgCardHtml(m) {
 }
 function createMeeting(e) {
   e.preventDefault();
-  if (!S.user) { toast('로그인 후 모임을 만들 수 있어요'); go('pg-login'); return; }
+  if (!S.user) { saveTgDraft();setTgTab('list');returnToTgLogin();return; }
   const title = document.getElementById('tg-title').value.trim();
   const venueSel = document.getElementById('tg-venue');
   const date = document.getElementById('tg-date').value;
@@ -3019,8 +3075,12 @@ function createMeeting(e) {
   const memo = document.getElementById('tg-memo').value.trim().slice(0, 200);
   if (!title || !date || !venueSel.value) { toast('모임 이름, 날짜, 구장을 입력해 주세요'); return; }
   if (!(capacity >= 2 && capacity <= 4)) { toast('모집 인원은 2~4명으로 입력해 주세요'); return; }
+  const creator=S.user.phone,venueId=venueSel.value;
   getCourses().then(courses => {
-    const c = courses.find(x => x.id === venueSel.value);
+    if(S.user?.phone!==creator){toast('로그인 상태가 변경됐어요. 다시 확인해 주세요');return;}
+    const c = courses.find(x => x.id === venueId);
+    if(!S.user){saveTgDraft();setTgTab('list');returnToTgLogin();return;}
+    if(!c){toast('구장을 다시 선택해 주세요');return;}
     const base = PD_MEET.createMeetup({ capacity, creatorId: meName() });
     // 생성자는 확정 참가자로 시작한다 (기존 데모와 동일)
     base.participants[0].status = 'confirmed';
@@ -3028,7 +3088,8 @@ function createMeeting(e) {
     meetings.unshift(Object.assign(base, { id: newId('M'), title, date, time: time || '시간 미정', venueId: c.id, venueName: c.name,
       region: c.region, memo, createdAt: new Date().toISOString(), gameCode: null }));
     demoSet(DK.meets, meetings);
-    document.getElementById('tg-title').value = ''; document.getElementById('tg-memo').value = '';
+    try{sessionStorage.removeItem('pd_tg_draft_'+S.user.phone);}catch{}
+    document.getElementById('tg-form').reset();
     toast('모임을 만들었어요 (데모)');
     setTgTab('list'); renderTogether();
   });
@@ -3893,7 +3954,7 @@ function go(id, opts) {
   if (id === 'pg-matching')    renderMatching();
   if (id === 'pg-create')      setTimeout(initCourseRegion, 150);
   if (id === 'pg-venues')      renderRegionOptions('venue-region', true);
-  if (id === 'pg-together')    { renderRegionOptions('tg-region', true); renderTogether(); }
+  if (id === 'pg-together')    { if(!S.user)setTgTab('list');renderRegionOptions('tg-region', true); renderTogether(); }
   if (id === 'pg-clubs')       { renderRegionOptions('club-region', false); renderClubs(); }
   if (id === 'pg-club')        renderPro();
   if (id === 'pg-console')     renderConsole();
