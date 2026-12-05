@@ -3,3 +3,5 @@
 .parkda-confirm{border:1px solid #dce4da;box-shadow:0 18px 64px rgba(16,42,27,.18);border-radius:24px}
 .parkda-confirm::backdrop{background:rgba(25,37,28,.38)}
 @media(max-width:430px){.parkda-confirm{inset:auto 0 0;margin:0 auto;width:100%;max-width:100%;max-height:85dvh;border-radius:26px 26px 0 0;padding:28px 22px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box;border-bottom:0}.parkda-confirm-actions{gap:12px}.parkda-confirm-actions button{flex:1}}
+
+.parkda-confirm-actions .parkda-confirm-accept{background:linear-gradient(135deg,#367f5c,#307653);border-color:#307653;color:#fff}
