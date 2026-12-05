@@ -19,9 +19,11 @@ test('50 simultaneous groups merge without lost scores; retries deduplicate and 
 test('device drafts survive recreation, and are isolated by event and signed-in identity',()=>{
  const data=new Map(),storage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k),key:n=>[...data.keys()][n],get length(){return data.size;}};
  const a=Store.create(storage,'event-a','kakao:1');a.put(1,2,{inputs:[{id:'p1',value:'3'}],command:{requestId:'stable'}});
- assert.equal(Store.create(storage,'event-a','kakao:1').get(1,2).inputs[0].value,'3');assert.equal(Store.create(storage,'event-a','kakao:2').get(1,2),null);assert.equal(Store.create(storage,'event-b','kakao:1').all().length,0);a.remove(1,2);assert.equal(a.all().length,0);
+ a.setCursor(1,2);assert.deepEqual(a.getCursor(),{group:'1',hole:'2'});assert.equal(a.all().length,1);assert.equal(Store.create(storage,'event-a','kakao:1').get(1,2).inputs[0].value,'3');assert.equal(Store.create(storage,'event-a','kakao:2').get(1,2),null);assert.equal(Store.create(storage,'event-b','kakao:1').all().length,0);a.remove(1,2);assert.equal(a.all().length,0);
 });
 test('CSV formula protection and countback affect finalized ties only',()=>{
  const s=R.setup({title:'=formula',venueId:R.venues[0].id,holes:9,tieRule:'countback',players:'=HYPERLINK("bad")\n정상선수'});s.status='live';s.scores={p1:{1:5,2:4,3:4,4:4,5:4,6:4,7:4,8:4,9:3},p2:{1:3,2:4,3:4,4:4,5:4,6:4,7:4,8:4,9:5}};
  assert.equal(R.board(s)[0].rank,1);assert.equal(R.board(s)[1].rank,1);s.status='finished';assert.equal(R.board(s)[0].id,'p1');assert.equal(R.board(s)[1].rank,2);const csv=R.resultsCSV(s);assert.ok(csv.includes("'=formula"));assert.ok(csv.includes("'=HYPERLINK"));
 });
+
+test('next hole selection resumes missing shotgun holes and returns null only when all are verified',()=>{const s=R.setup({title:'재개',venueId:R.venues[0].id,holes:9,players:'가\n나'});s.scores={p1:{1:4,2:3,4:3,5:4,6:3,7:4,8:3,9:4},p2:{1:4,2:3,4:3,5:4,6:3,7:4,8:3,9:4}};assert.equal(R.nextHole(s,1,9),3);s.scores.p1[3]=4;s.scores.p2[3]=4;assert.equal(R.nextHole(s,1,3),null);});

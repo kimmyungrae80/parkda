@@ -39,6 +39,7 @@ test('isolated DB API enforces ownership, assignment, atomic audit, conflicts an
  }
  assert.equal((await post('kakao:1001',{action:'finish'})).status,200);revision++;
  assert.equal((await post('kakao:1002',{action:'draft-scores',hole:1,entries:[{playerId:'p1',value:5}]})).status,400);
+ const unchanged=await call('GET',id+'&since='+revision,null);assert.equal(unchanged.body.unchanged,true);assert.equal(unchanged.body.state,undefined);
  const final=await call('GET',id,null);assert.equal(final.body.board[0].total,36);assert.equal(final.body.board[1].rank,1);
  assert.equal((await db.query('select count(*)::int as n from international_audit')).rows[0].n,revision);
  }finally{await db.close();}
