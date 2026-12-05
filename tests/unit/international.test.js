@@ -11,13 +11,13 @@ test('200 players, stable player identities, absent scores and shared ranks',()=
  assert.throws(()=>R.score(s,{playerId:'p1',hole:1,value:4},'kakao:999'));assert.throws(()=>R.score(s,{playerId:'p1',hole:1,value:0},'kakao:1002'));
 });
 test('isolated DB API enforces ownership, assignment, atomic audit, conflicts and finish',async()=>{
- const db=new PGlite();activeDb=db;try{await db.exec(fs.readFileSync('db/community.sql','utf8'));await db.exec(fs.readFileSync('db/international.sql','utf8'));
+ const db=new PGlite();activeDb=db;try{await db.exec(fs.readFileSync('db/community.sql','utf8'));await db.exec(fs.readFileSync('db/international.sql','utf8'));await db.exec(fs.readFileSync('db/international-field-operations.sql','utf8'));
  C.db=()=>({query:async(q,p)=>(await db.query(q,p)).rows});await db.exec("insert into community_members(id,nickname) values('kakao:1001','운영자');insert into community_admins values('kakao:1001')");
  async function call(method,id,actor,input){let result;const req={method,url:'/api/international'+(id?'?id='+id:''),headers:{host:'test.local',origin:'https://test.local',cookie:actor?C.COOKIE+'='+C.tokenFor(actor,'테스트'):''},body:input};const res={statusCode:200,setHeader(){},end(s){result={status:this.statusCode,body:JSON.parse(s)}}};await api(req,res);return result;}
  const input={title:'국제대회',venueId:R.venues[0].id,holes:9,players:'선수1\n선수2'};
  assert.equal((await call('POST',null,'kakao:1002',input)).status,403);
  const made=await call('POST',null,'kakao:1001',input),id=made.body.id;assert.equal(made.status,201);assert.equal((await call('GET',id,null)).status,404);
- let revision=0;async function post(actor,data){return call('POST',id,actor,{revision,...data});}
+ let revision=0;async function post(actor,data){let scoped={};if(['hole-out','draft-scores','verify-scores'].includes(data.action)){const state=(await db.query('select state from international_events where id=$1',[id])).rows[0].state;scoped={requestId:require('node:crypto').randomUUID(),scopeVersion:state.scoreVersions?.['1:'+data.hole]||0};}return call('POST',id,actor,{revision,...scoped,...data});}
  assert.equal((await post('kakao:1001',{action:'start',confirmedVenue:true})).status,409);
  assert.equal((await post('kakao:1001',{action:'judge',group:1,judgeId:'kakao:1002'})).status,200);revision++;
  assert.equal((await post('kakao:1001',{action:'start',confirmedVenue:true})).status,200);revision++;
@@ -26,7 +26,7 @@ test('isolated DB API enforces ownership, assignment, atomic audit, conflicts an
  assert.equal((await post('kakao:1001',{action:'finish'})).status,409);
  assert.equal((await post('kakao:1002',{action:'draft-scores',hole:1,entries:[{playerId:'p1',value:4}]})).status,200);
  const staged=await call('GET',id,null);assert.equal(staged.body.board[0].total,null);assert.equal(staged.body.progress.pending,1);assert.deepEqual(staged.body.pendingScores,{});assert.equal(staged.body.state.pendingScores,undefined);
- assert.equal((await post('kakao:1002',{action:'verify-scores',group:1,hole:1})).status,409);revision++;
+ assert.equal((await post('kakao:1002',{action:'verify-scores',group:1,hole:1,scopeVersion:0})).status,409);revision++;
  assert.equal((await post('kakao:1002',{action:'verify-scores',group:1,hole:1})).status,200);revision++;
  assert.equal((await call('GET',id,null)).body.progress.pending,0);
  assert.equal((await post('kakao:1002',{action:'hole-out',group:1,hole:2,confirmed:true,entries:[{playerId:'p1',value:4},{playerId:'p2',value:4}]})).status,200);revision++;
