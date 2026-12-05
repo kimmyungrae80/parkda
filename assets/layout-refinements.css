@@ -90,3 +90,7 @@ html{scroll-padding-bottom:100px;}
  .btn-row{flex-wrap:wrap;}
 }
 @media(max-width:360px){.hub-video{flex-direction:column;}.hub-video img{width:100%;height:auto;aspect-ratio:16/9;}.hub-bar h2{font-size:19px;}}
+/* Shared catalogue search: keyboard and small-screen access. */
+#venue-suggestions{max-height:38vh;overflow-y:auto;overscroll-behavior:contain}
+#c-venue-search,#mt-venue-search,#tg-venue,#c-venue-sel,#mt-venue,#pg-venues .hub-search input,#pg-venues .hub-search select{min-height:48px;font-size:16px;max-width:100%;min-width:0}
+#c-venue-search,#mt-venue-search{margin-bottom:8px}
