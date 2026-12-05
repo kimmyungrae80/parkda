@@ -8,10 +8,10 @@ module.exports=async(req,res)=>{const start=performance.now();let outcome='ok';t
  if(Date.now()>readyUntil){const available=await C.db().query("select to_regclass('public.international_events') is not null as ready");if(!available[0]?.ready)return C.send(res,503,{error:'tournament_setup_pending'});readyUntil=Date.now()+60000;}
  if(id&&!/^[0-9a-f-]{36}$/i.test(id))throw C.fail('invalid_id');
  const user=C.readSession(req);
- if(req.method==='GET'&&!id){if(!user)throw C.fail('login_required',401);const rows=await C.db().query('select id,revision,state,owner_id from international_events where owner_id=$1 order by created_at desc limit 30',[user.id]);return C.send(res,200,{events:rows.map(r=>({id:r.id,title:r.state.title,status:r.state.status})),userId:user.id,canCreate:await C.isAdmin(user)});}
- if(req.method==='GET'&&id&&url.searchParams.has('since')&&url.searchParams.get('action')!=='history'){const meta=(await C.db().query("select revision,owner_id,state->>'status' as status,state->'judges' as judges from international_events where id=$1",[id]))[0];if(!meta)throw C.fail('not_found',404);if(meta.status==='draft'&&user?.id!==meta.owner_id&&!Object.values(meta.judges||{}).includes(user?.id))throw C.fail('not_published',404);if(String(meta.revision)===url.searchParams.get('since'))return C.send(res,200,{unchanged:true,revision:meta.revision,authenticatedUserId:user?.id||null});}
+ if(req.method==='GET'&&!id){if(!user)throw C.fail('login_required',401);const rows=await C.db().query("select id,revision,state,owner_id from international_events where owner_id=$1 and coalesce(state->>'status','')<>'deleted' order by created_at desc limit 30",[user.id]);return C.send(res,200,{events:rows.map(r=>({id:r.id,title:r.state.title,status:r.state.status})),userId:user.id,canCreate:await C.isAdmin(user)});}
+ if(req.method==='GET'&&id&&url.searchParams.has('since')&&url.searchParams.get('action')!=='history'){const meta=(await C.db().query("select revision,owner_id,state->>'status' as status,state->'judges' as judges from international_events where id=$1",[id]))[0];if(!meta||meta.status==='deleted')throw C.fail('not_found',404);if(meta.status==='draft'&&user?.id!==meta.owner_id&&!Object.values(meta.judges||{}).includes(user?.id))throw C.fail('not_published',404);if(String(meta.revision)===url.searchParams.get('since'))return C.send(res,200,{unchanged:true,revision:meta.revision,authenticatedUserId:user?.id||null});}
  const event=id?(await C.db().query('select * from international_events where id=$1',[id]))[0]:null;
- if(id&&!event)throw C.fail('not_found',404);
+ if(id&&(!event||event.state.status==='deleted'))throw C.fail('not_found',404);
  if(req.method==='GET'){
   if(url.searchParams.get('action')==='history'){if(user?.id!==event.owner_id)throw C.fail('forbidden',403);const rows=await C.db().query('select actor,action,before_state,after_state,created_at from international_audit where event_id=$1 order by id desc limit 50',[id]);return C.send(res,200,{history:rows.map(r=>({actor:r.actor,action:r.action,at:r.created_at,group:r.after_state?.group,hole:r.after_state?.hole,reason:r.after_state?.reason||'',before:r.before_state?.format==='hole-delta-v1'?r.before_state.values:null,after:r.after_state?.format==='hole-delta-v1'?r.after_state.values:null}))});}
   const owner=user?.id===event.owner_id,groups=user?Object.keys(event.state.judges).filter(g=>event.state.judges[g]===user.id):[];
@@ -29,7 +29,11 @@ module.exports=async(req,res)=>{const start=performance.now();let outcome='ok';t
  if(['hole-out','draft-scores','verify-scores'].includes(input.action)){const result=await commitHole(C.db(),event,user.id,input);return C.send(res,200,result);}
  {
   if(!owner)throw C.fail('forbidden',403);next=JSON.parse(JSON.stringify(event.state));
-  if(input.action==='move'){next=R.move(event.state,input.playerId,input.group);}
+  if(input.action==='delete'){
+   if(input.confirmed!==true)throw C.fail('confirm_delete');
+   if(next.status==='live'&&input.stopLive!==true)throw C.fail('confirm_stop_live',409);
+   next.deletedAt=new Date().toISOString();next.statusBeforeDeletion=next.status;next.status='deleted';
+  }else if(input.action==='move'){next=R.move(event.state,input.playerId,input.group);}
   else if(input.action==='pars'){
    if(next.status!=='draft')throw C.fail('event_locked',409);
    if(!Array.isArray(input.pars)||input.pars.length!==next.holes||input.pars.some(p=>!Number.isInteger(p)||p<2||p>7))throw C.fail('invalid_pars');
