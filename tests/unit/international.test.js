@@ -42,6 +42,23 @@ test('isolated DB API enforces ownership, assignment, atomic audit, conflicts an
  const unchanged=await call('GET',id+'&since='+revision,null);assert.equal(unchanged.body.unchanged,true);assert.equal(unchanged.body.state,undefined);
  const final=await call('GET',id,null);assert.equal(final.body.board[0].total,36);assert.equal(final.body.board[1].rank,1);
  assert.equal((await db.query('select count(*)::int as n from international_audit')).rows[0].n,revision);
+ assert.equal((await post('kakao:1002',{action:'delete',confirmed:true})).status,403);
+ assert.equal((await post('kakao:1001',{action:'delete'})).status,400);
+ assert.equal((await call('POST',id,'kakao:1001',{action:'delete',confirmed:true,revision:revision-1})).status,409);
+ assert.equal((await post('kakao:1001',{action:'delete',confirmed:true})).status,200);
+ assert.equal((await call('GET',id,null)).status,404);
+ assert.equal((await call('GET',id+'&since='+revision,null)).status,404);
+ assert.equal((await call('POST',id,'kakao:1002',{action:'draft-scores'})).status,404);
+ assert.equal((await call('GET',null,'kakao:1001')).body.events.length,0);
+ const archived=(await db.query('select state from international_events where id=$1',[id])).rows[0].state;
+ assert.equal(archived.status,'deleted');assert.equal(archived.scores.p1['1'],4);
+ assert.equal((await db.query("select action from international_audit where event_id=$1 order by id desc limit 1",[id])).rows[0].action,'delete');
+ for(const status of ['draft','live']){
+  const other=await call('POST',null,'kakao:1001',input),eid=other.body.id;
+  if(status==='live'){await db.query("update international_events set state=jsonb_set(state,'{status}','\"live\"'::jsonb) where id=$1",[eid]);assert.equal((await call('POST',eid,'kakao:1001',{action:'delete',confirmed:true,revision:0})).status,409);}
+  assert.equal((await call('POST',eid,'kakao:1001',{action:'delete',confirmed:true,stopLive:status==='live',revision:0})).status,200);
+ }
+
  }finally{await db.close();}
 });
 

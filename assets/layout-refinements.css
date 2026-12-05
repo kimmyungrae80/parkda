@@ -223,3 +223,5 @@ html{scroll-padding-bottom:100px;}
  #pg-home #hub-auth{min-width:0;justify-self:center}
  #pg-home #hub-auth button{padding:0!important;font-size:14px!important;min-height:44px;white-space:nowrap}
 }
+
+.hub-act.match-delete{color:#a32c2c;border-color:#ddc3c3;background:#fff}

@@ -1013,7 +1013,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 }
 @media(max-width:560px){#pg-home .home-sec,#pg-home .mk-home{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;}}
 </style>
-<link rel="stylesheet" href="assets/layout-refinements.css">
+<link rel="stylesheet" href="assets/layout-refinements.css"><link rel="stylesheet" href="/assets/confirmation.css"><script src="/lib/confirm-action.js"></script>
 <script src="config/public-services.js"></script>
 <script src="lib/public-flows.js"></script>
 </head>
@@ -3669,10 +3669,12 @@ document.addEventListener('click', e => {
   if (b && !b.disabled) bumpScore(b.dataset.p, +b.dataset.sf);
 });
 /* 경기관리 허브: 내 경기를 진행 중 / 완료로 나눠 보여준다 (기존 경기 데이터 그대로 읽음) */
+function canDeleteOwnMatch(m){return !!(m&&S.user&&!SB_OK()&&(m.creatorPhone?m.creatorPhone===S.user.phone:m.by===S.user.name));}
+function deletedMatch(m){return !!(m?.deletedAt||m?.code&&lsGet('match_'+m.code)?.deletedAt);}
 function isMatchDone(m) { return m.status === 'done' || !!m.final; }
 function myMatches() {
   const me = S.user ? S.user.name : null;
-  return Object.values(S.matches || {}).filter(m => m && (m.by === me || (m.players || []).includes(me)))
+  return Object.values(S.matches || {}).filter(m => m && !deletedMatch(m) && (m.by === me || (m.players || []).includes(me)))
     .sort((a, b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')));
 }
 function mgmtCardHtml(m) {
@@ -3684,7 +3686,7 @@ function mgmtCardHtml(m) {
     <h3 class="hub-vt">${escHtml(m.title || '이름 없는 경기')}</h3>
     <p class="hub-vs">${escHtml(m.date || '')} · ${escHtml(m.course || '구장 미정')} · 참가 ${(m.players || []).length}명 · ${m.holes || 9}홀</p>
     <p class="hub-vs">게임코드 <b>${escHtml(m.code || '')}</b>${m.paused ? ' · 중단됨' : ''}</p>
-    <div class="hub-acts">${action}<button class="hub-act" type="button" onclick="S.mid='${m.id}';renderGroupsPage();go('pg-groups')">조편성 보기</button></div>
+    <div class="hub-acts">${action}<button class="hub-act" type="button" onclick="S.mid='${m.id}';renderGroupsPage();go('pg-groups')">조편성 보기</button>${canDeleteOwnMatch(m)?`<button class="hub-act match-delete" type="button" onclick="delMatch('${m.id}')">경기 삭제</button>`:''}</div>
   </article>`;
 }
 function renderMgmt() {
@@ -4172,7 +4174,7 @@ async function createMatch() {
     sd: {}, manualLogs: [],
     status: 'wait', // wait / play / done
     createdAt: new Date().toISOString(),
-    by: S.user?.name || ''
+    by: S.user?.name || '',creatorPhone:S.user?.phone || ''
   };
   S.mid = id;
   await saveMatch(S.matches[id]); // 개별 저장
@@ -4837,7 +4839,7 @@ async function delManual(i){const m=S.matches[S.mid];m.manualLogs.splice(i,1);aw
 
 /* ══ 경기 목록 ══ */
 function renderMatches() {
-  const allMs   = Object.values(S.matches).reverse();
+  const allMs   = Object.values(S.matches).filter(m=>!deletedMatch(m)).reverse();
   const el      = document.getElementById('matches-area');
   const myName  = S.user?.name;
   const isAdmin = lsGet('admin_ok') === true;
@@ -4899,7 +4901,7 @@ function renderMatches() {
         <button class="mc-btn mc-btn-g" onclick="openScore('${m.id}')"> 점수</button>
         ${canResult ? `<button class="mc-btn mc-btn-b" onclick="openResult('${m.id}')"> 정산</button>` : ''}
         ${isCreator ? `<button class="mc-btn mc-btn-share" onclick="shareMatch('${m.id}')"> 공유</button>` : ''}
-        ${isCreator ? `<button class="mc-btn mc-btn-r" onclick="delMatch('${m.id}')" style="flex:.4"></button>` : ''}
+        ${canDeleteOwnMatch(m) ? `<button class="mc-btn mc-btn-r" onclick="delMatch('${m.id}')" style="flex:.4">삭제</button>` : ''}
       </div>
     </div>`;
   };
@@ -4925,27 +4927,17 @@ function shareMatch(id) {
   if(!navigator.clipboard)fbCopy(txt);
 }
 async function delMatch(id) {
-  const m = S.matches[id];
-  if (!m) return;
-  // 권한 체크: 생성자 또는 관리자만 삭제 가능
-  const isCreator = m.by === S.user?.name;
-  const isAdmin   = lsGet('admin_ok') === true;
-  if (!isCreator && !isAdmin) {
-    toast(' 경기 생성자만 삭제할 수 있어요');
-    return;
-  }
-  if (!confirm(`"${m.title}" 경기를 삭제할까요?\n삭제하면 점수·정산 기록이 모두 사라집니다.`)) return;
-  delete S.matches[id];
-  // Supabase에서도 삭제 (null 저장 = 삭제 처리)
-  try { await dbSave('match_' + m.code, null); } catch(e) {}
-  // 내 목록에서도 제거
-  const myKey = 'my_' + (S.user?.phone || 'guest');
-  let myList = lsGet(myKey) || [];
-  myList = myList.filter(c => c !== m.code);
-  lsSet(myKey, myList);
-  try { await dbSave(myKey, myList); } catch(e) {}
-  renderMatches();
-  toast(' 삭제됐어요');
+ const m=S.matches[id];if(!m)return;
+ if(!canDeleteOwnMatch(m)){toast('이 기기에 저장된 본인 경기만 삭제할 수 있어요');return;}
+ if(!await PARKDA_CONFIRM({title:'경기 삭제',detail:'"'+m.title+'"\n내 경기 목록과 코드 조회에서 제외됩니다.'}))return;
+ const tombstone={...m,status:'deleted',deletedAt:new Date().toISOString()};
+ const result=await dbSave('match_'+m.code,tombstone);
+ if(result==='failed'){lsSet('match_'+m.code,m);toast('삭제 저장을 확인하지 못했어요. 다시 시도해 주세요');return;}
+ delete S.matches[id];
+ const myKey='my_'+(S.user?.phone||'guest'),savedList=lsGet(myKey),myList=(Array.isArray(savedList)?savedList:[]).filter(c=>c!==m.code);await dbSave(myKey,myList);
+ const legacy=lsGet('matches');if(legacy&&typeof legacy==='object'){delete legacy[id];lsSet('matches',legacy);}
+ if(S.mid===id)S.mid=null;
+ renderMatches();renderMgmt();toast('경기를 삭제했어요');
 }
 
 /* ══ 랭킹 ══ */
@@ -5577,7 +5569,7 @@ async function loadMyMatches() {
   if (!Array.isArray(myList)) myList = [];
   for (const code of myList) {
     const m = await dbLoad('match_' + code, null);
-    if (m && !matches[m.id]) matches[m.id] = m;
+    if (m && !deletedMatch(m) && !matches[m.id]) matches[m.id] = m;
   }
 
   // ③ 로컬스토리지 구버전도 병합 (내 경기만)
@@ -5595,9 +5587,11 @@ async function loadMyMatches() {
   const newCodes = [];
   for (const m of Object.values(matches)) {
     if (m?.code && m?.id) {
-      newCodes.push(m.code);
+      if(deletedMatch(m)){delete matches[m.id];continue;}
       // match_코드 키로 없으면 저장
       const existing = await dbLoad('match_' + m.code, null);
+      if(deletedMatch(existing)||deletedMatch(m)){delete matches[m.id];continue;}
+      newCodes.push(m.code);
       if (!existing) await dbSave('match_' + m.code, m);
     }
   }
@@ -5612,10 +5606,11 @@ async function loadMyMatches() {
 
 async function loadMatchByCode(code) {
   // 코드로 단일 경기 조회 (조원 참가용)
-  return await dbLoad('match_' + code, null);
+  const m=await dbLoad('match_'+code,null);return m&&!deletedMatch(m)?m:null;
 }
 
 async function saveMatch(m) {
+  if(deletedMatch(m)){toast('삭제된 경기는 저장할 수 없어요');return 'failed';}
   // 단일 경기 저장. 반환: 'local' | 'server' | 'failed' (dbSave 참고)
   S.matches[m.id] = m;
   return await dbSave('match_' + m.code, m);
