@@ -978,7 +978,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 @media(max-width:560px){#pg-home .svc-grid{padding:0 18px!important}}
 /* ── 모바일 레이아웃 (MOBILE-FIRST, 560px 이하) ── */
 @media(max-width:560px){
- #pg-home .home-top-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand region bell" "dafun help auth";gap:8px;padding:10px 16px!important;min-height:0!important;max-width:none!important;}
+ #pg-home .home-top-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand dafun bell" "help help auth";gap:8px;padding:10px 16px!important;min-height:0!important;max-width:none!important;}
  #pg-home .home-top .hub-brand{grid-area:brand;min-width:0;}
  #pg-home .home-top .hub-logo{height:56px;width:auto;}
  #pg-home .home-region{grid-area:region;min-width:0;width:100%;font-size:16px!important;min-height:44px;}
@@ -1142,8 +1142,6 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <header class="home-top">
  <div class="home-top-row">
  <a class="hub-brand" href="#" onclick="go('pg-home');return false" aria-label="PARKDA 2.0 홈"><img class="hub-logo" src="assets/parkda-logo.png" width="399" height="371" alt="PARKDA 홈으로"></a>
- <label class="hub-sr" for="hub-region">지역 선택</label>
- <select id="hub-region" class="home-region" aria-label="지역 선택"></select>
  <a class="dafun-top-btn" href="#/dafun">다펀컴퍼니</a>
 <button class="help-text-btn" type="button" onclick="go('pg-guide')">사용방법</button>
 <button class="icon-btn" type="button" onclick="go('pg-my')" aria-label="알림 (아직 알림이 없어요)"><svg aria-hidden="true"><use href="#i-bell"/></svg></button>
@@ -1172,17 +1170,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  </nav>
 
- <section class="home-sec dafun-home" aria-labelledby="sec-dafun">
- <p class="dafun-kicker">Dafun Company</p>
- <h2 id="sec-dafun">또 다른 나를 만난다.</h2>
- <p class="dafun-lead">여행 · 축제 · 교육 · 미디어 · 쇼핑. 파크골프와 함께 삶의 즐거움을 넓힙니다.</p>
- <nav class="dafun-business-nav" aria-label="다펀 사업 바로가기"><button type="button" onclick="go('pg-dafun',{section:'travel'})">여행</button><button type="button" onclick="go('pg-dafun',{section:'festival'})">축제</button><button type="button" onclick="go('pg-dafun',{section:'education'})">교육</button><button type="button" onclick="go('pg-dafun',{section:'media'})">미디어</button><button type="button" onclick="go('pg-dafun',{section:'shopping'})">쇼핑</button></nav>
- <div class="dafun-actions">
-  <a class="dafun-primary" href="#/dafun">다펀 사업 둘러보기</a>
-  <span class="dafun-contact-slot" data-dafun-inquiry="협업">문의 채널 준비 중</span>
- </div>
-</section>
-<section id="first-visit" class="first-visit first-visit-compact" hidden aria-label="처음 이용 안내"><p>처음이라면 <button class="hub-link" type="button" onclick="go('pg-guide')">사용방법 보기</button></p><button type="button" class="hub-link" onclick="firstVisitSeen(true)" aria-label="처음 이용 안내 닫기">닫기</button></section>
+
 <section class="home-sec" aria-labelledby="sec-venue">
  <div class="home-sec-hd"><h2 id="sec-venue">새로운 구장을 만나보세요.</h2><button class="home-more" type="button" onclick="go('pg-venues')">구장 목록 보기</button></div>
  <ul class="home-list" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul>
@@ -1461,7 +1449,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg hub" id="pg-mgmt">
- <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>경기관리</h2><button class="help-btn" type="button" onclick="openHelp('pg-mgmt')">도움말</button></div>
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>경기관리</h2><a class="hub-act" href="international/">국제대회 · 조편성·입력·검증·종합 대시보드</a><button class="help-btn" type="button" onclick="openHelp('pg-mgmt')">도움말</button></div>
  <div class="hub-pad">
  <div class="mgmt-actions">
   <button class="hub-act-big" type="button" onclick="go('pg-create')"><b>경기 만들기</b><span>참가자를 입력하면 조편성과 게임코드를 만들어요</span></button>
@@ -1487,7 +1475,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
   <p class="dafun-kicker">Dafun Company</p>
   <h1>또 다른 나를 만난다.</h1>
   <p>여행 · 축제 · 교육 · 미디어 · 쇼핑. 파크골프와 함께 삶의 즐거움을 넓힙니다.</p>
-  <nav class="dafun-business-nav" aria-label="다펀 다섯 사업"><button type="button" onclick="go('pg-dafun',{section:'travel'})">여행</button><button type="button" onclick="go('pg-dafun',{section:'festival'})">축제</button><button type="button" onclick="go('pg-dafun',{section:'education'})">교육</button><button type="button" onclick="go('pg-dafun',{section:'media'})">미디어</button><button type="button" onclick="go('pg-dafun',{section:'shopping'})">쇼핑</button></nav>
+  <a class="hub-act" href="international/">국제대회 · 심판 점수 · 실시간 순위</a><nav class="dafun-business-nav" aria-label="다펀 다섯 사업"><button type="button" onclick="go('pg-dafun',{section:'travel'})">여행</button><button type="button" onclick="go('pg-dafun',{section:'festival'})">축제</button><button type="button" onclick="go('pg-dafun',{section:'education'})">교육</button><button type="button" onclick="go('pg-dafun',{section:'media'})">미디어</button><button type="button" onclick="go('pg-dafun',{section:'shopping'})">쇼핑</button></nav>
   <div class="dafun-actions"><span data-dafun-inquiry="협업">문의 채널 준비 중</span><button class="dafun-ghost" type="button" onclick="shareDafun()">다펀 주소 공유</button></div>
  </header>
 
@@ -1537,7 +1525,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
    <p class="dafun-note">다펀 기획·주최 행사는 운영 주체와 함께 안내합니다. 외부 대회 정보는 <button type="button" class="dafun-link" onclick="go('pg-tournaments')">여기서 보기</button></p>
    <span class="dafun-contact-slot" data-dafun-inquiry="축제">문의 채널 준비 중</span>
   </div>
-  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/festival.webp" alt="노래자랑 무대와 댄스파티를 함께 즐기는 파크골프 축제 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>노래자랑 · 댄스파티 · AI 제작 이미지</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/festival.webp" alt="노래자랑 무대와 댄스파티를 함께 즐기는 파크골프 축제 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>노래자랑 · 댄스파티</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-edu" id="dafun-education">
@@ -1547,7 +1535,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
    <p class="dafun-note">일정과 가격은 준비되는 대로 공지합니다. 현재 <strong>준비 중</strong>입니다.</p>
    <span class="dafun-contact-slot" data-dafun-inquiry="교육">문의 채널 준비 중</span>
   </div>
-  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/education.webp" alt="책과 파크골프 도구를 곁에 두고 철학과 인문학을 토론하는 성인 학습자들" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>철학 · 인문학 · 파크골프 교육 · AI 제작 이미지</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/education.webp" alt="책과 파크골프 도구를 곁에 두고 철학과 인문학을 토론하는 성인 학습자들" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>철학 · 인문학 · 파크골프 교육</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-media" id="dafun-media">
@@ -1560,7 +1548,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
     <span class="dafun-contact-slot" data-dafun-inquiry="미디어">문의 채널 준비 중</span>
    </div>
   </div>
-  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/media.webp" alt="파크골프 대회 경기 장면을 카메라와 모니터로 생중계하는 방송 제작진" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>파크골프 대회 라이브방송 · AI 제작 이미지</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/media.webp" alt="파크골프 대회 경기 장면을 카메라와 모니터로 생중계하는 방송 제작진" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>파크골프 대회 라이브방송</figcaption></figure>
  </article>
 
  <article class="dafun-biz dafun-biz-shop" id="dafun-shopping">
@@ -1570,7 +1558,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
    <p class="dafun-note">다펀 상품은 판매처와 판매 상태가 확인된 경우에만 표시합니다. 현재 <strong>준비 중</strong>입니다.</p>
    <button type="button" class="dafun-ghost" onclick="go('pg-market')">용품마켓 보기</button>
   </div>
-  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/shop.webp" alt="33dafun 파크골프 클럽, 컬러 공, 가방, 장갑과 액세서리 구성 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>33dafun 용품 구성 예시 · AI 제작 이미지</figcaption></figure>
+  <figure class="dafun-real-photo dafun-concept-photo"><img src="assets/dafun/generated/shop.webp" alt="33dafun 파크골프 클럽, 컬러 공, 가방, 장갑과 액세서리 구성 콘셉트" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>33dafun 용품 구성 예시</figcaption></figure>
  </article>
 
  <p class="dafun-source">외부 대회·영상은 원본 출처를 함께 안내합니다. 다펀 자체 행사·영상은 주최·제작 주체를 구분해 게시합니다.</p>
@@ -2419,7 +2407,6 @@ function renderHub() {
   if (!auth || !box) return;
   auth.hidden=false;
   document.querySelectorAll('.svc-mgmt .hub-lock').forEach(el=>el.hidden=!!S.user);
-  renderRegionOptions('hub-region', true);
   if (S.user) {
     auth.innerHTML = `<button class="hub-link" onclick="go('pg-mgmt')">내 경기</button>`;
     box.innerHTML = `
@@ -2507,7 +2494,7 @@ async function updateVenueLiveSearch(version) {
 
 function hubSearch(e) {
   if (e) e.preventDefault();
-  const region = document.getElementById('hub-region').value;
+  const region = ''; // Home search always starts nationwide; region filters live in course search.
   const q = document.getElementById('hub-q').value.trim();
   go('pg-venues',{region,q});
   document.getElementById('venue-region').value = region;
@@ -3544,9 +3531,7 @@ async function renderHomeSections() {
   const foodBasis=document.getElementById('home-food-basis');if(foodBasis)foodBasis.textContent=window._course ? window._course.name+' 기준으로 찾기' : '구장을 선택하고 주변 음식점 찾기';
   const nearby = document.getElementById('home-nearby');
   if (!nearby) return;
-  const hr = document.getElementById('hub-region');
-  if (hr && !_homeBound) { hr.addEventListener('change', renderHomeSections); _homeBound = true; }
-  const region = hr ? hr.value : '';
+  const region = '';
   const courses = (await getCourses()).filter(c => c.name && (!region || c.region === region)).slice(0, 3);
   nearby.innerHTML = courses.length
     ? courses.map(c => `<li><a class="home-row" href="#/course/${escHtml(c.id)}"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="home-row-t"><b>${escHtml(c.name)}</b><span>${escHtml(c.address || c.region || '')}</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>`).join('')
