@@ -918,6 +918,16 @@ body.hub-wide #pg-home {max-width:none!important;padding-bottom:100px;background
 #pg-home .home-sec,#pg-home .first-visit,#pg-home .hub-member-wrap>*,#pg-home .home-top-row {max-width:980px!important;margin-left:auto!important;margin-right:auto!important;width:auto!important;box-sizing:border-box;}
 #pg-home .home-sec {padding-left:24px!important;padding-right:24px!important;}
 #pg-home .home-sec:nth-of-type(even) {max-width:980px!important;}
+
+/* PARKDA live search UI; accessible, simple, no fake data. */
+#pg-venues .venue-suggestions[hidden]{display:none!important}
+#pg-venues .venue-suggestions{margin:8px 0 18px;background:#fff;border:1px solid #cdd6df;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(18,35,55,.09)}
+#pg-venues .venue-suggestion-title{padding:12px 16px;margin:0;font-size:14px;color:#526071;background:#f5f7f9;font-weight:650}
+#pg-venues .venue-suggestion{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 16px;min-height:57px;background:#fff;border:0;border-top:1px solid #edf0f3;text-align:left;cursor:pointer;font-size:16px;color:#182536}
+#pg-venues .venue-suggestion:hover,#pg-venues .venue-suggestion:focus-visible{background:#edf3fb;outline:2px solid #315d91;outline-offset:-2px}
+#pg-venues .venue-suggestion span{font-size:13px;color:#5a6570;line-height:1.4}
+@media(max-width:600px){#pg-venues .hub-search{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#pg-venues .hub-search input,#pg-venues .hub-search select{width:100%;font-size:17px}#pg-venues .venue-suggestion{min-height:60px}}
+
 </style>
   <!-- 카카오 SDK: 버튼 클릭 시 동적 로드 -->
 <link rel="stylesheet" href="/parkda-toss.css">
@@ -1371,10 +1381,11 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <select id="venue-region" class="hub-input" aria-label="지역 선택" onchange="filterVenues()"></select>
  <label class="hub-sr" for="venue-district">시·군·구</label><select id="venue-district" class="hub-input" aria-label="시·군·구" onchange="filterVenues()"><option value="">전체 시·군·구</option></select>
  <label class="hub-sr" for="venue-q">구장 이름</label>
- <input id="venue-q" class="hub-input" type="search" placeholder="구장 이름 (예: 한강)" autocomplete="off">
+ <input id="venue-q" class="hub-input" type="search" placeholder="구장명·지역·주소 입력 (예: 한강)" autocomplete="off" oninput="if(!event.isComposing)scheduleVenueLiveSearch()" oncompositionstart="clearTimeout(venueLiveTimer);++venueLiveVersion" oncompositionend="scheduleVenueLiveSearch()" onfocus="scheduleVenueLiveSearch()" onkeydown="if(event.key==='Escape')hideVenueSuggestions()" aria-controls="venue-suggestions" aria-autocomplete="list">
  <button class="hub-btn" type="submit">검색</button>
  </form>
- <div class="hub-toggle" role="group" aria-label="보기 방식">
+ <div id="venue-suggestions" class="venue-suggestions" role="listbox" aria-label="구장 자동완성" hidden></div>
+<div class="hub-toggle" role="group" aria-label="보기 방식">
  <button id="venue-view-list" class="hub-tab on" onclick="setVenueView('list')">목록</button>
  <button id="venue-view-map" class="hub-tab" onclick="setVenueView('map')">지도</button>
  <label class="hub-check"><input type="checkbox" id="venue-fav-only" onchange="filterVenues()"> 즐겨찾기만 보기</label>
@@ -1407,7 +1418,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div id="tg-view-create" hidden>
  <form class="hub-box" onsubmit="createMeeting(event)">
  <label class="hub-field">모임 이름 <input id="tg-title" class="hub-input" maxlength="40" required></label>
- <label class="hub-field">구장 <select id="tg-venue" class="hub-input" required></select></label>
+ <label class="hub-field">구장 <input class="hub-input" type="search" aria-label="모임 구장 검색" placeholder="구장명·지역·주소 검색" oninput="if(!event.isComposing)filterCourseOptions('tg-venue',this.value)" oncompositionend="filterCourseOptions('tg-venue',this.value)"><select id="tg-venue" class="hub-input" required></select></label>
  <label class="hub-field">날짜 <input id="tg-date" class="hub-input" type="date" required></label>
  <label class="hub-field">시간 <input id="tg-time" class="hub-input" placeholder="예: 오전 8시"></label>
  <label class="hub-field">모집 인원 (2~4명) <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
@@ -1615,13 +1626,14 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  </div>
  <div class="fg" id="c-venue-wrap" style="display:none">
  <label class="fl">구장 선택</label>
+ <input type="search" class="fi" id="c-venue-search" aria-label="지역 구장명 검색" placeholder="구장명·주소로 목록 검색" oninput="if(!event.isComposing)filterCourseOptions('c-venue-sel',this.value)" oncompositionend="filterCourseOptions('c-venue-sel',this.value)">
  <select class="fi" id="c-venue-sel" onchange="onCourseSelect()" aria-label="구장 선택">
  <option value="">-- 구장 선택 --</option>
  </select>
  </div>
  <div class="fg" id="c-course-wrap">
  <label class="fl">구장명 <span style="font-size:11px;color:var(--gray3)" id="c-course-label">(직접 입력 또는 위에서 선택)</span></label>
- <input class="fi" id="c-course" aria-label="구장 이름 직접 입력" type="text" placeholder="예) 김해 파크골프장">
+ <input class="fi" id="c-course" oninput="this.dataset.courseId=''" aria-label="구장 이름 직접 입력" type="text" placeholder="예) 김해 파크골프장">
  </div>
  </div>
  </div>
@@ -1826,6 +1838,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <!-- 구장 선택 -->
  <div class="fg">
  <label class="fl">구장 선택</label>
+ <input type="search" class="fi" id="mt-venue-search" aria-label="지역 구장명 검색" placeholder="구장명·주소로 목록 검색" oninput="if(!event.isComposing)filterCourseOptions('mt-venue',this.value)" oncompositionend="filterCourseOptions('mt-venue',this.value)">
  <select class="fi" id="mt-venue" aria-label="구장 선택">
  <option value="">-- 지역 먼저 선택 --</option>
  </select>
@@ -2432,6 +2445,66 @@ function renderHub() {
 }
 
 /* ── 구장 목록 ── */
+
+/* PARKDA_VENUE_LIVE_SEARCH_V1: immediate search and suggestions from the same getCourses() catalogue. */
+let venueLiveTimer = null;
+let venueLiveVersion = 0;
+function hideVenueSuggestions() {
+  const el = document.getElementById('venue-suggestions');
+  if (el) { el.hidden = true; el.replaceChildren(); }
+}
+function scheduleVenueLiveSearch() {
+  clearTimeout(venueLiveTimer);
+  const version = ++venueLiveVersion;
+  venueLiveTimer = setTimeout(() => updateVenueLiveSearch(version), 170);
+}
+async function updateVenueLiveSearch(version) {
+  const input = document.getElementById('venue-q');
+  const suggestions = document.getElementById('venue-suggestions');
+  if (!input || !suggestions) return;
+  const keyword = input.value.trim().toLocaleLowerCase('ko-KR');
+  if (!keyword) hideVenueSuggestions();
+
+  // Existing filterVenues also applies region, district and favourites.
+  await filterVenues();
+  if (version !== venueLiveVersion || !keyword) return;
+  let courses;
+  try { courses = await getCourses(); }
+  catch { hideVenueSuggestions(); return; }
+  if (version !== venueLiveVersion) return;
+  const region = document.getElementById('venue-region')?.value || '';
+  const allowed=new Set(_shown.map(c=>c.id));
+  const words = keyword.split(/\s+/).filter(Boolean);
+  const hits = (Array.isArray(courses) ? courses : []).filter(c =>
+    c && c.name && allowed.has(c.id) && (!region || c.region === region) &&
+    words.every(w => [c.name,c.address,c.road_address,c.city,c.district,c.region].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(w))
+  ).slice(0,8);
+  suggestions.replaceChildren();
+  if (!hits.length) { suggestions.hidden = true; return; }
+  const heading = document.createElement('p');
+  heading.className = 'venue-suggestion-title';
+  heading.textContent = `빠른 선택 · ${hits.length}개 추천`;
+  suggestions.append(heading);
+  hits.forEach(c => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'venue-suggestion'; button.setAttribute('role','option');
+    const name = document.createElement('strong'); name.textContent = c.name;
+    const place = document.createElement('span');
+    place.textContent = [c.region,c.city || c.district,c.address].filter(Boolean).join(' · ');
+    button.append(name,place);
+    button.addEventListener('click', () => {
+      input.value = c.name;
+      ++venueLiveVersion;
+      hideVenueSuggestions();
+      filterVenues();
+      // The existing page renders the matching course card with a working detail link.
+      document.getElementById('venue-list')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    suggestions.append(button);
+  });
+  suggestions.hidden = false;
+}
+
 function hubSearch(e) {
   if (e) e.preventDefault();
   const region = document.getElementById('hub-region').value;
@@ -2476,11 +2549,11 @@ async function filterVenues(initialDistrict) {
     (!region || c.region === region) &&
     (!district || PARKDA_FLOW.district(c) === district) &&
     (!favOnly || fav.includes(c.id)) &&
-    words.every(w => ((c.name || '') + ' ' + (c.address || '') + ' ' + (c.city || '') + ' ' + (c.region || '')).toLowerCase().includes(w)));
+    words.every(w => ((c.name || '') + ' ' + (c.address || '') + ' ' + (c.road_address || '') + ' ' + (c.district || '') + ' ' + (c.city || '') + ' ' + (c.region || '')).toLowerCase().includes(w)));
   const withCoord = _shown.filter(c => c.map_visible).length;
   const summary = `<p class="hub-note">검색 결과 ${_shown.length}곳 · 지도 ${withCoord}곳 · 전체 ${courses.length}곳</p>`;
   if (!_shown.length) {
-    list.innerHTML = summary + hubMsg(courses.length ? '조건에 맞는 구장이 없어요. 지역이나 검색어를 바꿔 보세요.' : '아직 등록된 구장이 없어요.');
+    list.innerHTML = summary + hubMsg(courses.length ? '조건에 맞는 구장이 없어요. 지역·검색어를 바꾸거나 경기 만들기에서 구장명을 직접 입력할 수 있습니다.' : '아직 등록된 구장이 없어요.');
     return;
   }
   list.innerHTML = summary + _shown.map((c, i) => venueCardHtml(c, i, fav.includes(c.id))).join('');
@@ -2868,7 +2941,7 @@ async function fillTgForm() {
   const sel = document.getElementById('tg-venue');
   if (!sel) return;
   const courses = (await getCourses()).filter(c => c.name);
-  sel.innerHTML = courses.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.region || '')} · ${escHtml(c.name)}</option>`).join('');
+  parkdaSetSelectOptions(sel,courses,'등록 구장 없음',c=>String(c.id));
   document.getElementById('tg-date').min = PARKDA_FLOW.today();
 }
 function meetAll() { return demoGet(DK.meets, []); }
@@ -4099,7 +4172,7 @@ async function createMatch() {
   const groups = makeGroups(players, gs);
 
   S.matches[id] = {
-    id, title, date, course, holes, gs, players, groups, par, unit, code,
+    id, title, date, course, courseId:document.getElementById('c-course').dataset.courseId || null, holes, gs, players, groups, par, unit, code,
     sd: {}, manualLogs: [],
     status: 'wait', // wait / play / done
     createdAt: new Date().toISOString(),
@@ -5103,22 +5176,94 @@ async function renderMatching() {
 }
 
 /* ── 구장 목록 로드 ── */
+/* PARKDA_VENUE_UNIFIED_20261205: single catalogue for course and matching selectors */
+const parkdaVenueRegionAliases = {
+  '서울특별시':'서울','경기도':'경기','인천광역시':'인천','부산광역시':'부산',
+  '대구광역시':'대구','광주광역시':'광주','대전광역시':'대전','울산광역시':'울산',
+  '세종특별자치시':'세종','강원특별자치도':'강원','강원도':'강원',
+  '충청북도':'충북','충청남도':'충남','전북특별자치도':'전북','전라북도':'전북',
+  '전라남도':'전남','경상북도':'경북','경상남도':'경남','제주특별자치도':'제주'
+};
+function parkdaRegionName(raw) {
+  const str = String(raw || '').trim();
+  return parkdaVenueRegionAliases[str] || str;
+}
+function parkdaVenueMatchesRegion(course, region) {
+  const required = parkdaRegionName(region);
+  if (!required) return false;
+  const direct = parkdaRegionName(course.region || course.province || course.sido || '');
+  if (direct) return direct === required;
+  const address = String(course.address || course.road_address || '').trim();
+  return Object.entries(parkdaVenueRegionAliases).some(([long, short]) => short === required && address.startsWith(long));
+}
+function parkdaVenueNames(rows, region) {
+  const seen = new Set();
+  return (rows || []).filter(c => c && c.name && parkdaVenueMatchesRegion(c, region)).filter(c => {
+    const key = String(c.name).replace(/\s+/g, '').toLowerCase() + '|' + String(c.address || c.road_address || '').replace(/\s+/g, '').toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).sort((a,b) => String(a.name).localeCompare(String(b.name), 'ko'));
+}
+function parkdaSetSelectOptions(sel, rows, emptyText, getValue) {
+  // Create DOM nodes rather than HTML interpolation: the catalogue is externally sourced data.
+  sel._catalogueRows=rows; sel._catalogueValue=getValue;
+  sel.replaceChildren();
+  sel.add(new Option(rows.length ? '-- 구장 선택 --' : emptyText, ''));
+  rows.forEach(c => {
+    const option = new Option(String(c.name) + (Number(c.holes) > 0 ? ` (${c.holes}홀)` : ''), getValue(c));
+    option.dataset.holes = String(c.holes || '');
+    option.dataset.courseId = String(c.courseId || c.id || '');
+    option.dataset.source = c.parkdaSource || 'catalogue';
+    sel.add(option);
+  });
+}
+function filterCourseOptions(id,q){
+ const sel=document.getElementById(id), rows=sel._catalogueRows||[],getValue=sel._catalogueValue;
+ if(!getValue)return;
+ const selected=sel.value, words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ parkdaSetSelectOptions(sel,rows.filter(c=>words.every(w=>[c.name,c.address,c.region,c.city].join(' ').toLowerCase().includes(w))),'검색 결과 없음 · 직접 입력 가능',getValue);
+ sel._catalogueRows=rows;
+ if([...sel.options].some(o=>o.value===selected))sel.value=selected;
+}
+async function parkdaVenueCatalogue(region) {
+  // Same source as the public PARKDA course search: /api/courses, static verified JSON fallback.
+  const all = await getCourses();
+  return parkdaVenueNames(all, region);
+}
+
 async function loadVenues() {
   const region = document.getElementById('mt-region')?.value;
   const sel = document.getElementById('mt-venue');
   if (!sel) return;
-  sel.innerHTML = '<option value="">불러오는 중...</option>';
-  if (!region) { sel.innerHTML = '<option value="">-- 지역 먼저 선택 --</option>'; return; }
-
-  const rows = await sbGet(MT_VENUES_T, `region=eq.${encodeURIComponent(region)}&status=eq.운영중&order=name`);
-  MT.venues = rows;
-
-  if (!rows || rows.length === 0) {
-    sel.innerHTML = '<option value="">해당 지역 구장이 없어요</option>';
-    return;
+  if (!region) { sel.replaceChildren(new Option('-- 지역 먼저 선택 --', '')); MT.venues=[]; return; }
+  sel.replaceChildren(new Option('구장 목록 불러오는 중…', ''));
+  document.getElementById('mt-venue-search').value='';
+  let catalogue = [], server = [];
+  try { catalogue = await parkdaVenueCatalogue(region); }
+  catch(e) { console.warn('Matching catalogue load failed', e); }
+  // Server rows only when real Supabase synchronization is enabled.
+  try { if (SB_OK() && SB_URL && SB_KEY) server = await sbGet(MT_VENUES_T, `region=eq.${encodeURIComponent(region)}&status=eq.운영중&order=name`); }
+  catch(e) { console.warn('Matching server venues load failed', e); }
+  if (document.getElementById('mt-region')?.value !== region) return;
+  const normalize=v=>String(v||'').replace(/\s+/g,'').toLowerCase();
+  const all=catalogue.map(c=>{
+    const matches=server.filter(v=> (v.course_id && String(v.course_id)===String(c.id)) || (normalize(v.name)===normalize(c.name) && normalize(v.address) && normalize(v.address)===normalize(c.address)));
+    const mapped=matches.length===1?matches[0]:null;
+    return {...c,courseId:c.id,id:mapped?mapped.id:`catalog:${c.id}`,parkdaSource:mapped?'server':'catalogue'};
+  });
+  const catalogueOnly=all.filter(c=>c.parkdaSource==='catalogue');
+  MT.venues = all;
+  parkdaSetSelectOptions(sel, all, '해당 지역 등록 구장 없음', v => String(v.id));
+  // Catalogue-only selection is displayed but cannot be submitted as a UUID FK to the legacy matching table.
+  if (!document.getElementById('mt-catalogue-note')) {
+    const note = document.createElement('p'); note.id='mt-catalogue-note'; note.className='hub-note';
+    note.style.cssText='font-size:13px;line-height:1.5;margin:8px 0;color:#565d66';
+    sel.insertAdjacentElement('afterend', note);
   }
-  sel.innerHTML = '<option value="">-- 구장 선택 --</option>' +
-    rows.map(v => `<option value="${v.id}">${v.name} (${v.holes}홀)</option>`).join('');
+  const note=document.getElementById('mt-catalogue-note');
+  note.textContent = !SB_OK() ? '구장 목록은 보이지만 온라인 매칭 신청은 서버 연결 후 사용할 수 있습니다.'
+    : catalogueOnly.length ? '일부 구장은 구장 목록에만 등록되어 있습니다. 온라인 매칭은 서버 등록된 구장만 가능합니다.' : '';
 }
 
 /* ── 대기자 목록 로드 ── */
@@ -5128,6 +5273,10 @@ async function loadMatchList() {
   const time  = document.getElementById('mt-time')?.value;
   const listEl = document.getElementById('mt-list');
 
+  if (venue && String(venue).startsWith('catalog:')) {
+    listEl.innerHTML = '<div class="hub-msg">구장 목록에는 등록됐지만 매칭 서버에는 아직 등록되지 않은 구장입니다.</div>';
+    return;
+  }
   if (!venue || !date) {
     listEl.innerHTML = '<div class="empty"><div class="empty-ico"></div><div class="empty-t">구장과 날짜를 선택하면<br>대기자 목록이 보여요</div></div>';
     return;
@@ -5173,6 +5322,8 @@ async function applyMatching() {
   const memo       = document.getElementById('mt-memo')?.value.trim();
 
   if (!venue_id)  { toast('구장을 선택해주세요 '); return; }
+  if (String(venue_id).startsWith('catalog:')) { toast('이 구장은 구장정보에는 있지만 온라인 매칭 서버에는 아직 등록되지 않았어요.'); return; }
+  if (!SB_OK()) { toast('온라인 매칭은 서버 연결이 필요합니다. 구장 선택만 이용 가능합니다.'); return; }
   if (!play_date) { toast('날짜를 선택해주세요 '); return; }
 
   const venueName = MT.venues.find(v => String(v.id) === String(venue_id))?.name || '';
@@ -5193,8 +5344,7 @@ async function applyMatching() {
     toast(' 파트너 찾기 신청 완료!');
     await loadMatchList();
   } else {
-    // Supabase 미연결 시 로컬 시뮬레이션
-    toast(' 신청됐어요! (오프라인 모드)');
+    toast('신청이 저장되지 않았습니다. 서버 연결과 로그인 상태를 확인해 주세요.');
   }
 }
 
@@ -5291,6 +5441,7 @@ async function renderMyRequests() {
 
 /* ── 구장 추가 요청 ── */
 function showVenueRequest() {
+  if(!SB_OK() || !SB_URL || !SB_KEY){toast('구장 추가 요청은 온라인 접수 연결 후 이용할 수 있습니다.');return;}
   document.getElementById('venue-req-modal').classList.add('on');
 }
 function closeVenueReq(e) {
@@ -5314,7 +5465,8 @@ async function submitVenueRequest() {
     created_at: new Date().toISOString()
   };
 
-  await sbPost(MT_VENUES_T, data);
+  const saved=await sbPost(MT_VENUES_T, data);
+  if(!saved?.id){toast('구장 추가 요청이 저장되지 않았습니다. 다시 확인해 주세요.');return;}
   document.getElementById('venue-req-modal').classList.remove('on');
   toast(' 구장 추가 요청이 접수됐어요! 검토 후 등록됩니다 ');
 
@@ -5331,31 +5483,31 @@ document.addEventListener('change', function(e) {
 /* ══ 경기 만들기 - 구장 DB 연동 ══ */
 async function loadCourseVenues() {
   const region = document.getElementById('c-region-sel')?.value;
-  const wrap   = document.getElementById('c-venue-wrap');
-  const sel    = document.getElementById('c-venue-sel');
-  const label  = document.getElementById('c-course-label');
-
+  const wrap = document.getElementById('c-venue-wrap');
+  const sel = document.getElementById('c-venue-sel');
+  const label = document.getElementById('c-course-label');
+  if (!wrap || !sel || !label) return;
+  document.getElementById('c-course').value='';
+  document.getElementById('c-course').dataset.courseId='';
+  const search=document.getElementById('c-venue-search');if(search)search.value='';
   if (!region) {
     wrap.style.display = 'none';
-    label.textContent  = '(직접 입력 또는 위에서 선택)';
+    label.textContent = '(구장을 고르거나 직접 입력)';
     return;
   }
-
-  sel.innerHTML = '<option value="">불러오는 중...</option>';
   wrap.style.display = 'block';
-
-  const rows = await sbGet('venues',
-    `region=eq.${encodeURIComponent(region)}&status=eq.운영중&order=name&select=id,name,holes`);
-
-  if (!rows || rows.length === 0) {
-    sel.innerHTML = '<option value="">해당 지역 구장 없음 — 직접 입력하세요</option>';
-    label.textContent = '(직접 입력)';
-    return;
+  sel.replaceChildren(new Option('구장 목록 불러오는 중…', ''));
+  label.textContent = '(목록에 없다면 직접 입력)';
+  try {
+    const rows = await parkdaVenueCatalogue(region);
+    if (document.getElementById('c-region-sel')?.value !== region) return;
+    parkdaSetSelectOptions(sel, rows, '해당 지역 등록 구장 없음 · 아래에 직접 입력', v => String(v.name));
+    label.textContent = rows.length ? `(지역 구장 ${rows.length}곳 · 목록에 없다면 직접 입력)` : '(목록에 없다면 직접 입력)';
+  } catch (err) {
+    parkdaSetSelectOptions(sel, [], '구장 목록 연결 오류 · 아래에 직접 입력', v => String(v.name));
+    label.textContent = '(목록 오류 · 직접 입력 가능)';
+    console.warn('PARKDA course catalogue unavailable', err);
   }
-
-  sel.innerHTML = '<option value="">-- 구장 선택 --</option>' +
-    rows.map(v => `<option value="${v.name}" data-holes="${v.holes}">${v.name} (${v.holes}홀)</option>`).join('');
-  label.textContent = '(선택됨 직접 입력으로 이 기기에서 시작)';
 }
 
 function onCourseSelect() {
@@ -5365,6 +5517,7 @@ function onCourseSelect() {
 
   // 구장명 자동 입력
   document.getElementById('c-course').value = opt.value;
+  document.getElementById('c-course').dataset.courseId=opt.dataset.courseId || '';
 
   // 홀 수 자동 선택 (구장 홀수에 맞게)
   const holes = parseInt(opt.dataset.holes) || 0;
@@ -5372,7 +5525,7 @@ function onCourseSelect() {
   const holeOpts = [9,18,27,36];
   const closest = holeOpts.reduce((a,b) => Math.abs(b-holes)<Math.abs(a-holes)?b:a);
   const hEl = document.querySelector(`input[name="holes"][value="${closest}"]`);
-  if (hEl) { hEl.checked = true; renderParInputs(); }
+  if (holes>0 && hEl) { hEl.checked = true; renderParInputs(); }
 }
 
 // 사용자 지역 자동 선택 (renderCreate 호출 시)
