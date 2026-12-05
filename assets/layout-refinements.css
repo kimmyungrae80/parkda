@@ -165,3 +165,61 @@ html{scroll-padding-bottom:100px;}
 .home-course-grid-new .home-course-info{padding:28px 32px}
 .home-course-map a:focus-visible{outline:3px solid #267052;outline-offset:-4px}
 @media(max-width:760px){.home-course-grid-new .home-course-card{grid-template-columns:minmax(0,1fr)}.home-course-map-link,.home-course-grid-new .home-course-map-link{height:230px;min-height:230px}.home-course-info,.home-course-grid-new .home-course-info{padding:20px 22px}.home-course-card{padding:0}}
+
+/* Calm hierarchy: one hero headline, charcoal body type, green only for actions. */
+#pg-home{--pd-ink:#1d1d1f;--pd-muted:#626866;--pd-link:#286246;--pd-divider:#e4e7e3}
+#pg-home .home-sec-hd h2,#pg-home .pd-editorial-more-heading,#pg-home .pd-editorial-service-heading h2{font-size:clamp(29px,3.1vw,40px)!important;font-weight:720!important;letter-spacing:-.045em!important;line-height:1.22!important;color:#1d1d1f!important}
+#pg-home .home-sec{padding-top:76px!important;padding-bottom:76px!important}
+#pg-home .home-sec:nth-of-type(even){background:#f7f8f6!important}
+#pg-home .home-more,#pg-home .mk-quick-b{color:#286246!important;font-weight:600!important}
+#pg-home .pd-editorial-service-heading{padding-top:62px}
+#pg-home .svc .svc-t{color:#1d1d1f!important;font-weight:650!important}
+#pg-home .svc .svc-d{color:#626866!important;font-size:15px!important;line-height:1.55!important}
+#pg-home .svc .svc-ico{background:#eff3ee!important;color:#345c43!important}
+#pg-home .home-hero{background:linear-gradient(90deg,rgba(9,24,17,.85) 0%,rgba(9,24,17,.67) 40%,rgba(9,24,17,.12) 100%),url('/assets/home/hero-aerial-editorial.webp') center 54%/cover!important;text-align:left!important;padding:80px max(24px,calc((100% - 930px)/2)) 72px!important;min-height:610px;isolation:isolate}
+#pg-home .home-hero .hub-h1{font-size:clamp(40px,4.8vw,64px)!important;max-width:800px!important;color:#fff!important;line-height:1.16!important;font-weight:720!important;margin:0 0 24px!important;letter-spacing:-.055em!important}
+#pg-home .home-hero .pd-editorial-eyebrow{color:#e2e9df!important;font-size:15px!important;font-weight:500!important;margin:0 0 22px!important}
+#pg-home .home-hero>p:not(.pd-editorial-eyebrow){color:#ecf0e9!important;font-size:19px!important;line-height:1.65!important;max-width:620px;margin:0!important}
+#pg-home .home-hero .pd-editorial-actions{justify-content:flex-start;gap:12px;margin:30px 0 24px}
+#pg-home .home-hero .pd-editorial-actions button{padding:10px 18px;min-height:48px;color:#fff!important;border:1px solid #ffffff88;border-radius:980px;font-size:16px}
+#pg-home .home-hero .pd-editorial-actions button:first-child{background:#fff;color:#244734!important;border-color:#fff}
+#pg-home .home-hero .pd-editorial-actions button:disabled{display:none}
+#pg-home .home-hero .home-search{max-width:610px!important;margin:0!important;background:#fff;border:0!important;box-shadow:0 8px 32px #0002}
+#pg-home .home-hero .home-search input{background:#fff!important;color:#1d1d1f!important}
+#pg-home .home-hero .home-search input::placeholder{color:#68736a}
+#home-film-dialog{width:min(1040px,calc(100% - 32px));max-width:1040px;border:0;border-radius:20px;padding:24px;background:#111813;color:white;max-height:90dvh;overflow:auto}
+#home-film-dialog::backdrop{background:rgba(0,0,0,.75)}
+.home-film-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}
+.home-film-bar h2{font-size:22px;letter-spacing:-.035em;margin:0;color:white}
+.home-film-bar button{background:none;border:1px solid #737d74;color:#fff;font:inherit;min-height:48px;border-radius:980px;padding:8px 16px;cursor:pointer}
+#home-film-player{aspect-ratio:16/9;background:black}
+#home-film-player iframe{width:100%;height:100%;border:0;display:block}
+#home-film-credit{color:#d1d8cf;font-size:14px;line-height:1.6}
+#home-film-original{display:inline-flex;align-items:center;min-height:48px;color:#eff8e9;font-size:15px}
+@media(max-width:560px){
+ #pg-home .home-sec{padding-top:48px!important;padding-bottom:48px!important}
+ #pg-home .home-sec-hd h2,#pg-home .pd-editorial-more-heading,#pg-home .pd-editorial-service-heading h2{font-size:28px!important}
+ #pg-home .home-hero{padding:42px 22px 38px!important;min-height:530px;background-position:61% center!important}
+ #pg-home .home-hero .hub-h1{font-size:35px!important;max-width:12em!important;line-height:1.2!important;margin-left:0!important;margin-right:0!important}
+ #pg-home .home-hero>p:not(.pd-editorial-eyebrow){font-size:17px!important}
+ #pg-home .home-hero .pd-editorial-actions{gap:10px;margin:24px 0}
+ #pg-home .home-hero .pd-editorial-actions button{font-size:15px;padding:10px 14px}
+ #home-film-dialog{padding:16px;border-radius:14px}
+ .home-film-bar h2{font-size:19px}.home-film-bar{align-items:flex-start}
+}
+@media(max-width:360px){#pg-home .home-hero .hub-h1{font-size:31px!important}}
+#pg-home .home-hero .home-search{border-radius:980px!important;padding:5px!important;gap:8px;overflow:hidden}
+#pg-home .home-hero .home-search input{border:0!important;box-shadow:none!important;min-width:0}
+#pg-home .home-hero .home-search button{margin:0!important;flex-shrink:0}
+#home-film-dialog{position:fixed;inset:0;margin:auto;box-shadow:0 24px 96px #0006}
+#pg-home .home-top .dafun-top-btn,#pg-home .home-top .help-text-btn{border:0!important;box-shadow:none!important;background:transparent!important;font-weight:600}
+#pg-home .home-top .help-text-btn{color:#626866!important}
+@media(max-width:560px){
+ #pg-home .home-top-row{grid-template-columns:52px minmax(82px,1fr) 52px 44px 44px!important;grid-template-areas:"brand dafun help bell auth"!important;gap:4px!important;padding:12px!important}
+ #pg-home .home-top .hub-logo{height:48px!important;width:auto!important}
+ #pg-home .home-top .dafun-top-btn{padding:0!important;font-size:13px!important;justify-self:center;min-height:44px}
+ #pg-home .home-top .help-text-btn{padding:0!important;font-size:13px!important;justify-self:center;min-height:44px}
+ #pg-home .home-top .icon-btn{background:transparent!important}
+ #pg-home #hub-auth{min-width:0;justify-self:center}
+ #pg-home #hub-auth button{padding:0!important;font-size:14px!important;min-height:44px;white-space:nowrap}
+}
