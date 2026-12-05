@@ -70,7 +70,18 @@ function draw(d,controls){const changed=!current||current.state.status!==d.state
 function load(controls=false,preserveNotice=false){if(fetching)return controls?fetching.then(()=>load(controls,preserveNotice)):fetching;fetching=fetchData(controls,preserveNotice).finally(()=>{fetching=null;});return fetching;}
 async function fetchData(controls,preserveNotice){try{let d=await api('GET',undefined,controls);readFailures=0;readNextAt=0;if(d.unchanged){if(d.authenticatedUserId===current?.userId){$('updated').textContent='연결 확인 '+new Date().toLocaleTimeString('ko-KR')+' · 변경 없음';return;}d=await api('GET',undefined,true);}if(!id){$('setup').hidden=!d.canCreate;$('my-events').replaceChildren();d.events.forEach(e=>{const a=el('a',e.title);a.href='?id='+e.id;$('my-events').append(a,el('br',''));});notice(d.canCreate?'운영자 연결 완료':'대회 생성은 운영자만 가능합니다. 심판은 전달받은 대회 주소로 접속하세요. 내 회원번호: '+d.userId);return;}draw(d,controls);if(!preserveNotice&&controls)notice('서버 연결 완료. 검증된 점수를 자동 갱신합니다.');}catch(e){readNextAt=Date.now()+Math.min(30000,1000*2**Math.min(readFailures++,5));notice(e.message);$('updated').textContent='동기화 실패 · 현재 표시는 이전 수신 자료입니다.';}}
 R.venues.forEach(v=>option($('venue'),v.id,v.country+' · '+v.name));$('venue').onchange=()=>{const v=R.venues.find(v=>v.id===$('venue').value);$('venue-info').replaceChildren(el('span',v.country+' · '+v.region+' · '));const a=el('a','공식 시설 안내');a.href=v.url;a.target='_blank';a.rel='noopener';$('venue-info').append(a);};$('venue').onchange();
-$('event-form').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const made=await api('POST',Object.fromEntries(new FormData(e.target)));location.href='?id='+made.id;}catch(err){notice(err.message);}finally{b.disabled=false;}};
+function previewRoster(){
+ const names=R.parsePlayers($('player-names').value,$('player-format').value),size=Number($('event-form').elements.groupSize.value),seen=new Set(),duplicates=new Set();
+ for(const name of names){if(seen.has(name))duplicates.add(name);seen.add(name);}
+ const invalid=names.length<2||names.length>200||names.some(n=>n.length>60);
+ $('roster-count').textContent='인식된 선수 '+names.length+'명 · '+(names.length?Math.ceil(names.length/size)+'개 조 예정 · ':'')+'최대 200명';
+ $('roster-warning').textContent=names.length>200?'200명을 초과했습니다. 명단을 줄여주세요.':names.some(n=>n.length>60)?'60자를 넘는 이름이 있습니다. 이름 구분 방식을 확인하세요.':duplicates.size?'동명이인 확인: '+[...duplicates].slice(0,8).join(', ')+' · 같은 이름도 각각 등록합니다.':names.length===1?'선수를 2명 이상 입력하세요.':'';
+ $('create-event').disabled=invalid;$('roster-list').replaceChildren();
+ for(const [i,name] of names.slice(0,201).entries())$('roster-list').append(el('li',name+' · '+(Math.floor(i/size)+1)+'조'));
+ return !invalid;
+}
+$('player-names').addEventListener('input',e=>{if(!e.isComposing)previewRoster();});$('player-names').addEventListener('compositionend',previewRoster);$('player-format').onchange=previewRoster;$('event-form').elements.groupSize.onchange=previewRoster;previewRoster();
+$('event-form').onsubmit=async e=>{e.preventDefault();if(!previewRoster())return;const b=e.submitter;b.disabled=true;try{const made=await api('POST',Object.fromEntries(new FormData(e.target)));location.href='?id='+made.id;}catch(err){notice(err.message);}finally{b.disabled=false;}};
 for(const b of $('flow').querySelectorAll('button'))b.onclick=()=>useScreen(b.dataset.screen);
 $('group-search').oninput=filterGroups;$('board-search').oninput=renderBoard;
 $('start').onclick=async()=>{if(await act({action:'start',confirmedVenue:$('venue-confirm').checked}))useScreen('dashboard');};$('finish').onclick=async()=>{if(confirm('전체 선수의 검증된 점수를 최종 확정할까요?')&&await act({action:'finish'}))useScreen('result');};$('save-pars').onclick=()=>act({action:'pars',pars:[...$('pars').querySelectorAll('input')].map(i=>Number(i.value))});
