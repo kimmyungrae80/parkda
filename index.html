@@ -1166,7 +1166,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <button class="svc svc-venue" type="button" onclick="go('pg-venues')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><span class="svc-t">구장찾기</span><span class="svc-d">지역별 구장 위치와 정보</span></button>
  <button class="svc svc-meet" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="svc-t">함께치기</span><span class="svc-d">모임 기능 미리보기</span></button>
  <button class="svc svc-mgmt" type="button" onclick="needLogin('pg-mgmt')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><span class="svc-t">경기관리</span><span class="svc-d">조편성·점수·결과 <span class="hub-lock">로그인</span></span></button>
- <button class="svc svc-market" type="button" onclick="go('pg-market')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-t">용품마켓</span><span class="svc-d">판매 준비 중 · 용품 이용 안내</span></button>
+ <button class="svc svc-market" type="button" onclick="go('pg-market')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-t">파크다 용품</span><span class="svc-d">판매 준비 중 · 용품 이용 안내</span></button>
 
  </nav>
 
@@ -1194,9 +1194,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  <section class="home-sec mk-home" aria-labelledby="sec-market">
  <button class="mk-banner" type="button" onclick="go('pg-market')">
- <span class="mk-banner-k">용품마켓 · 대치 쇼룸</span>
- <span class="mk-banner-t" id="sec-market">일본 직수입 중고 파크골프채</span>
- <span class="mk-banner-d">좋은 파크골프채, 부담 없는 가격으로.</span>
+ <span class="mk-banner-k">파크다 용품 전문 판매관</span>
+ <span class="mk-banner-t" id="sec-market">내게 맞는 파크골프 용품.</span>
+ <span class="mk-banner-d">클럽부터 공·가방·액세서리까지.</span>
  <span class="mk-banner-s">판매 준비 중</span>
  </button>
  <form class="home-search" onsubmit="mkSearchGo(event)" role="search">
@@ -1207,8 +1207,8 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="mk-quick">
  <button class="mk-quick-b mk-stock-only" type="button" onclick="go('pg-market')">가격대별 보기</button>
  <button class="mk-quick-b mk-stock-only" type="button" onclick="go('pg-market')">브랜드별 보기</button>
- <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">매입·위탁 접수 준비 중</button>
- <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">대치동 쇼룸</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">내 용품 판매 상담</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">쇼룸 안내</button>
  </div>
  <div class="home-sec-hd"><h2>새로 입고된 상품</h2><button class="home-more" type="button" onclick="go('pg-market')">전체 보기</button></div>
  <ul class="home-list" id="home-market-new"><li class="home-empty">판매 준비 중이에요. 실제 재고가 확보되면 이곳에 보여드려요.</li></ul>
@@ -1220,12 +1220,14 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg hub" id="pg-market">
- <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2 class="hub-h2">PARKDA MARKET</h2><button class="help-btn" type="button" onclick="openHelp('pg-market')">도움말</button></div>
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2 class="hub-h2">파크다 용품</h2><button class="help-btn" type="button" onclick="openHelp('pg-market')">도움말</button></div>
  <div class="hub-pad mk-page">
  <section class="mk-hero" aria-labelledby="mk-h1">
- <p class="mk-kicker">PARKDA MARKET</p>
- <h1 class="mk-h1" id="mk-h1">좋은 파크골프채, 부담 없는 가격으로.</h1>
- <p class="mk-sub">일본 직수입 중고 파크골프채와 국내 매입 상품을 상태 등급과 함께 보여드려요.</p>
+ <p class="mk-kicker">파크골프 용품 전문 판매관</p>
+ <h1 class="mk-h1" id="mk-h1">내게 맞는 파크골프 용품.</h1>
+ <p class="mk-sub">클럽·공·가방·액세서리. 상품의 상태와 가격을 확인하고 나에게 맞는 용품을 찾아보세요.</p><p class="mk-note">신품·중고, 일본 직수입·국내 매입·위탁 여부는 각 상품에서 구분해 안내합니다.</p>
+ <div class="mk-store-actions"><span data-support-inquiry data-support-purpose="용품 구매" data-support-label="용품 구매 문의"></span><button type="button" class="hub-btn-ghost mk-stock-only" onclick="document.getElementById('mk-list-t').scrollIntoView({behavior:'smooth'})">판매 상품 보기</button></div>
+ <nav class="mk-store-nav" aria-label="용품 이용 안내"><button type="button" onclick="go('pg-tradein')">내 용품 판매 상담 <span>매입·위탁 안내</span></button><button type="button" onclick="go('pg-showroom')">쇼룸 안내 <span>개설 준비 중</span></button></nav>
  <p class="mk-note" id="mk-server-note"></p>
  </section>
 
@@ -1272,12 +1274,12 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <li>상품 상태는 S·A·B·C 네 등급으로 나누고, 등급 기준을 상품마다 함께 보여드려요.</li>
  <li>확인하지 못한 제조국이나 공인 여부는 <b>미확인</b>으로 표시해요. 추측해서 적지 않아요.</li>
  <li>재고는 실제로 확보된 상품만 올려요. 판매 가능·예약 중 상품만 목록에 보여요.</li>
- <li>방문 구매(대치동 쇼룸)와 배송 중 어떤 방식이 가능한지는 상품마다 표시해요.</li>
+ <li>방문 구매·배송 가능 여부는 상품별로 안내합니다. 쇼룸 방문은 운영 확정 후 안내합니다.</li>
  <li>교환·반품 기준은 상품 상세에서 확인할 수 있어요.</li>
  </ul>
  <div class="mk-quick">
- <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">매입·위탁 접수 준비 중</button>
- <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">대치동 쇼룸 안내</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-tradein')">내 용품 판매 상담</button>
+ <button class="mk-quick-b" type="button" onclick="go('pg-showroom')">쇼룸 안내</button>
  <button class="mk-quick-b" type="button" onclick="openHelp('pg-market')">판매관 사용방법</button>
  </div>
  </section>
@@ -1292,14 +1294,14 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-showroom">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">PARKDA 대치 쇼룸</h2></div>
  <div class="hub-pad mk-page">
- <section class="showroom-ready"><h2>다음 라운드를 위한 공간을 준비합니다.</h2><p>대치 쇼룸 개설 준비 중입니다. 주소·운영시간·연락처와 방문 안내는 운영 확정 후 게시합니다.</p><button class="hub-btn-ghost" onclick="go('pg-market')">용품마켓 안내로 돌아가기</button></section>
+ <section class="showroom-ready"><h2>다음 라운드를 위한 공간을 준비합니다.</h2><p>대치 쇼룸 개설 준비 중입니다. 주소·운영시간·연락처와 방문 안내는 운영 확정 후 게시합니다.</p><button class="hub-btn-ghost" onclick="go('pg-market')">파크다 용품으로 돌아가기</button></section>
  </div>
 </div>
 
 <div class="pg hub" id="pg-tradein">
- <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">매입·위탁 안내</h2></div>
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-market')">‹ 판매관</button><h2 class="hub-h2">내 용품 판매 상담</h2></div>
  <div class="hub-pad mk-page">
- <p class="mk-note">매입·위탁 접수가 열리면 이곳에서 이용 조건과 접수 방법을 안내합니다.</p>
+ <section class="mk-sell-intro"><h1>쓰던 용품, 다음 라운드로.</h1><p>매입과 위탁 중 원하는 방식으로 상담해 보세요.</p><dl><div><dt>매입</dt><dd>파크다가 상품 상태와 조건을 확인한 뒤 구매하는 방식입니다.</dd></div><div><dt>위탁 판매</dt><dd>판매를 맡기고 상품이 판매되면 정산하는 방식입니다.</dd></div></dl><p>매입 여부·가격, 위탁 수수료·정산 시기는 상담 후 조건을 확인해 결정합니다.</p><span data-support-inquiry data-support-purpose="용품 매입·위탁 상담" data-support-label="매입·위탁 이메일 상담"></span><p class="mk-note">이메일 상담으로 연결됩니다. 자동 접수나 매입·판매 확정은 아닙니다.</p></section>
  <p class="mk-note" id="ti-server-note"></p>
  <form class="mk-form" onsubmit="tradeinSubmit(event)" hidden>
  <label class="mk-lbl">브랜드 <span class="mk-req">필수</span><input name="brand" required maxlength="40"></label>
@@ -3707,21 +3709,20 @@ const GUIDE = {
     '구장 찾기, 함께 치기, 대회 정보, 경기 관리 중 필요한 메뉴를 누르세요. 아래 "용품"에서 PARKDA MARKET 상품을 볼 수 있어요.',
     '아래 "더 알아보기"에서 대회 정보, 파크골프 영상, 맛집, 동호회를 볼 수 있어요.',
     '구장과 대회, 영상은 로그인 없이 볼 수 있어요. 경기 관리는 로그인 후 이용합니다.'] },
-  market: { title: 'PARKDA MARKET 용품 찾기', steps: [
+  market: { title: '파크다 용품 찾기', steps: [
     '아래쪽 "용품" 메뉴를 누르세요. 로그인 없이 볼 수 있어요.',
     '분류(입문용, 일반, 프리미엄, 여성용, 왼손용, 공·가방)나 검색어로 찾으세요.',
     '가격, 상품 상태, 길이, 무게, 좌우 방향으로 더 좁힐 수 있어요. "지금 바로 살 수 있는 상품만"을 켜면 판매 가능한 상품만 보여요.',
     '상품을 누르면 사진, 상태 등급, 흠집·수리 이력, 공인 여부, 방문·배송 가능 여부를 확인할 수 있어요.',
     '상품 상태 S·A·B·C는 등급 기준을 상세 화면에서 펼쳐 볼 수 있어요. 확인하지 못한 정보는 "미확인"으로 표시돼요.',
     '판매 상품이 아직 없으면 "판매 준비 중"이라고 표시돼요. 가짜 재고는 없어요.'] },
-  tradein: { title: '중고채 매입·위탁 신청', steps: [
-    '판매관 화면 아래 "중고채 매입·위탁 신청"을 누르세요.',
-    '브랜드, 모델명, 사용 기간, 제품 상태를 적으세요. 희망 가격은 적지 않아도 돼요.',
-    '진행 방식을 고르세요. 직접 매입이나 위탁판매 중 하나예요.',
-    '이름과 연락처, 개인정보 동의를 입력한 뒤 신청하세요.',
-    '신청은 접수만 되며, 매입이나 판매가 확정된 것은 아니에요. 검토 후 연락드려요.'] },
+  tradein: { title: '내 용품 판매 상담', steps: [
+    '파크다 용품에서 "내 용품 판매 상담"을 누르세요.',
+    '매입은 파크다가 조건을 확인한 뒤 구매하는 방식, 위탁은 판매 후 정산하는 방식입니다.',
+    '이메일 상담에서 브랜드·모델·상품 상태 등 상담 내용을 전달할 수 있어요.',
+    '가격·수수료·정산 조건은 상담 후 결정하며, 상담만으로 거래가 확정되지 않아요.'] },
   showroom: { title: '대치동 쇼룸 방문', steps: [
-    '판매관 화면에서 "대치동 쇼룸 안내"를 누르세요.',
+    '파크다 용품에서 "쇼룸 안내"를 누르세요.',
     '쇼룸은 개설 준비 중이에요. 주소, 전화번호, 운영시간은 확정 후 알려드려요.',
     '개설 후에는 전시 상품을 보고 방문 예약을 할 수 있어요. 지금은 예약이 되지 않아요.'] },
   venues: { title: '파크골프장 찾기', steps: [
