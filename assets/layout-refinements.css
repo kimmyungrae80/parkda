@@ -242,3 +242,24 @@ html{scroll-padding-bottom:100px;}
 .course-candidates>button:focus-visible,.course-candidates>button:hover{background:#edf5ef;outline:2px solid #267052;outline-offset:-2px}
 .course-picked{display:flex;flex-direction:column;gap:4px;border-radius:12px;background:#edf5ef;color:#205b39;padding:12px 14px;margin:10px 0 0;font-size:16px;line-height:1.5;word-break:keep-all}
 .course-picked span{font-size:14px;color:#526057}
+.hub-acts .meeting-delete{color:#a62e2e;border-color:#d5a9a9;background:#fff}
+/* Refined green surfaces: light outlines, restrained elevation and clear states. */
+:root{--pk:#24573f;--pk-d:#173c2b;--pk-l:#edf4ee;--pk-ll:#ccdece;--bg:#f7f8f5;--sf:#fff;--tx:#202923;--tx2:#626e65;--tx3:#626e65;--bd:#e1e7df;--bd-in:#c5d0c6;--ui-outline:#dce4da;--ui-soft:#f5f7f3;--ui-shadow:0 3px 16px rgba(24,55,37,.045)}
+.hub-venue,.card,.points-summary{background:#fff;border:1px solid var(--ui-outline);border-radius:20px;box-shadow:var(--ui-shadow)}
+.hub-box{background:#f7f9f5;border:1px solid #e5ebe2;border-radius:22px}
+.hub-demo{background:#f5f7f3;border:1px solid #e3e8df;border-radius:18px}
+.hub-vt,.hub-box h3,.card-hd{letter-spacing:-.025em;word-break:keep-all}
+.hub-tab{background:#fff;color:#35483a;border:1px solid #d5ded3;border-radius:980px;box-shadow:none}
+.hub-tab.on{background:#eaf2e8;color:#1b5035;border:1px solid #6f9277;box-shadow:inset 0 0 0 1px rgba(62,103,71,.05)}
+.hub-input,.fi{border:1px solid #c5d0c6!important;background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(20,50,30,.025)}
+.hub-input:focus,.fi:focus{border-color:#4a7654!important;outline:3px solid rgba(50,104,65,.12);outline-offset:1px;box-shadow:none}
+.hub-input::placeholder,.fi::placeholder{color:#7a857c;opacity:1}
+.hub-acts .hub-act{border-width:1px;box-shadow:none}
+.hub-acts .hub-act:hover{background:#eef4eb}
+.hub-act-g,.hub-btn-big,.btn-green,.btn-blue,.course-search-control>button{background:#24573f;color:#fff;border:1px solid #24573f;box-shadow:0 2px 5px rgba(21,65,35,.1)}
+.hub-acts .hub-act-g:hover,.hub-btn-big:hover,.course-search-control>button:hover{background:#1d4934;color:#fff}
+.course-candidates{border-color:#d6e0d3;box-shadow:0 5px 16px rgba(24,55,37,.045)}
+.course-candidates>button:focus-visible,.course-candidates>button:hover{background:#eef5eb}
+.course-picked{border:1px solid #d8e5d3;background:#eef5eb}
+.tabbar{background:rgba(255,255,255,.97);border-top:1px solid #e0e7dd;box-shadow:0 -3px 16px rgba(24,55,37,.035)}
+@media(prefers-reduced-motion:no-preference){.hub-act,.hub-tab,.hub-input,.fi,.course-search-control>button{transition:background-color .16s,border-color .16s,box-shadow .16s}}

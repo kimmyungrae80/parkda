@@ -3034,7 +3034,7 @@ function tgCardHtml(m) {
   const waiting = m.waitlist.includes(me);
   const full = PD_MEET.activeCount(m) >= m.capacity;
   const state = m.status === 'confirmed' ? '참가 확정' : (m.status === 'closed' || full ? '모집 마감' : '모집 중');
-  const isOwner = m.creatorId === me;
+  const isOwner = !!me && m.creatorId === me;
   const names = active.filter(p => p.status === 'joined' || p.status === 'confirmed')
     .map(p => `${escHtml(p.userId)}${p.status === 'confirmed' ? ' (확정)' : ''}`).join(', ') || '아직 없음';
   const waitNames = m.waitlist.length ? `<p class="hub-vs">대기: ${m.waitlist.map(escHtml).join(', ')}</p>` : '';
@@ -3048,6 +3048,7 @@ function tgCardHtml(m) {
       <button class="hub-act" data-dm="meet-close" data-id="${escHtml(m.id)}">${m.status === 'closed' ? '모집 다시 열기' : '모집 마감'}</button>
       <button class="hub-act" data-dm="meet-confirm" data-id="${escHtml(m.id)}">참가자 확정</button>
       <button class="hub-act hub-act-g" data-dm="meet-match" data-id="${escHtml(m.id)}">자동 조편성 시작</button>
+      <button class="hub-act meeting-delete" type="button" data-dm="meet-delete" data-id="${escHtml(m.id)}">모임 삭제</button>
     </div>
     ${m.gameCode ? `<p class="hub-vs">게임코드 <b>${escHtml(m.gameCode)}</b> (참가자가 입력하면 이 경기에 연결됩니다)</p>` : ''}` : '';
   const other = me && !isOwner ? `<div class="hub-acts">
@@ -3095,10 +3096,23 @@ function createMeeting(e) {
     setTgTab('list'); renderTogether();
   });
 }
+async function deleteMeeting(id){
+  const current=meetAll().find(m=>m.id===id),actor=meName(),account=S.user?.phone;
+  if(!actor||!current||current.status==='deleted'){toast('삭제되었거나 찾을 수 없는 모임이에요');return;}
+  if(current.creatorId!==actor){toast('모임을 만든 사람만 삭제할 수 있어요');return;}
+  const detail='"'+current.title+'" 모임을 목록에서 삭제할까요?\n'+(current.participants.some(p=>p.userId!==actor&&p.status!=='cancelled')||current.waitlist.length?'참가자·대기자가 있는 모임입니다.\n':'')+(current.gameCode?'연결된 경기와 점수 기록은 유지됩니다.\n':'')+'모임의 참가 이력은 이 기기에 보관됩니다.';
+  if(!await PARKDA_CONFIRM({title:'모임 삭제',detail}))return;
+  if(!S.user||S.user.phone!==account||meName()!==actor){toast('로그인 상태가 변경됐어요. 다시 확인해 주세요');return;}
+  const all=meetAll(),m=all.find(x=>x.id===id);if(!m){toast('모임을 찾지 못했어요');return;}
+  const result=PD_MEET.remove(m,actor);if(!result.ok){toast(result.reason==='forbidden'?'모임을 만든 사람만 삭제할 수 있어요':'이미 삭제된 모임이에요');return;}
+  try{localStorage.setItem(DK.meets,JSON.stringify(all));if(meetAll().find(x=>x.id===id)?.status!=='deleted')throw Error('not_saved');}
+  catch{toast('삭제 내용을 저장하지 못했어요. 다시 시도해 주세요');return;}
+  renderTogether();renderHomeSections();toast('모임을 삭제했어요');
+}
 function updMeeting(id, fn) {
   const all = meetAll();
   const m = all.find(x => x.id === id);
-  if (!m) { toast('모임을 찾지 못했어요'); return; }
+  if (!m||m.status==='deleted') { toast('삭제되었거나 찾을 수 없는 모임이에요'); return; }
   const r = fn(m, all);
   demoSet(DK.meets, all);
   renderTogether();
@@ -3110,6 +3124,7 @@ function meetResult(r, okMsg) { if (r && r.ok) toast(okMsg); else toast(MEET_MSG
 function meetAction(act, id, name, el) {
   if (!S.user) { go('pg-login'); return; }
   const me = meName();
+  if(act==='meet-delete')return deleteMeeting(id);
   if (act === 'meet-block') {
     const list = myBlocks();
     if (!list.includes(name)) setMyBlocks([...list, name]);
@@ -3142,7 +3157,7 @@ function meetAction(act, id, name, el) {
 
 function startMeetingMatch(id) {
   const m = meetAll().find(x => x.id === id);
-  if (!m || m.creatorId !== meName()) return;
+  if (!m || m.status==='deleted'||m.creatorId !== meName()) return;
   const names = m.participants.filter(p => p.status === 'confirmed').map(p => p.userId);
   if (names.length < 2) { toast('확정된 참가자가 2명 이상이어야 조편성을 시작할 수 있어요'); return; }
   go('pg-create');
