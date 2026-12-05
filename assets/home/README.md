@@ -10,3 +10,9 @@ Shared prompt: photorealistic-natural; premium Korean park-golf homepage categor
 - `clubs-editorial.webp`: four older Korean friends with short park-golf clubs walking and chatting beside a riverside fairway, candid three-quarter rear shot, warm sidelight, no stadium or advertising.
 
 Video fallback: reuse the previously generated photographic media image at assets/dafun/generated/media.webp. A verified YouTube thumbnail replaces it when available. The old SVG files remain unused for rollback.
+
+
+## Cinematic hero
+- File: hero-aerial-editorial.webp. Built-in image_gen, 2026-12-05. Fictional generic riverside park-golf landscape, no named real course.
+- Prompt: premium photorealistic aerial editorial landscape, 16:9; compact Korean riverside park-golf fairways, modest paths and small flags, distant low mountains, late-afternoon light; forest green, muted sage, ivory, warm gold; dark forested negative space on left for white title, river and fairway on right; no text/logos/carts/large bunkers/CGI.
+- Actual drone video is separately sourced at runtime from the existing YouTube search API, identified and attributed in the user-initiated player. It is not claimed to be PARKDA-produced footage. Closing the player removes the iframe and stops playback.

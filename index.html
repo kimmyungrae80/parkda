@@ -1153,7 +1153,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <p class="pd-editorial-eyebrow">파크골프의 시작부터 즐거움까지</p>
  <h1 class="hub-h1" id="home-h1">구장부터 대회까지,<br>파크골프를 한곳에서.</h1>
  <p>전국 구장과 대회를 찾고, 조편성부터 경기 기록까지 함께하세요.</p>
- <div class="pd-editorial-actions"><button type="button" onclick="go('pg-venues')">구장 찾기 <span aria-hidden="true">›</span></button><button type="button" onclick="go('pg-tournaments')">대회 보기 <span aria-hidden="true">›</span></button></div>
+ <div class="pd-editorial-actions"><button type="button" onclick="go('pg-venues')">구장 찾기 <span aria-hidden="true">›</span></button><button type="button" onclick="go('pg-tournaments')">대회 보기 <span aria-hidden="true">›</span></button><button id="home-film-open" type="button" disabled><span aria-hidden="true">▷</span> 구장 영상 보기</button></div>
  <form class="home-search" onsubmit="hubSearch(event)" role="search">
  <label class="hub-sr" for="hub-q">구장·지역 통합검색</label>
  <input id="hub-q" type="search" placeholder="구장 이름 또는 지역" autocomplete="off">
@@ -5674,6 +5674,7 @@ window.addEventListener('appinstalled', ()=>{
 });
 </script>
 <script src="assets/community-ui.js"></script>
+<dialog id="home-film-dialog" aria-labelledby="home-film-title"><div class="home-film-bar"><h2 id="home-film-title">파크골프 구장 영상</h2><form method="dialog"><button type="submit" aria-label="구장 영상 닫기">닫기 ×</button></form></div><div id="home-film-player"></div><p id="home-film-credit"></p><a id="home-film-original" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></dialog>
 <script src="/lib/home-course-selection.js"></script>
 <script src="/lib/home-features.js"></script>
 </body>
