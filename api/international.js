@@ -1,5 +1,6 @@
 const crypto=require('node:crypto'),C=require('../lib/server/community'),R=require('../lib/international');
 const {metric}=require('@vercel/functions');
+async function tournamentBody(req){if(req.body&&typeof req.body==='object'){if(Buffer.byteLength(JSON.stringify(req.body))>64000)throw C.fail('body_too_large',413);return req.body;}let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>64000)throw C.fail('body_too_large',413);}try{return JSON.parse(raw||'{}');}catch{throw C.fail('invalid_json');}}
 module.exports=async(req,res)=>{const start=performance.now();let outcome='ok';try{
  const url=new URL(req.url,'https://'+req.headers.host),id=url.searchParams.get('id');
  const available=await C.db().query("select to_regclass('public.international_events') is not null as ready");
@@ -18,7 +19,7 @@ module.exports=async(req,res)=>{const start=performance.now();let outcome='ok';t
  if(req.method!=='POST')throw C.fail('method_not_allowed',405);
  if(!C.sameOrigin(req))throw C.fail('invalid_origin',403);
  if(!user)throw C.fail('login_required',401);
- const input=await C.body(req);
+ const input=await tournamentBody(req);
  if(!id){if(!await C.isAdmin(user))throw C.fail('forbidden',403);const state=R.setup(input),eid=crypto.randomUUID();await C.db().query('insert into international_events(id,owner_id,state) values($1,$2,$3::jsonb)',[eid,user.id,JSON.stringify(state)]);return C.send(res,201,{id:eid});}
  let next;const owner=user.id===event.owner_id;
  if(input.action==='score')next=R.score(event.state,input,user.id);
