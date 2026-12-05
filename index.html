@@ -2410,6 +2410,7 @@ function toggleFav(id) {
 let _afterLogin = null;
 let _tgResumeCreate=false;
 function needLogin(pageId) {
+  if(pageId!=='pg-together')consumeTgReturn();
   if (S.user) { go(pageId); return; }
   _afterLogin = pageId;
   toast('로그인하면 이용할 수 있어요');
