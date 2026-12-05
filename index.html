@@ -1176,9 +1176,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <p class="home-curation-intro">최근 문을 연 구장과 대한파크골프협회 공인 목록에 오른 구장을 만나보세요.</p><div class="home-course-tabs" role="group" aria-label="구장 소개 기준"><button type="button" data-home-course="new" aria-pressed="true">최근 3개월 개장</button><button type="button" data-home-course="certified" aria-pressed="false">협회 공인 목록</button></div><p id="home-course-basis" class="home-curation-intro" role="status"></p><ul class="home-course-grid" id="home-nearby"><li class="home-empty">구장을 불러오는 중이에요.</li></ul><button id="home-course-more" class="hub-btn-ghost" type="button" hidden>공인 목록 더 보기</button>
  </section>
 
- <section class="home-sec" aria-labelledby="sec-meet">
- <div class="home-sec-hd"><h2 id="sec-meet">모임 기능을 미리 만나보세요.</h2><button class="home-more" type="button" onclick="go('pg-together')">모임 미리보기</button></div>
- <ul class="home-list" id="home-meetings"></ul>
+ <section class="home-sec" id="home-meeting-section" aria-labelledby="sec-meet" hidden>
+ <div class="home-sec-hd"><h2 id="sec-meet">내 모임</h2><button class="home-more" type="button" onclick="go('pg-together')">내 모임 보기</button></div>
+ <p class="home-curation-intro">이 기기에 저장된 모임입니다.</p><ul class="home-list" id="home-meetings"></ul>
  </section>
 
  <section class="home-sec" aria-labelledby="sec-more">
@@ -3550,9 +3550,10 @@ async function renderHomeSections() {
   const box = document.getElementById('home-meetings');
   if (!box) return;
   const meets = PD_MEET.visibleTo(meetAll(), myBlocks()).filter(m => m.status === 'open' && (!region || m.region === region)).slice(0, 2);
+  const meetingSection=document.getElementById('home-meeting-section');if(meetingSection)meetingSection.hidden=!meets.length;
   box.innerHTML = meets.length
     ? meets.map(m => `<li><button class="home-row" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-row-t"><b>${escHtml(m.title)}</b><span>${escHtml(m.date)} ${escHtml(m.time)} · ${escHtml(m.venueName)} · ${PD_MEET.activeCount(m)}/${m.capacity}명</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></li>`).join('')
-    : '<li class="home-empty">이 기기에서 모임 기능을 미리 체험할 수 있습니다. 실제 공개 모집 목록은 아닙니다.</li>';
+    : '';
 }
 async function homeFood() {
   const c=window._course;
