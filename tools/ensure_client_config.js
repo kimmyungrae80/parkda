@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),config=path.join(root,'config/client.js'
 if(!fs.existsSync(config))fs.writeFileSync(config,'window.PARKDA_CONFIG={env:"public",supabaseUrl:"",supabaseAnonKey:""};\n');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const block of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(block[1].trim())new vm.Script(block[1]);
-for(const file of ['config/public-services.js','lib/public-flows.js','lib/market-ui.js','assets/community-ui.js','international/app.js','lib/international.js','lib/international-storage.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
+for(const file of ['config/public-services.js','lib/public-flows.js','lib/market-ui.js','assets/community-ui.js','international/app.js','international/invite.js','lib/international.js','lib/international-storage.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
 const out=path.join(root,'public'),marker=path.join(out,'.parkda-build');
 if(fs.existsSync(marker))fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});

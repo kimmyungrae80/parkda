@@ -2234,6 +2234,9 @@ async function kakaoHandleRedirect() {
     if (!r.ok) throw new Error('auth_' + r.status);
     const me = await r.json();
     applyKakaoProfile(me.id, me.nickname);
+    const tournamentReturn=sessionStorage.getItem('pd_international_return');
+    if(tournamentReturn){sessionStorage.removeItem('pd_international_return');const target=new URL(tournamentReturn,location.origin);if(target.origin===location.origin&&/^\/international\/(?:index\.html)?$/.test(target.pathname)){location.assign(target.href);return;}}
+
     const returnHash = sessionStorage.getItem('pd_community_return');
     if (returnHash && /^#\/course\/[\w-]+$/.test(returnHash)) {
       sessionStorage.removeItem('pd_community_return');
