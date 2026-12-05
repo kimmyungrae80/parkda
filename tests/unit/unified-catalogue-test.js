@@ -19,5 +19,15 @@ vm.runInContext(html.slice(html.indexOf('async function loadCourseVenues()'),htm
  assert.equal(matchVenue.options.length,3);assert.equal(context.MT.venues.length,2);assert.ok(matchVenue.options[1].value.startsWith('catalog:'));
  region.value='제주';await vm.runInContext('loadCourseVenues()',context);assert.equal(venue.options.length,1);assert.ok(venue.options[0].text.includes('직접 입력'));
  await vm.runInContext("filterCourseOptions('c-venue-sel','가평')",context);
+ context.SB_OK=()=>true; context.SB_URL='https://test.invalid';context.SB_KEY='test';
+ context.sbGet=async()=>[{id:'server-one',name:'가평파크골프장',address:'경기도 가평군'}];
+ await vm.runInContext('loadVenues()',context);
+ assert.equal(context.MT.venues[0].courseId,'1');assert.equal(context.MT.venues[0].id,'server-one');
+ context.sbGet=async()=>[{id:'wrong-place',name:'가평파크골프장',address:'다른 주소'}];
+ await vm.runInContext('loadVenues()',context);
+ assert.ok(context.MT.venues.every(v=>v.id.startsWith('catalog:')));
+ context.sbGet=async()=>[{id:'ambiguous-one',name:'가평파크골프장',address:'경기도 가평군'},{id:'ambiguous-two',name:'가평파크골프장',address:'경기도 가평군'}];
+ await vm.runInContext('loadVenues()',context);
+ assert.ok(context.MT.venues.every(v=>v.id.startsWith('catalog:')));
  console.log('PASS: 경기 목록, 지역 정규화, 빈 지역 직접 입력, 매칭 카탈로그 연결');
 })().catch(err=>{console.error(err);process.exitCode=1});
