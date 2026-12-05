@@ -5344,8 +5344,7 @@ async function applyMatching() {
     toast(' 파트너 찾기 신청 완료!');
     await loadMatchList();
   } else {
-    // Supabase 미연결 시 로컬 시뮬레이션
-    toast(' 신청됐어요! (오프라인 모드)');
+    toast('신청이 저장되지 않았습니다. 서버 연결과 로그인 상태를 확인해 주세요.');
   }
 }
 
@@ -5442,6 +5441,7 @@ async function renderMyRequests() {
 
 /* ── 구장 추가 요청 ── */
 function showVenueRequest() {
+  if(!SB_OK() || !SB_URL || !SB_KEY){toast('구장 추가 요청은 온라인 접수 연결 후 이용할 수 있습니다.');return;}
   document.getElementById('venue-req-modal').classList.add('on');
 }
 function closeVenueReq(e) {
@@ -5465,7 +5465,8 @@ async function submitVenueRequest() {
     created_at: new Date().toISOString()
   };
 
-  await sbPost(MT_VENUES_T, data);
+  const saved=await sbPost(MT_VENUES_T, data);
+  if(!saved?.id){toast('구장 추가 요청이 저장되지 않았습니다. 다시 확인해 주세요.');return;}
   document.getElementById('venue-req-modal').classList.remove('on');
   toast(' 구장 추가 요청이 접수됐어요! 검토 후 등록됩니다 ');
 
