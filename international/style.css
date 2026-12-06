@@ -9,3 +9,18 @@ header,main{max-width:1440px}#flow{display:flex;flex-wrap:wrap;gap:8px;margin:16
 .danger-action{color:#a32929;background:#fff;border:1px solid #d9b8b8;min-height:48px}.my-event-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e3dfe7;padding:8px 0}.my-event-row a{overflow-wrap:anywhere;min-width:0}.my-event-row button{flex-shrink:0}#delete-event{float:right}@media(max-width:430px){#delete-event{float:none}}
 
 .judge-management{background:#f5f9f5;border-color:#d3e2d7;margin:20px 0;padding:20px}.judge-management h3{margin-top:0}.judge-invite-actions,.judge-review-actions{display:flex;flex-wrap:wrap;gap:8px}.judge-invite-actions button,.judge-review-actions button{margin:0;background:linear-gradient(135deg,#367f5c,#307653);border-color:#307653}.judge-request-row{padding:16px;background:#fff;border:1px solid #d6e3d8;border-radius:14px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px);gap:8px 20px;align-items:center}.judge-request-row>label{margin:0;min-width:0}.judge-request-row>label:first-child{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}.judge-request-row .judge-duplicate{grid-column:1/-1;color:#82510e;margin:0}.judge-request-row input[type=checkbox]{flex:0 0 24px;accent-color:#307653}.judge-request-row select{margin-top:4px}.invite-primary-link{display:inline-flex;align-items:center;padding:12px 20px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#367f5c,#307653);text-decoration:none}#judge-invitation{max-width:700px}#judge-invitation button{background:#307653}#judge-invite-link{font-size:16px}#invitation-status{overflow-wrap:anywhere}.spectator .judge-management,.spectator #judge-invitation{display:none!important}@media(max-width:430px){.judge-management{padding:16px}.judge-request-row{grid-template-columns:minmax(0,1fr)}.judge-invite-actions button,.judge-review-actions button{flex:1 1 180px}}
+/* Touch-friendly tournament forms and a contained, horizontally scrollable board. */
+@media(max-width:760px){
+ header,main{min-width:0;padding:16px}
+ header{padding-top:24px}h1{font-size:30px;line-height:1.25}
+ section{min-width:0;padding:16px}
+ h2,h3,h4,label{word-break:keep-all;overflow-wrap:anywhere}
+ input,select,textarea{font-size:16px;min-width:0}
+ button,.invite-primary-link{min-height:48px;line-height:1.5;white-space:normal}
+ #flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #flow button{width:100%;min-width:0;padding:10px 8px}
+ .table-scroll{width:100%;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .my-event-row{flex-wrap:wrap;gap:4px 12px}.my-event-row a{flex:1 1 160px}
+ .hole-navigation label{min-width:0}.hole-navigation button{min-width:0}
+ #event-meta,#notice,#invitation-event{overflow-wrap:anywhere}
+}

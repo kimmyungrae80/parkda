@@ -1447,7 +1447,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg hub" id="pg-mgmt">
- <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>경기관리</h2><a class="hub-act" href="international/">국제대회 · 조편성·입력·검증·종합 대시보드</a><button class="help-btn" type="button" onclick="openHelp('pg-mgmt')">도움말</button></div>
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>경기관리</h2><a class="hub-act hub-bar-action" href="international/"><strong>국제대회</strong><span>조편성 · 심판 입력 · 실시간 순위</span><span aria-hidden="true">›</span></a><button class="help-btn" type="button" onclick="openHelp('pg-mgmt')">도움말</button></div>
  <div class="hub-pad">
  <div class="mgmt-actions">
   <button class="hub-act-big" type="button" onclick="go('pg-create')"><b>경기 만들기</b><span>참가자를 입력하면 조편성과 게임코드를 만들어요</span></button>
@@ -1606,7 +1606,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg" id="pg-create">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 새 경기 만들기</span><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 새 경기 만들기</span><div class="bar-actions"><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div></div>
  <div class="bubble"><span class="bubble-ico"></span>소모임 3~4명도, 단체 30명도 똑같이 만들면 돼요!</div>
  <div class="card">
  <div class="card-hd" style="display:flex;align-items:center;justify-content:space-between"><span> 기본 정보</span><button onclick="toggleTip('tip-basic')" style="background:none;border:1px solid var(--g3);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--g2);cursor:pointer">? 설명</button></div><div id="tip-basic" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">경기 이름, 날짜, 코스명을 입력하세요. 경기 목록에서 구분하는 데 사용됩니다.</div>
@@ -1702,7 +1702,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
 <!-- ══ 조편성 + 게임코드 ══ -->
 <div class="pg" id="pg-groups">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-create')" aria-label="이전 화면">‹</button><span class="bar-title"> 조편성 완료!</span><button onclick="toggleTip('tip-groups')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-groups')">도움말</button></div><div id="tip-groups" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">조편성을 확인하고 조장을 변경할 수 있어요. 코드 참가 범위는 코드 아래의 저장 상태에서 확인하세요.</div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-create')" aria-label="이전 화면">‹</button><span class="bar-title"> 조편성 완료!</span><div class="bar-actions"><button onclick="toggleTip('tip-groups')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-groups')">도움말</button></div></div><div id="tip-groups" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">조편성을 확인하고 조장을 변경할 수 있어요. 코드 참가 범위는 코드 아래의 저장 상태에서 확인하세요.</div>
 
  <!-- 게임 코드 공유 박스 -->
  <div class="gamecode-box" id="gamecode-display">
@@ -1725,14 +1725,14 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
 <!-- ══ 경기 목록 ══ -->
 <div class="pg" id="pg-matches">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 경기 목록</span><button onclick="toggleTip('tip-matches')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div><div id="tip-matches" style="display:none;background:var(--b5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--b1);line-height:1.6">생성된 경기 목록입니다. 경기를 탭하면 점수 입력 화면으로 이동합니다. 코드 공유로 조원을 초대할 수 있어요.</div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 경기 목록</span><div class="bar-actions"><button onclick="toggleTip('tip-matches')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div></div><div id="tip-matches" style="display:none;background:var(--b5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--b1);line-height:1.6">생성된 경기 목록입니다. 경기를 탭하면 점수 입력 화면으로 이동합니다. 코드 공유로 조원을 초대할 수 있어요.</div>
  <div class="bubble"><span class="bubble-ico"></span>경기 카드의 <b> 공유</b> 버튼으로 조원들에게 게임 코드를 전송하세요.</div>
  <div id="matches-area" style="padding-top:6px"></div>
 </div>
 
 <!-- ══ 점수 입력 ══ -->
 <div class="pg" id="pg-score">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-matches')" aria-label="이전 화면">‹</button><span class="bar-title" id="score-bar-title"> 점수 입력</span><span class="bar-sub" id="score-bar-sub"></span><button onclick="toggleTip('tip-score')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-score')">도움말</button></div><div id="tip-score" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">조장만 점수를 입력할 수 있습니다(총무/회장 예외). 홀별 타수 입력 → 저장 → 모두 완료되면 포인트 결과를 확인하세요.</div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-matches')" aria-label="이전 화면">‹</button><span class="bar-title" id="score-bar-title"> 점수 입력</span><div class="bar-actions"><span class="bar-sub" id="score-bar-sub"></span><button onclick="toggleTip('tip-score')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-score')">도움말</button></div></div><div id="tip-score" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">조장만 점수를 입력할 수 있습니다(총무/회장 예외). 홀별 타수 입력 → 저장 → 모두 완료되면 포인트 결과를 확인하세요.</div>
  <div id="score-auth-box"></div>
  <div id="score-controls"></div>
  <div class="bubble"><span class="bubble-ico"></span><span id="score-help">조장만 점수를 입력할 수 있어요.</span></div>
@@ -1772,7 +1772,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
 <!-- ══ 정산 결과 ══ -->
 <div class="pg" id="pg-result">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-matches')" aria-label="이전 화면">‹</button><span class="bar-title" id="result-title"> 포인트 결과</span><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-result')">도움말</button></div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-matches')" aria-label="이전 화면">‹</button><span class="bar-title" id="result-title"> 포인트 결과</span><div class="bar-actions"><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-result')">도움말</button></div></div>
  <div id="result-summary" class="result-summary" aria-live="polite"></div>
  <div id="result-settle-area"></div>
  <div id="result-total-area"></div>
@@ -1800,9 +1800,9 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg" id="pg-matching">
  <div class="bar">
  <button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button>
- <span class="bar-title"> 파트너 찾기</span>
+ <span class="bar-title"> 파트너 찾기</span><div class="bar-actions">
  <button onclick="toggleTip('tip-matching-info')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">? 설명</button>
- <button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div>
+ <button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div></div>
  <div id="tip-matching-info" style="display:none;background:var(--o5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--o2);line-height:1.6">
  혼자 또는 소수로 구장에 오셨나요? 같이 칠 파트너를 찾아보세요!<br>신청하면 같은 구장·시간대 신청자 목록에 표시됩니다.
  </div>
@@ -1958,7 +1958,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg" id="pg-ranking">
- <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 누적 랭킹</span><button onclick="toggleTip('tip-ranking')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div><div id="tip-ranking" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">전체 경기의 누적 기록입니다. 평균 타수가 낮을수록, 누적 포인트가 높을수록 상위에 랭크됩니다.</div>
+ <div class="bar"><button type="button" class="bar-back" onclick="go('pg-home')" aria-label="이전 화면">‹</button><span class="bar-title"> 누적 랭킹</span><div class="bar-actions"><button onclick="toggleTip('tip-ranking')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button></div></div><div id="tip-ranking" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">전체 경기의 누적 기록입니다. 평균 타수가 낮을수록, 누적 포인트가 높을수록 상위에 랭크됩니다.</div>
  <div class="bubble"><span class="bubble-ico"></span>평균 타수 낮을수록, 누적 수익 높을수록 상위 랭킹이에요.</div>
  <div id="ranking-area" style="padding-top:6px"></div>
 </div>
