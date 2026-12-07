@@ -7,6 +7,12 @@ module.exports=C.wrap(async(req,res)=>{
  const db=C.db(),ready=(await db.query("select to_regclass('public.platform_organizations') is not null as ready"))[0]?.ready;
  if(!ready)return C.send(res,503,{error:'platform_setup_pending'});
  const user=C.readSession(req),admin=user?await C.isAdmin(user):false;
+ if(req.method==='GET'&&action==='export'){
+  if(!user)throw C.fail('login_required',401);
+  const row=(await db.query('select state from platform_organizations where id=$1',[id]))[0];if(!row)throw C.fail('not_found',404);
+  if(!['owner','admin'].includes(P.role(row.state,user.id)))throw C.fail('forbidden',403);
+  res.statusCode=200;res.setHeader('Content-Type','text/csv; charset=utf-8');res.setHeader('Content-Disposition','attachment; filename="PARKDA-club-games.csv"');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');return res.end(P.csv(row.state));
+ }
  if(req.method==='GET'&&action==='result'){
   const row=(await db.query('select state from platform_organizations where id=$1',[id]))[0];
   const game=row?.state.games.find(g=>g.publicToken&&g.publicToken===url.searchParams.get('token'));
