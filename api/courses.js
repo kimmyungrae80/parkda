@@ -9,8 +9,7 @@ function present(c) {
   const today=new Date().toISOString().slice(0,10);
   return {...c,certifications:certs.map(x=>({...x,current_status:validCert(x,today)?'valid':x.valid_until && x.valid_until<today?'expired':'validity_unknown'})),certification_status:certs.some(x=>validCert(x,today))?'valid':'unknown'};
 }
-module.exports=wrap('public',async(req,res)=>{
-  if(req.method!=='GET') return send(res,405,{error:'method_not_allowed'});
+async function getCatalogue(){
   const merged=new Map(catalogue.map(c=>[c.id,c]));
   let sync='not_configured';
   if(process.env.COURSE_SYNC_SUPABASE_URL && process.env.COURSE_SYNC_ANON_KEY) {
@@ -35,6 +34,11 @@ module.exports=wrap('public',async(req,res)=>{
       }
     } catch(e) { console.warn('community_catalogue_unavailable'); }
   }
-  return send(res,200,{courses:Array.from(merged.values()).map(present),sync});
+  return {courses:Array.from(merged.values()).map(present),sync};
+}
+module.exports=wrap('public',async(req,res)=>{
+ if(req.method!=='GET')return send(res,405,{error:'method_not_allowed'});
+ return send(res,200,await getCatalogue());
 });
+module.exports.getCatalogue=getCatalogue;
 module.exports.present=present;

@@ -10,11 +10,11 @@ const orderRow = { status: 'requested', amount: pay.PRICES.plans.club_pro.monthl
 (async () => {
   const realKey = process.env.TOSS_SECRET_KEY;
   delete process.env.TOSS_SECRET_KEY;
-  let r = await pay.confirm({ body: { paymentKey: 'p', orderId: 'o1', amount: 14900 }, store: memStore({ o1: orderRow }) });
+  let r = await pay.confirm({ body: { paymentKey: 'p', orderId: 'o1', amount: pay.PRICES.plans.club_pro.monthly }, store: memStore({ o1: orderRow }) });
   check('키 없으면 503 (서버 설정 필요)', r.status === 503);
 
   process.env.TOSS_SECRET_KEY = 'live_sk_THIS_IS_NOT_REAL_123';
-  r = await pay.confirm({ body: { paymentKey: 'p', orderId: 'o1', amount: 14900 }, store: memStore({ o1: orderRow }) });
+  r = await pay.confirm({ body: { paymentKey: 'p', orderId: 'o1', amount: pay.PRICES.plans.club_pro.monthly }, store: memStore({ o1: orderRow }) });
   check('실결제 키(live_)는 거부', r.status === 503 && r.body.error === 'live_key_refused');
 
   process.env.TOSS_SECRET_KEY = 'test_sk_TEST_ONLY_000000';
@@ -24,13 +24,13 @@ const orderRow = { status: 'requested', amount: pay.PRICES.plans.club_pro.monthl
   r = await pay.confirm({ body: { paymentKey: 'pk1', orderId: 'o1', amount: 1 }, store: memStore(rows), fetchImpl: fetchOk });
   check('브라우저가 보낸 금액이 서버 기록과 다르면 거부', r.status === 400 && r.body.error === 'amount_mismatch' && calls === 0);
 
-  r = await pay.confirm({ body: { paymentKey: 'pk1', orderId: 'o1', amount: 14900 }, store: memStore(rows), fetchImpl: fetchOk });
+  r = await pay.confirm({ body: { paymentKey: 'pk1', orderId: 'o1', amount: pay.PRICES.plans.club_pro.monthly }, store: memStore(rows), fetchImpl: fetchOk });
   check('정상 승인 → done', r.status === 200 && r.body.status === 'done' && calls === 1);
-  r = await pay.confirm({ body: { paymentKey: 'pk1', orderId: 'o1', amount: 14900 }, store: memStore(rows), fetchImpl: fetchOk });
+  r = await pay.confirm({ body: { paymentKey: 'pk1', orderId: 'o1', amount: pay.PRICES.plans.club_pro.monthly }, store: memStore(rows), fetchImpl: fetchOk });
   check('같은 주문 중복 승인 요청은 재호출 없이 처리', r.body.duplicate === true && calls === 1);
 
   rows = { o2: { ...orderRow } };
-  r = await pay.confirm({ body: { paymentKey: 'pk2', orderId: 'o2', amount: 14900 }, store: memStore(rows),
+  r = await pay.confirm({ body: { paymentKey: 'pk2', orderId: 'o2', amount: pay.PRICES.plans.club_pro.monthly }, store: memStore(rows),
     fetchImpl: async () => resp(false, { code: 'REJECT_CARD_PAYMENT' }) });
   check('토스 승인 실패 → failed 기록', r.status === 402 && rows.o2.status === 'failed');
 
@@ -44,7 +44,7 @@ const orderRow = { status: 'requested', amount: pay.PRICES.plans.club_pro.monthl
     fetchImpl: async () => resp(false, {}) });
   check('웹훅: 토스 조회 실패 시 상태를 바꾸지 않음', r.status === 502 && rows.o4.status === 'requested');
 
-  check('가격은 테스트 가설 14,900원 (실과금 아님)', pay.PRICES.plans.club_pro.status === 'test_hypothesis');
+  check('가격 가설은 동호회당 9,900원이며 청구 비활성', pay.PRICES.plans.club_pro.status === 'test_hypothesis' && pay.PRICES.plans.club_pro.monthly === 9900 && pay.PRICES.billing_enabled === false);
   if (realKey) process.env.TOSS_SECRET_KEY = realKey; else delete process.env.TOSS_SECRET_KEY;
   console.log(`\npayments tests: PASS ${pass} / FAIL ${fail}`);
   process.exit(fail ? 1 : 0);

@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⛳ PARKDA</title>
+<title>파크골프장 찾기·대회정보·경기관리 | PARKDA 파크다</title>
+<meta name="description" content="전국 파크골프장을 찾고 대회 정보를 확인하세요. 함께치기와 조편성·점수 기록까지, 파크골프 종합플랫폼 PARKDA.">
+<link rel="canonical" href="https://www.parkda.co.kr/">
+<meta name="robots" content="index,follow">
 
 <!-- PWA -->
 <link rel="manifest" href="/manifest.json">
@@ -13,9 +16,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PARKDA">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta property="og:title" content="⛳ PARKDA 파크골프">
-<meta property="og:description" content="경기 생성·조편성·점수입력·정산 한번에!">
-<meta property="og:url" content="https://parkda.co.kr">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="파크골프 종합플랫폼 | PARKDA 파크다">
+<meta property="og:description" content="전국 구장찾기, 파크골프 대회정보, 함께치기와 경기관리까지 PARKDA에서 만나보세요.">
+<meta property="og:url" content="https://www.parkda.co.kr/">
+<meta property="og:image" content="https://www.parkda.co.kr/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1184,7 +1190,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
  <section class="home-sec" aria-labelledby="sec-more">
  <h2 class="pd-editorial-more-heading" id="sec-more">파크골프를 더 즐겁게.</h2><p class="home-feature-lead">대회의 설렘부터 함께하는 라운드, 경기 뒤 한 끼까지.</p><p class="home-feature-swipe">옆으로 넘겨 둘러보세요.</p>
- <ul class="home-feature-grid"><li><button class="home-feature-card" type="button" onclick="go('pg-tournaments')"><span class="home-feature-media"><img src="assets/home/tournaments-editorial.webp" alt="파크골프 경기에 집중하는 시니어 선수의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>전국 대회 정보</b><span>예정·진행 중·종료 대회와 공식 안내</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-video')"><span class="home-feature-media"><img id="home-video-thumb" src="assets/dafun/generated/media.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>파크골프 영상</b><span id="home-video-caption">대회·레슨·장비 영상 모아보기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="homeFood()"><span class="home-feature-media"><img src="assets/home/food-editorial.webp" alt="라운드 뒤 식사를 표현한 한식 상차림 이미지" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>구장 주변 맛집</b><span id="home-food-basis">구장을 선택하고 주변 음식점 찾기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-club')"><span class="home-feature-media"><img src="assets/home/club-pro-editorial.webp" alt="기록을 함께 살펴보는 동호회 운영 모임의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">기능 미리보기</span></span><span class="home-feature-copy"><b>Club Pro</b><span>회원·출석·회비 관리 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-clubs')"><span class="home-feature-media"><img src="assets/home/clubs-editorial.webp" alt="함께 라운드를 즐기는 시니어 동호회원들의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">기능 미리보기</span></span><span class="home-feature-copy"><b>동호회</b><span>가입·공지·정기모임 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li> </ul>
+ <ul class="home-feature-grid"><li><button class="home-feature-card" type="button" onclick="go('pg-tournaments')"><span class="home-feature-media"><img src="assets/home/tournaments-editorial.webp" alt="파크골프 경기에 집중하는 시니어 선수의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>전국 대회 정보</b><span>예정·진행 중·종료 대회와 공식 안내</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="go('pg-video')"><span class="home-feature-media"><img id="home-video-thumb" src="assets/dafun/generated/media.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>파크골프 영상</b><span id="home-video-caption">대회·레슨·장비 영상 모아보기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="homeFood()"><span class="home-feature-media"><img src="assets/home/food-editorial.webp" alt="라운드 뒤 식사를 표현한 한식 상차림 이미지" width="640" height="360" loading="lazy" decoding="async"></span><span class="home-feature-copy"><b>구장 주변 맛집</b><span id="home-food-basis">구장을 선택하고 주변 음식점 찾기</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="location.href='/pricing/'"><span class="home-feature-media"><img src="assets/home/club-pro-editorial.webp" alt="기록을 함께 살펴보는 동호회 운영 모임의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">무료 체험</span></span><span class="home-feature-copy"><b>Club Pro</b><span>회원·출석·회비 관리 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li><li><button class="home-feature-card" type="button" onclick="location.href='/platform/'"><span class="home-feature-media"><img src="assets/home/clubs-editorial.webp" alt="함께 라운드를 즐기는 시니어 동호회원들의 콘셉트 이미지" width="640" height="360" loading="lazy" decoding="async"><span class="home-feature-badge">함께 기록</span></span><span class="home-feature-copy"><b>동호회</b><span>가입·공지·정기모임 기능</span><span class="home-feature-cta">자세히 보기 <span aria-hidden="true">↗</span></span></span></button></li> </ul>
  </section>
 
  <section class="home-sec mk-home" aria-labelledby="sec-market">
@@ -1423,7 +1429,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pg hub" id="pg-clubs">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>동호회</h2><button class="help-btn" type="button" onclick="openHelp('pg-clubs')">도움말</button></div>
  <div class="hub-pad">
- <p class="hub-msg hub-demo" data-public-mode="clubs">기능 미리보기 · 가입·공지·모임은 이 기기에만 저장됩니다.</p>
+ <section class="hub-box"><h3>온라인 동호회</h3><p>다른 기기에서도 회원·일정·공지·경기 기록을 함께 관리하세요.</p><a class="hub-act hub-act-g" href="/platform/">서버 동호회 열기</a><a class="hub-act" href="/pricing/">이용요금 안내</a></section><details><summary>이 기기에 남아 있는 이전 체험 기록</summary><p class="hub-msg hub-demo" data-public-mode="clubs">기능 미리보기 · 가입·공지·모임은 이 기기에만 저장됩니다.</p>
  <div id="club-list" class="hub-list"></div>
  <form class="hub-box" onsubmit="createClub(event)">
  <h3 class="hub-sub">동호회 만들기</h3>
@@ -1432,6 +1438,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <label class="hub-field">소개 <input id="club-intro" class="hub-input" maxlength="200"></label>
  <button class="hub-btn-big" type="submit">동호회 만들기</button>
  </form>
+ </details>
  </div>
 </div>
 
@@ -1602,7 +1609,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 
 <div class="pg hub" id="pg-club">
  <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>동호회 운영자 Club Pro</h2><button class="help-btn" type="button" onclick="openHelp('pg-club')">도움말</button></div>
- <div class="hub-pad" id="pro-body"></div>
+ <div class="hub-pad"><section class="hub-box"><h3>Club Pro · 승인형 무료 체험</h3><p>기본 경기관리는 계속 무료. 운영진 승인 후 회원·출석·회비 기록을 서버에서 관리합니다.</p><a class="hub-act hub-act-g" href="/platform/">동호회에서 체험 신청</a><a class="hub-act" href="/pricing/">이용요금 안내</a></section><details><summary>이 기기의 기능 미리보기</summary><div id="pro-body"></div></details></div>
 </div>
 
 <div class="pg" id="pg-create">
@@ -1783,7 +1790,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
   <div class="card-hd">결과 공유</div>
   <div style="padding:12px 14px">
     <button class="btn result-kakao" type="button" onclick="kakaoShareResult()">카카오톡으로 결과 공유</button>
-    <button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="copyResultLink()">결과 링크 복사</button>
+    <button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="copyResultLink()">결과 링크 복사</button><button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="connectClubResult()">동호회에 결과 연결</button>
     <p id="share-status" class="hub-vs" role="status" aria-live="polite" style="margin:10px 0 0"></p>
     <details class="share-preview"><summary>공유 내용 미리보기</summary><pre id="share-box" class="share-box"></pre></details>
     <div id="result-copy-btn-wrap" style="margin-top:10px"></div>
@@ -2234,6 +2241,8 @@ async function kakaoHandleRedirect() {
     if (!r.ok) throw new Error('auth_' + r.status);
     const me = await r.json();
     applyKakaoProfile(me.id, me.nickname);
+    const platformReturn=sessionStorage.getItem('pd_platform_return');
+    if(platformReturn){sessionStorage.removeItem('pd_platform_return');const target=new URL(platformReturn,location.origin);if(target.origin===location.origin&&target.pathname==='/platform/'){location.assign(target.href);return;}}
     const tournamentReturn=sessionStorage.getItem('pd_international_return');
     if(tournamentReturn){sessionStorage.removeItem('pd_international_return');const target=new URL(tournamentReturn,location.origin);if(target.origin===location.origin&&/^\/international\/(?:index\.html)?$/.test(target.pathname)){location.assign(target.href);return;}}
 
@@ -3555,6 +3564,7 @@ function renderResultSummary(m) {
       <ol class="rs-list">${rows}</ol>
     </div></div>`;
 }
+function connectClubResult(){const m=S.matches[S.mid];if(!m)return;const players=m.players.map(name=>({name,scores:(m.sd?.[name]||[]).slice(0,m.holes).map(Number)}));if(players.some(p=>p.scores.length!==m.holes||p.scores.some(v=>!Number.isInteger(v)||v<1||v>30))){toast('모든 홀의 점수를 입력한 뒤 연결해 주세요');return;}try{sessionStorage.setItem('pd_club_result_import',JSON.stringify({sourceGameId:m.id,title:m.title,courseId:m.courseId||null,courseName:m.course,date:m.date,players}));location.href='/platform/';}catch{toast('결과를 임시 보관하지 못했습니다. 브라우저 저장 공간을 확인해 주세요');}}
 function resultLink(m) { return `${location.origin}${location.pathname}?game=${m.code}`; }
 function setShareStatus(t) { const el = document.getElementById('share-status'); if (el) el.textContent = t; }
 function kakaoShareResult() {
@@ -3673,8 +3683,8 @@ function renderMy() {
     <h2 class="hub-h2" style="margin:0">${escHtml(S.user.name)}님</h2>
     <p class="hub-vs" style="margin:0">${escHtml(S.user.club ? S.user.club + (S.user.region ? ' · ' + S.user.region : '') : (S.user.role || '일반회원'))}</p>
     <button class="hub-btn-big" type="button" onclick="needLogin('pg-mgmt')">경기 관리</button>
-    <button class="hub-btn-ghost" type="button" onclick="go('pg-clubs')">동호회</button>
-    <button class="hub-btn-ghost" type="button" onclick="go('pg-club')">Club Pro 안내</button>
+    <button class="hub-btn-ghost" type="button" onclick="location.href='/platform/'">동호회</button>
+    <a class="hub-btn-ghost" href="/pricing/">이용요금 안내</a>
     <button class="hub-btn-ghost" type="button" onclick="go('pg-guide')">사용방법</button>
     <button class="hub-btn-ghost" type="button" onclick="doLogout()">로그아웃</button>`;
   renderCommunityAccount();
