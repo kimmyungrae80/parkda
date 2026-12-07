@@ -54,3 +54,7 @@ module.exports=C.wrap(async(req,res)=>{
  try{await db.query('select platform_save($1,$2,$3::jsonb,$4)',[id,row.revision,JSON.stringify(next),action]);}catch(e){if(e.message?.includes('revision_conflict'))throw C.fail('revision_conflict',409);throw e;}
  return C.send(res,200,{ok:true});
 },'platform');
+
+// Keep the public game URL while sharing one deployment function on the free plan.
+const platformHandler=module.exports;
+module.exports=(req,res)=>{const u=new URL(req.url,'https://'+req.headers.host);return u.pathname==='/api/games'||u.searchParams.get('service')==='games'?require('../lib/server/game-api')(req,res):platformHandler(req,res);};

@@ -1718,7 +1718,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
  <div class="gc-url" id="gc-url"></div>
  <p class="gc-storage-note" id="gc-storage-note"></p>
  <div class="gc-btns">
- <button class="gc-btn gc-copy" onclick="copyCode()"> 코드 복사</button>
+ <button class="gc-btn gc-copy" type="button" onclick="openOnlineGame()">온라인 초대·참가 승인</button><button class="gc-btn gc-copy" onclick="copyCode()"> 코드 복사</button>
  <button class="gc-btn gc-kakao" onclick="shareKakao()"> 카톡 공유</button>
  </div>
  </div>
@@ -1740,7 +1740,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <!-- ══ 점수 입력 ══ -->
 <div class="pg" id="pg-score">
  <div class="bar"><button type="button" class="bar-back" onclick="go('pg-matches')" aria-label="이전 화면">‹</button><span class="bar-title" id="score-bar-title"> 점수 입력</span><div class="bar-actions"><span class="bar-sub" id="score-bar-sub"></span><button onclick="toggleTip('tip-score')" style="background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.9);cursor:pointer;margin-right:4px">?</button><button class="bar-home" type="button" onclick="go('pg-home')" aria-label="홈으로">홈</button><button class="help-btn" type="button" onclick="openHelp('pg-score')">도움말</button></div></div><div id="tip-score" style="display:none;background:var(--g5);border-radius:10px;padding:10px 12px;margin:6px 14px;font-size:13px;color:var(--g2);line-height:1.6">조장만 점수를 입력할 수 있습니다(총무/회장 예외). 홀별 타수 입력 → 저장 → 모두 완료되면 포인트 결과를 확인하세요.</div>
- <div id="score-auth-box"></div>
+ <div id="score-tools"></div><div id="score-auth-box"></div>
  <div id="score-controls"></div>
  <div class="bubble"><span class="bubble-ico"></span><span id="score-help">조장만 점수를 입력할 수 있어요.</span></div>
 
@@ -1790,7 +1790,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
   <div class="card-hd">결과 공유</div>
   <div style="padding:12px 14px">
     <button class="btn result-kakao" type="button" onclick="kakaoShareResult()">카카오톡으로 결과 공유</button>
-    <button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="copyResultLink()">결과 링크 복사</button><button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="connectClubResult()">동호회에 결과 연결</button>
+    <button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="copyResultLink()">결과 링크 복사</button><button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="shareResultImage()">결과 이미지 만들기</button><button class="btn btn-gray" type="button" style="margin-top:10px;width:100%" onclick="connectClubResult()">동호회에 결과 연결</button>
     <p id="share-status" class="hub-vs" role="status" aria-live="polite" style="margin:10px 0 0"></p>
     <details class="share-preview"><summary>공유 내용 미리보기</summary><pre id="share-box" class="share-box"></pre></details>
     <div id="result-copy-btn-wrap" style="margin-top:10px"></div>
@@ -2042,7 +2042,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <script src="config/client.js"></script>
 <script src="lib/club-logic.js"></script>
 <script src="lib/meeting-logic.js"></script>
-<script src="lib/score-logic.js"></script>
+<script src="lib/score-logic.js"></script><script src="/lib/field-ui.js"></script><script src="/lib/result-image.js"></script><script src="/lib/online-game-client.js"></script>
 <script src="lib/pro-logic.js"></script>
 <script src="lib/market-logic.js"></script>
 <script src="lib/market-ui.js"></script>
@@ -2241,6 +2241,7 @@ async function kakaoHandleRedirect() {
     if (!r.ok) throw new Error('auth_' + r.status);
     const me = await r.json();
     applyKakaoProfile(me.id, me.nickname);
+    const fieldReturn=sessionStorage.getItem('pd_field_return');if(fieldReturn){sessionStorage.removeItem('pd_field_return');const target=new URL(fieldReturn,location.origin);if(target.origin===location.origin&&['/play/','/international/register.html','/reminders/'].includes(target.pathname)){location.assign(target.href);return;}}
     const platformReturn=sessionStorage.getItem('pd_platform_return');
     if(platformReturn){sessionStorage.removeItem('pd_platform_return');const target=new URL(platformReturn,location.origin);if(target.origin===location.origin&&target.pathname==='/platform/'){location.assign(target.href);return;}}
     const tournamentReturn=sessionStorage.getItem('pd_international_return');
@@ -2713,6 +2714,7 @@ function renderCourse(c) {
         ${courseDetailRow('홀 수',c.holes ? c.holes+'홀'+(c.course_count ? ' · '+c.course_count+'코스' : '') : '')}
         ${courseDetailRow('이용료',c.fee)}
         ${courseDetailRow('휴장일',c.closed_days)}
+        <dt>예약 알림</dt><dd><a href="/reminders/?course=${encodeURIComponent(c.id)}">캘린더에 예약 오픈 알림 추가</a></dd>
         ${c.reservation_url ? `<dt>예약 링크</dt><dd><a href="${escHtml(safeUrl(c.reservation_url))}" target="_blank" rel="noopener noreferrer">예약하기 ↗</a></dd>` : ''}
         ${courseDetailRow('운영 주체',c.operator)}
         ${courseDetailRow('주차',c.parking)}
@@ -3531,7 +3533,7 @@ function logScoreDiffs(m, players, hr, before) {
 function renderScoreControls() {
   const box = document.getElementById('score-controls'); if (!box) return;
   const m = S.matches[S.mid]; if (!m) { box.innerHTML = ''; return; }
-  const isCreator = m.by === S.user?.name;
+  const isCreator = m.serverId?m.serverOwner:m.by === S.user?.name;
   const pauseBtn = isCreator ? `<button class="btn btn-gray btn-sm" onclick="togglePause()">${m.paused ? ' 경기 재개' : ' 경기 중단'}</button>` : '';
   const hist = `<button class="btn btn-gray btn-sm" onclick="toggleScoreLog()"> 수정 이력 (${(m.scoreLog || []).length})</button>`;
   box.innerHTML = `<div class="btn-row" style="padding:0 14px 8px">${m.paused ? '<span class="auth-box"> 중단된 경기입니다. 재개 후 저장할 수 있어요.</span> ' : ''}${pauseBtn} ${hist}</div>
@@ -3565,7 +3567,7 @@ function renderResultSummary(m) {
     </div></div>`;
 }
 function connectClubResult(){const m=S.matches[S.mid];if(!m)return;const players=m.players.map(name=>({name,scores:(m.sd?.[name]||[]).slice(0,m.holes).map(Number)}));if(players.some(p=>p.scores.length!==m.holes||p.scores.some(v=>!Number.isInteger(v)||v<1||v>30))){toast('모든 홀의 점수를 입력한 뒤 연결해 주세요');return;}try{sessionStorage.setItem('pd_club_result_import',JSON.stringify({sourceGameId:m.id,title:m.title,courseId:m.courseId||null,courseName:m.course,date:m.date,players}));location.href='/platform/';}catch{toast('결과를 임시 보관하지 못했습니다. 브라우저 저장 공간을 확인해 주세요');}}
-function resultLink(m) { return `${location.origin}${location.pathname}?game=${m.code}`; }
+function resultLink(m) { if(m.serverId)return location.origin+'/play/?code='+m.code+(m.serverResultToken?'&result='+m.serverResultToken:'');return `${location.origin}${location.pathname}?game=${m.code}`; }
 function setShareStatus(t) { const el = document.getElementById('share-status'); if (el) el.textContent = t; }
 function kakaoShareResult() {
   const m = S.matches[S.mid]; if (!m) return;
@@ -3583,8 +3585,9 @@ function kakaoShareResult() {
   }
   copyText(`${text}\n${link}`, '카카오 공유를 열 수 없어 결과 내용을 복사했어요. 카카오톡에 붙여넣으세요.');
 }
-function copyResultLink() {
+async function copyResultLink() {
   const m = S.matches[S.mid]; if (!m) return;
+  if(m.serverId&&!m.serverResultToken){if(!m.serverOwner){toast('공개 결과 링크는 경기 운영자가 발급합니다.');return;}try{const shared=await PARKDA_GAME_SYNC.request('share-result',{},m.serverId);m.serverResultToken=shared.invite.resultToken;}catch{toast('결과 공유 주소를 발급하지 못했습니다.');return;}}
   copyText(resultLink(m), '결과 링크를 복사했어요.');
 }
 function copyText(txt, okMsg) {
@@ -3615,7 +3618,7 @@ function toggleScoreLog() {
 function renderFinalArea() {
   const box = document.getElementById('final-area'); if (!box) return;
   const m = S.matches[S.mid]; if (!m) { box.innerHTML = ''; return; }
-  const isCreator = m.by === S.user?.name;
+  const isCreator = m.serverId?m.serverOwner:m.by === S.user?.name;
   let body = '';
   if (m.final) {
     body = `<ul class="hub-ul">${m.final.rows.map(r => `<li>${r.rank}위 · ${escHtml(r.id)} · 총 ${r.total}타</li>`).join('')}</ul>
@@ -3725,15 +3728,15 @@ function renderScoreFocus() {
       <div class="sf-hole"><b>${h + 1}</b><span>홀</span><small>PAR ${par}</small></div>
       <button type="button" class="sf-nav" onclick="moveHole(1)" ${h >= m.holes - 1 ? 'disabled' : ''} aria-label="다음 홀">다음 ›</button>
     </div>
-    <ul class="sf-list">${rows}</ul>
+    <ul class="sf-list">${rows}</ul><div class="nav-two"><button type="button" class="hub-act" onclick="undoFieldScore()">직전 입력 취소</button><button type="button" class="hub-act" onclick="fillHolePar()">이 홀 모두 파</button></div>
     <p class="sf-status" id="save-status" data-kind="${_saveKind}" role="status" aria-live="polite">${escHtml(status)}</p>`;
 }
 function moveHole(d) {
   const m = S.matches[S.mid]; if (!m) return;
   if (canEdit()) collectScores();
   S.curHole = Math.max(0, Math.min(m.holes - 1, (S.curHole || 0) + d));
-  const half = m.holes === 18 ? Math.floor(S.curHole / 9) : 0;
-  if (m.holes === 18 && half !== S.ch) switchHalf(half); else renderScoreTbl();
+  const half = Math.floor(S.curHole / 9);
+  if (half !== S.ch) switchHalf(half); else renderScoreTbl();
 }
 function bumpScore(p, delta) {
   const m = S.matches[S.mid]; if (!m) return;
@@ -3742,11 +3745,12 @@ function bumpScore(p, delta) {
   if (m.final && !m.editApproval) { toast('확정된 결과예요. 총무 승인 후 수정할 수 있어요'); return; }
   collectScores();  // 입력창에 적힌 값을 먼저 반영 (아직 저장 전 값 보존)
   const h = S.curHole || 0;
-  if (m.holes === 18 && Math.floor(h / 9) !== S.ch) switchHalf(Math.floor(h / 9));
+  if (Math.floor(h / 9) !== S.ch) switchHalf(Math.floor(h / 9));
   if (!m.sd[p]) m.sd[p] = Array(m.holes).fill(0);
   const before = m.sd[p].slice();
   const cur = +m.sd[p][h] || 0;
   m.sd[p][h] = Math.min(20, Math.max(1, (cur || m.par[h]) + delta));
+  PARKDA_FIELD.remember({gameId:m.id,player:p,hole:h,from:cur||null,to:m.sd[p][h]});
   logScoreDiffs(m, [p], [h], { [p]: before });
   renderScoreTbl();
   scheduleAutoSave();
@@ -3764,7 +3768,7 @@ async function autoSaveNow() {
   collectScores();
   const t = new Date(), pz = n => String(n).padStart(2, '0'), at = `${pz(t.getHours())}:${pz(t.getMinutes())}`;
   // 서버 연결이 켜져 있을 때만 '서버에 저장 중'을 보인다. 데모(기본)에서는 항상 이 기기 저장만 한다.
-  setSaveStatus(SB_OK() ? '서버에 저장 중…' : '이 기기에 저장 중…', 'pend');
+  setSaveStatus((m.serverId||SB_OK()) ? '서버에 저장 중…' : '이 기기에 저장 중…', 'pend');
   let result = 'failed';
   try { result = await saveMatch(m); afterScoreSave(m); } catch (e) { result = 'failed'; }
   if (result === 'server') setSaveStatus(`서버에 저장됨 · ${at}`, 'ok');
@@ -3776,12 +3780,12 @@ document.addEventListener('click', e => {
   if (b && !b.disabled) bumpScore(b.dataset.p, +b.dataset.sf);
 });
 /* 경기관리 허브: 내 경기를 진행 중 / 완료로 나눠 보여준다 (기존 경기 데이터 그대로 읽음) */
-function canDeleteOwnMatch(m){return !!(m&&S.user&&!SB_OK()&&(m.creatorPhone?m.creatorPhone===S.user.phone:m.by===S.user.name));}
+function canDeleteOwnMatch(m){if(m?.serverId)return PARKDA_GAME_SYNC.belongs(m)&&m.serverOwner===true;return !!(m&&S.user&&!SB_OK()&&(m.creatorPhone?m.creatorPhone===S.user.phone:m.by===S.user.name));}
 function deletedMatch(m){return !!(m?.deletedAt||m?.code&&lsGet('match_'+m.code)?.deletedAt);}
 function isMatchDone(m) { return m.status === 'done' || !!m.final; }
 function myMatches() {
   const me = S.user ? S.user.name : null;
-  return Object.values(S.matches || {}).filter(m => m && !deletedMatch(m) && (m.by === me || (m.players || []).includes(me)))
+  return Object.values(S.matches || {}).filter(m => m && !deletedMatch(m) && (m.serverId ? (PARKDA_GAME_SYNC.belongs(m)&&(m.serverOwner || m.serverPlayer)) : (m.by === me || (m.players || []).includes(me))))
     .sort((a, b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')));
 }
 function mgmtCardHtml(m) {
@@ -3796,7 +3800,10 @@ function mgmtCardHtml(m) {
     <div class="hub-acts">${action}<button class="hub-act" type="button" onclick="S.mid='${m.id}';renderGroupsPage();go('pg-groups')">조편성 보기</button>${canDeleteOwnMatch(m)?`<button class="hub-act match-delete" type="button" onclick="delMatch('${m.id}')">경기 삭제</button>`:''}</div>
   </article>`;
 }
+let onlineListAt=0,onlineListBusy=false;
 function renderMgmt() {
+  const reminder=document.getElementById('mgmt-reminder');if(!reminder){const header=document.getElementById('mgmt-running');if(header)header.insertAdjacentHTML('beforebegin','<p id="mgmt-reminder"><a href="/reminders/">즐겨찾기 구장 예약 알림</a></p>');}
+  if(!onlineListBusy&&Date.now()-onlineListAt>10000){onlineListBusy=true;onlineListAt=Date.now();PARKDA_GAME_SYNC.list().then(games=>{for(const game of games){const old=S.matches[game.id];if(!old||JSON.stringify(old.sd)===JSON.stringify(old.serverBase?.sd)){S.matches[game.id]=game;lsSet('match_'+game.code,game);}}renderMgmt();}).finally(()=>onlineListBusy=false);}
   const run = document.getElementById('mgmt-running'), done = document.getElementById('mgmt-done');
   if (!run || !done) return;
   const list = myMatches();
@@ -3982,6 +3989,7 @@ function go(id, opts) {
   if (id === 'pg-groups' && S.mid && S.matches[S.mid]) renderGroupsPage();
   if (id === 'pg-ranking')     renderRanking();
   if (id === 'pg-matching')    renderMatching();
+  if(id!=='pg-score')PARKDA_FIELD.stop();
   if (id === 'pg-create')      initCourseRegion();
   if (id === 'pg-venues')      renderRegionOptions('venue-region', true);
   if (id === 'pg-together')    { if(!S.user)setTgTab('list');renderRegionOptions('tg-region', true); renderTogether(); }
@@ -4090,7 +4098,7 @@ async function doLogout() {
   if (!confirm('로그아웃 하시겠어요?')) return;
   try { const r = await fetch('/api/community?action=logout',{method:'POST'}); if(!r.ok) throw new Error(); }
   catch(e) { toast('로그아웃을 다시 시도해 주세요'); return; }
-  lsSet('user', null); S.user = null; _afterLogin = null;
+  PARKDA_GAME_SYNC.reset();for(const [id,m]of Object.entries(S.matches))if(m.serverId)delete S.matches[id];lsSet('user', null); S.user = null; _afterLogin = null;
   go('pg-home', { replace: true });  // 로그아웃 후에는 공개 홈 (로그인 화면으로 보내지 않음)
   toast('로그아웃했어요');
 }
@@ -4101,6 +4109,7 @@ async function joinGame() {
   if (code.length !== 4) { toast('4자리 코드를 입력해 주세요'); return; }
 
   toast('경기 찾는 중...');
+  const online=await PARKDA_GAME_SYNC.lookup(code);if(online){location.href='/play/?code='+encodeURIComponent(code);return;}
 
   // 1. 로컬에서 먼저 찾기
   let match = Object.values(S.matches).find(m => m.code === code);
@@ -4260,6 +4269,7 @@ function _relativeDate(d) {
 
 
 async function createMatch() {
+  if(createCourseLoading){toast('모임 구장을 불러오고 있어요. 잠시 후 다시 눌러주세요.');return;}
   const title  = V('c-title').trim();
   const date   = V('c-date');
   const course = V('c-course').trim() || '미지정';
@@ -4268,13 +4278,14 @@ async function createMatch() {
   const custom = +V('c-unit-custom');
   const unit   = custom > 0 ? custom : +QV('input[name="unit"]:checked') || 100;
   if (!title) { toast('경기 이름을 입력하세요 '); return; }
-  const players = parsePlayers(V('c-players'));
+  const fromMeeting=meetingGameDraft&&V('c-players')===meetingGameDraft.players.join('\n');
+  const players = fromMeeting?meetingGameDraft.players:parsePlayers(V('c-players'));
   if (players.length < 2) { toast('참가자를 2명 이상 입력하세요 '); return; }
 
   const id   = 'M' + Date.now().toString(36).toUpperCase();
   const code = makeUniqueCode();
   const par  = holes === 9 ? [...PAR9] : holes === 18 ? [...PAR18] : holes === 27 ? [...PAR27] : [...PAR36];
-  const groups = makeGroups(players, gs);
+  const groups = fromMeeting&&meetingGameDraft.groups?.length?meetingGameDraft.groups.map((players,i)=>({no:i+1,players,leader:players[0]})):makeGroups(players, gs);
 
   S.matches[id] = {
     id, title, date, course, courseId:document.getElementById('c-course').dataset.courseId || null, holes, gs, players, groups, par, unit, code,
@@ -4284,8 +4295,8 @@ async function createMatch() {
     by: S.user?.name || '',creatorPhone:S.user?.phone || ''
   };
   S.mid = id;
-  await saveMatch(S.matches[id]); // 개별 저장
-  await addToMyList(code);         // 내 경기 목록에 등록 (기기간 동기화)
+  await saveMatch(S.matches[id],{publish:true}); // 새 경기는 서버 세션이 확인되면 온라인 저장
+  await addToMyList(S.matches[id].code);if(fromMeeting){sessionStorage.removeItem('pd_meeting_game_draft');meetingGameDraft=null;}         // 내 경기 목록에 등록 (기기간 동기화)
   renderGroupsPage();
   go('pg-groups');
 }
@@ -4315,26 +4326,22 @@ function parsePlayers(raw) {
   return res;
 }
 function makeGroups(players, gs) {
-  const arr = [...players].sort(() => Math.random() - .5);
-  const n = Math.ceil(arr.length / gs), res = [];
-  for (let i = 0; i < n; i++) {
-    const gp = arr.slice(i * gs, (i + 1) * gs);
-    res.push({ no: i + 1, players: gp, leader: gp[0] });
-  }
-  return res;
+ const arr=[...players];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+ const groups=Array.from({length:Math.ceil(arr.length/gs)},(_,i)=>({no:i+1,players:[],leader:''}));arr.forEach((p,i)=>groups[i%groups.length].players.push(p));for(const g of groups)g.leader=g.players[0];return groups;
 }
 
 /* ══ 게임코드 공유 ══ */
 function renderGamecode() {
   const m = S.matches[S.mid]; if (!m) return;
   const baseUrl = location.origin + location.pathname;
-  const url = `${baseUrl}?game=${m.code}`;
+  const url = m.serverId?location.origin+'/play/?code='+m.code:`${baseUrl}?game=${m.code}`;
   document.getElementById('gc-code').textContent = m.code;
   document.getElementById('gc-url').textContent = url;
-  document.getElementById('gc-storage-note').textContent = SB_OK() ? '참가자 이름으로 로그인한 뒤 코드로 참가합니다.' : '이 기기의 참가 미리보기 코드입니다. 다른 기기에는 경기가 공유되지 않습니다.';
+  document.getElementById('gc-storage-note').textContent = m.serverId?'온라인 경기입니다. 참가자는 카카오 로그인 후 운영자 승인을 받아 입력합니다.':SB_OK() ? '참가자 이름으로 로그인한 뒤 코드로 참가합니다.' : '이 기기의 참가 미리보기 코드입니다. 다른 기기에는 경기가 공유되지 않습니다.';
 }
 function copyCode() {
   const m = S.matches[S.mid]; if (!m) return;
+  if(m.serverId){copyText(m.title+'\n'+location.origin+'/play/?code='+m.code,'온라인 참가 주소를 복사했습니다.');return;}
   const baseUrl = location.origin + location.pathname;
   const txt = ` PARKDA 경기 참가\n\n경기: ${m.title}\n게임코드: ${m.code}\n\n${SB_OK() ? '아래 링크를 클릭하거나 코드를 입력하세요' : '이 기기에서만 참가 미리보기가 가능합니다'}\n${baseUrl}?game=${m.code}`;
   navigator.clipboard?.writeText(txt).then(() => toast(' 복사됐어요! 카톡에 붙여넣으세요'))
@@ -4343,6 +4350,7 @@ function copyCode() {
 }
 function shareKakao() {
   const m = S.matches[S.mid]; if (!m) return;
+  if(m.serverId){copyText(m.title+'\n'+location.origin+'/play/?code='+m.code,'온라인 참가 주소를 복사했습니다.');return;}
   const baseUrl = location.origin + location.pathname;
   const txt = ` PARKDA 경기 참가\n\n ${m.title}\n ${m.date}   ${m.course}\n ${m.players.length}명 · ${m.holes}홀 · ${m.unit}P/타\n\n 게임코드: ${m.code}\n ${baseUrl}?game=${m.code}\n\n${SB_OK() ? 'PARKDA 앱에서 참가자 이름으로 로그인 후 코드를 입력하세요.' : '이 기기에서만 참가를 미리 볼 수 있습니다. 다른 기기에는 공유되지 않습니다.'}`;
   navigator.clipboard?.writeText(txt).then(() => toast(' 카톡 공유용 텍스트 복사됐어요!'))
@@ -4375,7 +4383,7 @@ function renderGroupsPage() {
 /* 조편성 수정: 참가자 조 이동, 조장 지정, 확정. 점수는 이름 기준이라 이동해도 그대로 유지된다. */
 function renderGroupEdit(m) {
   const box = document.getElementById('group-edit'); if (!box) return;
-  const locked = !!m.groupsConfirmed;
+  const locked = !!m.groupsConfirmed||m.serverId&&(!m.serverOwner||!PARKDA_GAME_SYNC.belongs(m));
   const rows = m.groups.map((g, gi) => `<div class="gedit-group"><h4 class="hub-sub">${g.no}조</h4>
      ${g.players.map(p => `<div class="gedit-row"><span class="gedit-name">${escHtml(p)}${p === g.leader ? ' · 조장' : ''}</span>
        <label class="hub-sr" for="mv-${escHtml(p)}">${escHtml(p)} 조 선택</label>
@@ -4394,8 +4402,9 @@ function renderGroupEdit(m) {
        ${locked ? '<button class="btn btn-gray" type="button" onclick="setGroupsConfirmed(false)">확정 취소</button>' : '<button class="btn btn-green" type="button" onclick="setGroupsConfirmed(true)">조편성 확정</button>'}
      </div></div></div>`;
 }
-function moveMember(p, toIdx) {
+async function moveMember(p, toIdx) {
   const m = S.matches[S.mid]; if (!m) return;
+  if(m.serverId&&(!m.serverOwner||!PARKDA_GAME_SYNC.belongs(m))){toast('경기 운영자만 조편성을 수정할 수 있어요');return;}const before=JSON.parse(JSON.stringify(m));
   if (m.groupsConfirmed) { toast('조편성이 확정되어 바꿀 수 없어요'); renderGroupsPage(); return; }
   const from = m.groups.findIndex(g => g.players.includes(p));
   if (from < 0 || from === toIdx || !m.groups[toIdx]) return;
@@ -4404,17 +4413,19 @@ function moveMember(p, toIdx) {
   if (m.groups[from].leader === p) m.groups[from].leader = m.groups[from].players[0];
   m.groups[toIdx].players.push(p);
   if (!m.groups[toIdx].leader) m.groups[toIdx].leader = p;
-  saveMatch(m); renderGroupsPage(); toast(`${p} 님을 ${m.groups[toIdx].no}조로 옮겼어요`);
+  if(await saveMatch(m)==='failed'){Object.assign(m,before);renderGroupsPage();toast('조편성을 서버에 저장하지 못했습니다. 다시 시도해 주세요.');return;} renderGroupsPage(); toast(`${p} 님을 ${m.groups[toIdx].no}조로 옮겼어요`);
 }
-function setLeader(gi, name) {
+async function setLeader(gi, name) {
   const m = S.matches[S.mid]; if (!m || m.groupsConfirmed) return;
+  if(m.serverId&&(!m.serverOwner||!PARKDA_GAME_SYNC.belongs(m))){toast('경기 운영자만 조편성을 수정할 수 있어요');return;}const before=JSON.parse(JSON.stringify(m));
   if (!m.groups[gi].players.includes(name)) return;
-  m.groups[gi].leader = name; saveMatch(m); renderGroupsPage(); toast(`${name} 님이 조장이에요`);
+  m.groups[gi].leader = name; if(await saveMatch(m)==='failed'){Object.assign(m,before);renderGroupsPage();toast('조편성을 서버에 저장하지 못했습니다. 다시 시도해 주세요.');return;} renderGroupsPage(); toast(`${name} 님이 조장이에요`);
 }
-function setGroupsConfirmed(on) {
+async function setGroupsConfirmed(on) {
   const m = S.matches[S.mid]; if (!m) return;
+  if(m.serverId&&(!m.serverOwner||!PARKDA_GAME_SYNC.belongs(m))){toast('경기 운영자만 조편성을 수정할 수 있어요');return;}const before=JSON.parse(JSON.stringify(m));
   if (on && m.groups.some(g => g.players.length < 1)) { toast('빈 조가 있어요'); return; }
-  m.groupsConfirmed = !!on; saveMatch(m); renderGroupsPage();
+  m.groupsConfirmed = !!on; if(await saveMatch(m)==='failed'){Object.assign(m,before);renderGroupsPage();toast('조편성을 서버에 저장하지 못했습니다. 다시 시도해 주세요.');return;} renderGroupsPage();
   toast(on ? '조편성을 확정했어요' : '확정을 취소했어요');
 }
 document.addEventListener('change', e => {
@@ -4423,11 +4434,12 @@ document.addEventListener('change', e => {
   const ld = e.target.closest('[data-ld]');
   if (ld) setLeader(Number(ld.dataset.ld), ld.value);
 });
-function reshuffle() {
+async function reshuffle() {
   const m = S.matches[S.mid]; if (!m) return;
-  m.groups = makeGroups(m.players, m.gs);
+  if(m.serverId&&(!m.serverOwner||!PARKDA_GAME_SYNC.belongs(m))){toast('경기 운영자만 조편성을 수정할 수 있어요');return;}const before=JSON.parse(JSON.stringify(m));
   if (m.groupsConfirmed) { toast('확정된 조편성은 다시 섞을 수 없어요'); return; }
-  saveMatch(S.matches[S.mid]); renderGroupsPage(); toast(' 다시 섞었어요!');
+  m.groups = makeGroups(m.players, m.gs);
+  if(await saveMatch(m)==='failed'){Object.assign(m,before);renderGroupsPage();toast('조편성을 서버에 저장하지 못했습니다. 다시 시도해 주세요.');return;} renderGroupsPage(); toast(' 다시 섞었어요!');
 }
 function changeLeader(gi) {
   const m = S.matches[S.mid]; if (!m) return;
@@ -4448,8 +4460,8 @@ function openScore(mid) {
   // 접근 권한 체크: 생성자, 참가자, 관리자만
   const myName  = S.user?.name;
   const isAdmin   = lsGet('admin_ok') === true;
-  const isCreator = m.by === myName;
-  const isMember  = m.players?.includes(myName);
+  const isCreator = m.serverId?m.serverOwner===true:m.by === myName;
+  const isMember  = m.serverId?!!m.serverPlayer:m.players?.includes(myName);
   if (!isAdmin && !isCreator && !isMember) {
     toast(' 이 경기의 참가자만 점수를 볼 수 있어요');
     return;
@@ -4464,6 +4476,7 @@ function openScore(mid) {
   renderGroupTabs(); renderAuthBox(); renderScoreTbl();
   updateParSummary();
   go('pg-score');
+  PARKDA_FIELD.mount(document.getElementById('score-tools'));
 }
 function renderGroupTabs() {
   const m = S.matches[S.mid];
@@ -4486,12 +4499,13 @@ function switchGroup(i) {
 }
 function switchHalf(h) {
   S.ch = h;
-  document.getElementById('ht-0').classList.toggle('on', h === 0);
-  document.getElementById('ht-1').classList.toggle('on', h === 1);
+  if(Math.floor((S.curHole||0)/9)!==h)S.curHole=h*9;
+  document.querySelectorAll('[id^=ht-]').forEach((el,i)=>el.classList.toggle('on',i===h));
   renderScoreTbl();
 }
 function canEdit() {
   const m = S.matches[S.mid], g = m?.groups[S.cg];
+  if(m?.serverId)return PARKDA_GAME_SYNC.belongs(m)&&(m.serverOwner===true||(m.serverScoreGroups||[]).includes(String(g?.no)));
   const isAdmin   = lsGet('admin_ok') === true;
   const isCreator = m?.by === S.user?.name; // 경기 생성자
   const isLeader  = g?.leader === S.user?.name; // 해당 조 조장
@@ -4620,6 +4634,7 @@ function safeUrl(v){ const u = String(v ?? ''); const m = {' ':'%20','\'':'%27',
 function safeId(v){ const u = String(v ?? ''); return /^[A-Za-z0-9_-]{6,20}$/.test(u) ? u : ''; }
 function esc(s) { return s.replace(/[^가-힣a-zA-Z0-9]/g, '_'); }
 function onSI(el) {
+  const game=S.matches[S.mid];if(game)PARKDA_FIELD.remember({gameId:game.id,player:el.dataset.p,hole:Number(el.dataset.h),from:game.sd?.[el.dataset.p]?.[Number(el.dataset.h)]||null,to:Number(el.value)||null});
   if (!canEdit()) { el.value = ''; toast('조장만 입력할 수 있어요 '); return; }
   const v = +el.value, par = S.matches[S.mid].par[+el.dataset.h];
   el.className = 'sinp';
@@ -4631,7 +4646,7 @@ function onSI(el) {
 function updLive() {
   const m = S.matches[S.mid]; if (!m) return;
   const g = m.groups[S.cg]; if (!g) return;
-  const sh = m.holes === 18 ? S.ch * 9 : 0;
+  const sh = S.ch * 9;
   const hr = Array.from({ length: 9 }, (_, i) => sh + i);
   const parT = hr.reduce((s, h) => s + m.par[h], 0);
   const pairs = [];
@@ -4706,7 +4721,7 @@ async function saveScore() {
     }
   }
 
-  await saveMatch(S.matches[S.mid]);
+  if(await saveMatch(S.matches[S.mid])==='failed'){toast('저장을 완료하지 못했습니다. 입력은 보관했습니다.');return;}
   afterScoreSave(S.matches[S.mid]);
   renderFinalArea();
   toast(' 저장됐어요!');
@@ -4771,17 +4786,17 @@ function openResult(mid) {
   // 권한 체크: 생성자 또는 참가자만 정산 결과 열람 가능
   const myName  = S.user?.name;
   const isAdmin = lsGet('admin_ok') === true;
-  const isCreator = m.by === myName;
-  const isMember  = m.players?.includes(myName);
+  const isCreator = m.serverId?m.serverOwner:m.by === myName;
+  const isMember  = m.serverId?PARKDA_GAME_SYNC.belongs(m)&&!!m.serverPlayer:m.players?.includes(myName);
   if (!isAdmin && !isCreator && !isMember) {
     toast(' 이 경기의 참가자만 정산 결과를 볼 수 있어요');
     return;
   }
-  m.status = 'done'; saveMatch(S.matches[S.mid]);
+  // Viewing results does not finalize or modify a game.
   document.getElementById('result-title').textContent = ` ${m.title} 포인트 결과`;
   const H = m.holes, par = m.par, parT = par.slice(0, H).reduce((a,b)=>a+b,0), unit = m.unit||100;
   const sd = m.sd || {};
-  const halves = H===18 ? [{idx:0,label:' 전반 1~9홀'},{idx:1,label:' 후반 10~18홀'}] : [{idx:0,label:' 9홀 포인트'}];
+  const halves=Array.from({length:Math.ceil(H/9)},(_,idx)=>({idx,label:(idx*9+1)+'~'+Math.min(H,(idx+1)*9)+'홀 포인트'}));
 
   // ── 9홀별 정산 ──
   let sHtml = '';
@@ -4946,7 +4961,7 @@ async function delManual(i){const m=S.matches[S.mid];m.manualLogs.splice(i,1);aw
 
 /* ══ 경기 목록 ══ */
 function renderMatches() {
-  const allMs   = Object.values(S.matches).filter(m=>!deletedMatch(m)).reverse();
+  const allMs   = Object.values(S.matches).filter(m=>!deletedMatch(m)&&(!m.serverId||PARKDA_GAME_SYNC.belongs(m))).reverse();
   const el      = document.getElementById('matches-area');
   const myName  = S.user?.name;
   const isAdmin = lsGet('admin_ok') === true;
@@ -4954,8 +4969,8 @@ function renderMatches() {
   // 내 경기 = 내가 만든 경기 + 내가 참가자로 등록된 경기만
   const ms = allMs.filter(m => {
     if (isAdmin) return true;
-    const isCreator = m.by === myName;
-    const isMember  = m.players?.includes(myName);
+    const isCreator = m.serverId?m.serverOwner:m.by === myName;
+    const isMember  = m.serverId?PARKDA_GAME_SYNC.belongs(m)&&!!m.serverPlayer:m.players?.includes(myName);
     return isCreator || isMember;
   });
 
@@ -4971,15 +4986,15 @@ function renderMatches() {
   };
 
   // 내가 만든 경기 / 참가한 경기 그룹 분리
-  const myCreated  = ms.filter(m => m.by === myName || isAdmin);
-  const myJoined   = ms.filter(m => m.by !== myName && m.players?.includes(myName));
+  const myCreated  = ms.filter(m => m.serverId?m.serverOwner:m.by === myName || isAdmin);
+  const myJoined   = ms.filter(m => m.serverId?!m.serverOwner&&!!m.serverPlayer:m.by !== myName && m.players?.includes(myName));
 
   const renderCard = (m) => {
     const done      = m.sd && Object.keys(m.sd).length > 0;
     const ts        = done ? calcTotalSettle(m) : {};
     const top       = Object.entries(ts).sort((a,b)=>b[1]-a[1])[0];
-    const isCreator = m.by === myName || isAdmin;
-    const isMember  = m.players?.includes(myName);
+    const isCreator = m.serverId?m.serverOwner:m.by === myName || isAdmin;
+    const isMember  = m.serverId?PARKDA_GAME_SYNC.belongs(m)&&!!m.serverPlayer:m.players?.includes(myName);
     const isLeader  = m.groups?.some(g => g.leader === myName);
     // 점수 입력 권한: 생성자 또는 해당 조 조장
     const canScore  = isCreator || isLeader;
@@ -5028,6 +5043,7 @@ function renderMatches() {
 }
 function shareMatch(id) {
   const m = S.matches[id]; if (!m) return;
+  if(m.serverId){copyText(m.title+'\n'+location.origin+'/play/?code='+m.code,'온라인 참가 주소를 복사했습니다.');return;}
   const baseUrl = location.origin + location.pathname;
   const txt = ` PARKDA 경기 참가\n\n ${m.title}\n ${m.date}   ${m.course}\n ${m.players.length}명 · ${m.holes}홀 · ${m.unit}P/타\n\n 게임코드: ${m.code}\n ${baseUrl}?game=${m.code}\n\n${SB_OK() ? 'PARKDA 앱에서 참가자 이름으로 로그인 후 코드를 입력하세요.' : '이 기기에서만 참가를 미리 볼 수 있습니다. 다른 기기에는 공유되지 않습니다.'}`;
   navigator.clipboard?.writeText(txt).then(()=>toast(' 복사됐어요! 카톡에 붙여넣으세요')).catch(()=>fbCopy(txt));
@@ -5038,7 +5054,7 @@ async function delMatch(id) {
  if(!canDeleteOwnMatch(m)){toast('이 기기에 저장된 본인 경기만 삭제할 수 있어요');return;}
  if(!await PARKDA_CONFIRM({title:'경기 삭제',detail:'"'+m.title+'"\n내 경기 목록과 코드 조회에서 제외됩니다.'}))return;
  const tombstone={...m,status:'deleted',deletedAt:new Date().toISOString()};
- const result=await dbSave('match_'+m.code,tombstone);
+ const result=m.serverId?await saveMatch(tombstone,{deleting:true}):await dbSave('match_'+m.code,tombstone);
  if(result==='failed'){lsSet('match_'+m.code,m);toast('삭제 저장을 확인하지 못했어요. 다시 시도해 주세요');return;}
  delete S.matches[id];
  const myKey='my_'+(S.user?.phone||'guest'),savedList=lsGet(myKey),myList=(Array.isArray(savedList)?savedList:[]).filter(c=>c!==m.code);await dbSave(myKey,myList);
@@ -5050,7 +5066,7 @@ async function delMatch(id) {
 /* ══ 랭킹 ══ */
 function renderRanking() {
   const stats = {};
-  Object.values(S.matches).forEach(m => {
+  Object.values(S.matches).filter(m=>!m.serverId||PARKDA_GAME_SYNC.belongs(m)).forEach(m => {
     const sd = m.sd||{}, ts = calcTotalSettle(m);
     m.players.forEach(p => {
       const sc = (sd[p]||[]).slice(0,m.holes);
@@ -5667,12 +5683,12 @@ function onCourseSelect() {
 }
 
 // 사용자 지역 자동 선택 (renderCreate 호출 시)
-function initCourseRegion() {
-  const regionSel = document.getElementById('c-region-sel');
-  if (regionSel && S.user?.region) {
-    regionSel.value = S.user.region;
-  }
-  loadCourseVenues();
+let meetingGameDraft=null,createCourseLoading=false;
+async function initCourseRegion() {
+ let imported=false;try{const raw=sessionStorage.getItem('pd_meeting_game_draft');if(raw){meetingGameDraft=JSON.parse(raw);if(!Array.isArray(meetingGameDraft.players)||meetingGameDraft.players.length>200)throw Error();imported=true;document.getElementById('c-title').value=meetingGameDraft.title;document.getElementById('c-date').value=meetingGameDraft.date;document.getElementById('c-players').value=meetingGameDraft.players.join('\n');}}catch{meetingGameDraft=null;}
+ const regionSel=document.getElementById('c-region-sel');if(regionSel&&S.user?.region)regionSel.value=S.user.region;
+ const button=document.querySelector('#pg-create button[onclick="createMatch()"]');createCourseLoading=imported;if(imported&&button)button.disabled=true;await loadCourseVenues();
+ if(imported){const f=document.getElementById('c-course'),sel=document.getElementById('c-venue-sel');f.value=meetingGameDraft.courseName;f.dataset.courseId=meetingGameDraft.courseId||'';const found=[...sel.options].find(o=>o.dataset.courseId===meetingGameDraft.courseId&&meetingGameDraft.courseId);if(found){sel.value=found.value;onCourseSelect();}else document.getElementById('c-course-wrap').style.display='block';document.getElementById('c-venue-search').value=meetingGameDraft.courseName;document.getElementById('c-course-candidates').hidden=true;document.getElementById('c-course-status').textContent='모임에서 선택한 구장: '+meetingGameDraft.courseName;}createCourseLoading=false;if(button)button.disabled=false;
 }
 
 
@@ -5756,14 +5772,14 @@ async function loadMyMatches() {
 
 async function loadMatchByCode(code) {
   // 코드로 단일 경기 조회 (조원 참가용)
-  const m=await dbLoad('match_'+code,null);return m&&!deletedMatch(m)?m:null;
+  const online=await PARKDA_GAME_SYNC.load(code);if(online)return online;const m=await dbLoad('match_'+code,null);return m&&!deletedMatch(m)?m:null;
 }
 
-async function saveMatch(m) {
-  if(deletedMatch(m)){toast('삭제된 경기는 저장할 수 없어요');return 'failed';}
-  // 단일 경기 저장. 반환: 'local' | 'server' | 'failed' (dbSave 참고)
-  S.matches[m.id] = m;
-  return await dbSave('match_' + m.code, m);
+async function saveMatch(m,options={}) {
+  if(deletedMatch(m)&&!options.deleting){toast('삭제된 경기는 저장할 수 없어요');return 'failed';}
+  S.matches[m.id]=m;
+  if(m.serverId||options.publish){lsSet('match_'+m.code,m);try{if(m.serverId)await PARKDA_GAME_SYNC.sync(m);else{const who=await PARKDA_GAME_SYNC.health();if(who.ready&&who.authenticated)await PARKDA_GAME_SYNC.publish(m);else return await dbSave('match_'+m.code,m);}lsSet('match_'+m.code,m);return 'server';}catch(e){setSaveStatus(e.message==='score_conflict'?'다른 기기와 점수가 다릅니다. 온라인 경기 화면에서 비교 후 저장하세요.':'서버에 저장하지 못했습니다. 입력은 이 기기에 보관했습니다.','err');return 'failed';}}
+  return await dbSave('match_'+m.code,m);
 }
 
 async function addToMyList(code) {
@@ -5778,6 +5794,11 @@ async function addToMyList(code) {
 }
 function copyShare(){const t=document.getElementById('share-box').textContent;navigator.clipboard?.writeText(t).then(()=>toast(' 복사됐어요!')).catch(()=>fbCopy(t));if(!navigator.clipboard)fbCopy(t);}
 function fbCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
+
+async function openOnlineGame(){const m=S.matches[S.mid];if(!m)return;if(m.serverId){location.href='/play/?code='+m.code;return;}try{await PARKDA_GAME_SYNC.publish(m);lsSet('match_'+m.code,m);renderGamecode();location.href='/play/?code='+m.code;}catch(e){if(e.message==='login_required'){toast('온라인 초대는 카카오 로그인 후 사용할 수 있습니다. 로그인 후 이 경기에서 다시 눌러주세요.');go('pg-login');}else toast('온라인 경기 연결을 완료하지 못했습니다. 기존 기록은 그대로 보관했습니다.');}}
+function shareResultImage(){const m=S.matches[S.mid];if(!m)return;const result=PD_SCORE.standings(scoreGame(m));PARKDA_RESULT_IMAGE.open({title:m.title,date:m.date,course:m.course,final:!!m.final,rows:result.rows.map(r=>({rank:r.total==null?null:r.rank,name:r.id,total:r.total,scores:(m.sd[r.id]||[]).slice(0,m.holes)}))});}
+function undoFieldScore(){const m=S.matches[S.mid];if(!m||!canEdit()||m.paused||m.final&&!m.editApproval)return;const change=PARKDA_FIELD.undo(m.id);if(!change){toast('취소할 입력이 없습니다.');return;}m.sd[change.player]||=Array(m.holes).fill(0);m.sd[change.player][change.hole]=change.from||0;S.curHole=change.hole;S.ch=Math.floor(change.hole/9);renderScoreTbl();scheduleAutoSave();toast('직전 입력을 되돌렸습니다.');}
+async function fillHolePar(){const m=S.matches[S.mid],g=m?.groups[S.cg];if(!m||!g||!canEdit()||m.paused||m.final&&!m.editApproval)return;const h=S.curHole||0;if(!await PARKDA_CONFIRM({title:'이 홀 모두 파',detail:g.players.join(', ')+' 선수의 '+(h+1)+'홀을 PAR '+m.par[h]+'타로 입력합니다. 확인한 점수에만 적용하세요.',confirmLabel:'확인하고 입력',tone:'normal'}))return;collectScores();for(const p of g.players){m.sd[p]||=Array(m.holes).fill(0);PARKDA_FIELD.remember({gameId:m.id,player:p,hole:h,from:m.sd[p][h]||null,to:m.par[h]});m.sd[p][h]=m.par[h];}renderScoreTbl();scheduleAutoSave();}
 function V(id){return document.getElementById(id)?.value||'';}
 function QV(sel){return document.querySelector(sel)?.value||'';}
 function dafunShowPartners() {

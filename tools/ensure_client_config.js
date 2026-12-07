@@ -4,12 +4,13 @@ const root=path.resolve(__dirname,'..'),config=path.join(root,'config/client.js'
 if(!fs.existsSync(config))fs.writeFileSync(config,'window.PARKDA_CONFIG={env:"public",supabaseUrl:"",supabaseAnonKey:""};\n');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const block of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(block[1].trim())new vm.Script(block[1]);
-for(const file of ['config/public-services.js','lib/public-flows.js','lib/market-ui.js','assets/community-ui.js','international/app.js','international/invite.js','platform/app.js','lib/international.js','lib/international-storage.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
+for(const file of ['config/public-services.js','lib/public-flows.js','lib/market-ui.js','assets/community-ui.js','international/app.js','international/invite.js','platform/app.js','play/app.js','reminders/app.js','international/register.js','lib/reservation-calendar.js','lib/field-ui.js','lib/result-image.js','lib/online-game-client.js','lib/international.js','lib/international-storage.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
 const out=path.join(root,'public'),marker=path.join(out,'.parkda-build');
 if(fs.existsSync(marker))fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 for(const file of ['index.html','sw.js','manifest.json','icon-192.png','icon-512.png','parkda-toss.css'])fs.copyFileSync(path.join(root,file),path.join(out,file));
-for(const folder of ['assets','fonts','config','international','platform','pricing','admin'])fs.cpSync(path.join(root,folder),path.join(out,folder),{recursive:true});
+for(const folder of ['assets','fonts','config','international','platform','pricing','admin','play','reminders'])fs.cpSync(path.join(root,folder),path.join(out,folder),{recursive:true});
+fs.mkdirSync(path.join(out,'assets/vendor'),{recursive:true});fs.copyFileSync(path.join(root,'node_modules/qrcode-generator/dist/qrcode.js'),path.join(out,'assets/vendor/qrcode.js'));
 fs.mkdirSync(path.join(out,'lib'),{recursive:true});
 for(const file of fs.readdirSync(path.join(root,'lib')))if(file.endsWith('.js'))fs.copyFileSync(path.join(root,'lib',file),path.join(out,'lib',file));
 fs.mkdirSync(path.join(out,'data/verified'),{recursive:true});
