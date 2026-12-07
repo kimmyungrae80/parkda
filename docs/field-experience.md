@@ -20,7 +20,7 @@
 ## 검증
 
 - `npm run build`
-- `node --test tests/unit/*.test.js` (53개)
+- `node --test tests/unit/*.test.js` (54개)
 - `node tests/db/online-games.mjs` (격리 API 29회)
 - `node tests/db/registration.mjs` (격리 API 16회)
 - `node tests/db/platform.mjs` (격리 검사 56회)
