@@ -1173,7 +1173,7 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 <div class="pd-editorial-service-heading"><h2>오늘은 무엇을 할까요?</h2><p>필요한 서비스를 바로 이용해 보세요.</p></div>
 <nav class="svc-grid" aria-label="핵심 서비스">
  <button class="svc svc-venue" type="button" onclick="go('pg-venues')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><span class="svc-t">구장찾기</span><span class="svc-d">지역별 구장 위치와 정보</span></button>
- <button class="svc svc-meet" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="svc-t">함께치기</span><span class="svc-d">모임 기능 미리보기</span></button>
+ <button class="svc svc-meet" type="button" onclick="go('pg-together')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="svc-t">모임 만들기</span><span class="svc-d">함께 모집 · 내 그룹 초대</span></button>
  <button class="svc svc-mgmt" type="button" onclick="needLogin('pg-mgmt')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><span class="svc-t">경기관리</span><span class="svc-d">조편성·점수·결과 <span class="hub-lock">로그인</span></span></button>
  <button class="svc svc-market" type="button" onclick="go('pg-market')"><span class="svc-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-t">파크다 용품</span><span class="svc-d">판매 준비 중 · 용품 이용 안내</span></button>
 
@@ -1394,28 +1394,30 @@ html,body,button,input,select,textarea{font-family:'Pretendard','Noto Sans KR',s
 </div>
 
 <div class="pg hub" id="pg-together">
- <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>함께 치기</h2><button class="help-btn" type="button" onclick="openHelp('pg-together')">도움말</button></div>
+ <div class="hub-bar"><button class="hub-back" onclick="go('pg-home')">‹ 홈</button><h2>모임</h2><button class="help-btn" type="button" onclick="openHelp('pg-together')">도움말</button></div>
  <div class="hub-pad">
- <p class="hub-msg hub-demo" data-public-mode="meetings">기능 미리보기 · 이 기기에만 저장되며 다른 사용자와 공유되지 않습니다.</p>
+ <p class="hub-note">새로운 사람과 함께 치거나, 내 그룹을 링크로 초대하세요.</p>
+ <div class="meeting-choices"><button type="button" onclick="openSharedMeetingCreate('public')"><b>함께 칠 사람 모집</b><span>지역의 다른 골퍼와 함께 · 2~4명</span></button><button type="button" onclick="openSharedMeetingCreate('private')"><b>내 그룹과 치기</b><span>친구·동호회에 카카오톡 초대 · 최대 200명</span></button></div>
  <div class="hub-toggle" role="tablist">
  <button id="tg-tab-list" class="hub-tab on" onclick="setTgTab('list')">모임 보기</button>
- <button id="tg-tab-create" class="hub-tab" onclick="setTgTab('create')">모임 만들기</button>
+ <button id="tg-tab-create" class="hub-tab" onclick="openSharedMeetingCreate()">모임 만들기</button>
  </div>
  <div id="tg-view-list">
  <div class="hub-search">
  <label class="hub-sr" for="tg-region">지역</label>
  <select id="tg-region" class="hub-input" onchange="renderTogether()"></select>
  </div>
- <div id="tg-list" class="hub-list"></div>
+ <div class="hub-acts" id="meeting-list-modes"><button class="hub-act" onclick="setMeetingListMode('public')">공개 모집</button><button class="hub-act" onclick="setMeetingListMode('private')">내 그룹</button></div><p id="meeting-feedback" role="status" aria-live="polite"></p><div id="tg-list" class="hub-list"></div><div id="legacy-meetings"></div>
  </div>
  <div id="tg-view-create" hidden>
  <p id="tg-form-status" class="hub-note" role="status"></p>
  <form id="tg-form" class="hub-box" onsubmit="createMeeting(event)" oninput="saveTgDraft()" onchange="saveTgDraft()">
+ <fieldset class="meeting-mode"><legend>어떻게 함께 칠까요?</legend><label><input type="radio" name="meeting-mode" value="public" checked onchange="setMeetingMode('public')"> 함께 칠 사람 모집</label><label><input type="radio" name="meeting-mode" value="private" onchange="setMeetingMode('private')"> 내 그룹과 치기</label></fieldset><p class="hub-note" id="meeting-mode-note"></p>
  <label class="hub-field">모임 이름 <input id="tg-title" class="hub-input" maxlength="40" required></label>
  <div class="hub-field"><label for="tg-search">구장 검색</label><div class="course-search-control"><input id="tg-search" class="hub-input" type="search" role="combobox" aria-label="모임 구장 검색" aria-controls="tg-course-suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="구장명·지역·주소 입력" required oninput="if(!event.isComposing)scheduleTgCourseSearch()" oncompositionstart="clearTimeout(tgCourseTimer);++tgCourseVersion" oncompositionend="scheduleTgCourseSearch()" onkeydown="tgCourseKey(event)"><button type="button" onclick="clearTimeout(tgCourseTimer);renderTgCourses(++tgCourseVersion)" aria-label="모임 구장 검색 실행">검색</button></div><div class="course-candidates" id="tg-course-suggestions" role="listbox" aria-label="모임 구장 후보" hidden></div><p id="tg-course-selected" class="course-picked" hidden></p><select id="tg-venue" hidden aria-hidden="true" tabindex="-1"></select></div>
  <label class="hub-field">날짜 <input id="tg-date" class="hub-input" type="date" required></label>
  <label class="hub-field">시간 <input id="tg-time" class="hub-input" placeholder="예: 오전 8시"></label>
- <label class="hub-field">모집 인원 (2~4명) <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
+ <label class="hub-field"><span id="meeting-cap-label">모집 인원 (나 포함 2~4명)</span> <input id="tg-cap" class="hub-input" type="number" min="2" max="4" value="4" required></label>
  <label class="hub-field">메모 (선택) <input id="tg-memo" class="hub-input" maxlength="200"></label>
  <button class="hub-btn-big" type="submit">모임 만들기</button>
  </form>
@@ -2246,6 +2248,7 @@ async function kakaoHandleRedirect() {
     if(tournamentReturn){sessionStorage.removeItem('pd_international_return');const target=new URL(tournamentReturn,location.origin);if(target.origin===location.origin&&/^\/international\/(?:index\.html)?$/.test(target.pathname)){location.assign(target.href);return;}}
 
     const returnHash = sessionStorage.getItem('pd_community_return');
+    if(sessionStorage.getItem('pd_shared_meeting_return')){const back=sessionStorage.getItem('pd_shared_meeting_return');sessionStorage.removeItem('pd_shared_meeting_return');if(/^#\/together(?:\?|$)/.test(back)){history.replaceState(null,'',back);await openCourseFromHash();if(sessionStorage.getItem('pd_shared_meeting_create')){const mode=sessionStorage.getItem('pd_shared_meeting_create');sessionStorage.removeItem('pd_shared_meeting_create');await openSharedMeetingCreate(mode);}return;}}
     if (returnHash && /^#\/course\/[\w-]+$/.test(returnHash)) {
       sessionStorage.removeItem('pd_community_return');
       history.replaceState(null, '', returnHash);
@@ -2972,7 +2975,7 @@ let _tgDraftOwner=null,_tgFormVersion=0;
 const TG_DRAFT_FIELDS=['title','search','venue','date','time','cap','memo'];
 function saveTgDraft(){
   const owner=S.user?.phone||_tgDraftOwner;if(!owner)return;
-  const draft={};TG_DRAFT_FIELDS.forEach(k=>draft[k]=document.getElementById('tg-'+k).value);
+  const draft={mode:document.querySelector('input[name="meeting-mode"]:checked')?.value||'public'};TG_DRAFT_FIELDS.forEach(k=>draft[k]=document.getElementById('tg-'+k).value);
   try{sessionStorage.setItem('pd_tg_draft_'+owner,JSON.stringify(draft));}catch{}
 }
 function setTgTab(t) {
@@ -2983,7 +2986,7 @@ function setTgTab(t) {
     document.getElementById('tg-tab-' + x).classList.toggle('on', x === t);
     document.getElementById('tg-view-' + x).hidden = x !== t;
   });
-  if (t === 'create') fillTgForm();
+  if (t === 'create') return fillTgForm();
 }
 async function fillTgForm() {
   const sel=document.getElementById('tg-venue'),owner=S.user?.phone;if(!sel||!owner)return;
@@ -2996,6 +2999,7 @@ async function fillTgForm() {
     parkdaSetSelectOptions(sel,courses,'등록 구장 없음',c=>String(c.id));sel.value=selected;
     document.getElementById('tg-date').min=PARKDA_FLOW.today();
     let draft;try{draft=JSON.parse(sessionStorage.getItem('pd_tg_draft_'+owner)||'null');}catch{}
+    if(draft?.mode&&window.setMeetingMode)setMeetingMode(draft.mode);
     if(draft&&typeof draft==='object')TG_DRAFT_FIELDS.forEach(k=>{if(typeof draft[k]==='string')document.getElementById('tg-'+k).value=draft[k];});
     document.getElementById('tg-search').setCustomValidity(sel.value?'':'검색 결과에서 구장을 선택해 주세요.');
     const picked=courses.find(c=>String(c.id)===sel.value);if(picked)showCoursePicked('tg-course-selected',picked);else document.getElementById('tg-course-selected').hidden=true;
@@ -3030,6 +3034,7 @@ function tgCourseKey(e){
 }
 function meetAll() { return demoGet(DK.meets, []); }
 async function renderTogether() {
+  if(window.MEETUP_UI)return renderSharedMeetings();
   const list = document.getElementById('tg-list');
   if (!list) return;
   const region = document.getElementById('tg-region').value;
@@ -3079,6 +3084,7 @@ function tgCardHtml(m) {
   </article>`;
 }
 function createMeeting(e) {
+  if(window.MEETUP_UI)return createSharedMeeting(e);
   e.preventDefault();
   if (!S.user) { saveTgDraft();setTgTab('list');returnToTgLogin();return; }
   const title = document.getElementById('tg-title').value.trim();
@@ -3831,11 +3837,12 @@ const GUIDE = {
     '지역을 고르거나 구장 이름을 입력하고 "검색"을 누르세요.',
     '구장 이름을 누르면 주소, 운영시간, 이용료 같은 정보가 열립니다.',
     '별(☆)을 누르면 즐겨찾기에 저장되어 다음에 찾기 쉬워요.'] },
-  meet: { title: '함께 치기: 모임 참가', steps: [
-    '아래쪽 "모임" 메뉴를 누르세요.',
-    '지역을 고르면 모집 중인 모임이 보입니다.',
-    '"참가 신청"을 누르세요. 정원이 찼으면 "대기 신청"이 나옵니다.',
-    '참가를 그만두려면 "참가 취소"를 누르세요. 대기 중이면 "대기 취소"가 나옵니다.'] },
+  meet: { title: '모임 만들기와 초대', steps: [
+    '아래쪽 "모임"에서 "함께 칠 사람 모집" 또는 "내 그룹과 치기"를 고르세요.',
+    '카카오 로그인 후 구장·날짜·참가 인원을 입력해 모임을 만드세요.',
+    '내 그룹은 공개 목록에 표시되지 않아요. "카카오톡으로 초대"로 참여 링크를 보내세요.',
+    '초대받은 사람은 링크에서 로그인한 뒤 "참가하기"를 누르세요.',
+    '모임장은 참가자를 확정한 뒤 "경기 만들기"로 조편성을 진행할 수 있어요.'] },
   club: { title: '동호회 가입과 관리', steps: [
     '"모임" 화면 아래의 동호회 목록에서 원하는 동호회를 찾으세요.',
     '"가입 신청"을 누르면 운영자가 승인할 때까지 "승인 대기"로 표시됩니다.',
@@ -4266,7 +4273,7 @@ async function createMatch() {
   const custom = +V('c-unit-custom');
   const unit   = custom > 0 ? custom : +QV('input[name="unit"]:checked') || 100;
   if (!title) { toast('경기 이름을 입력하세요 '); return; }
-  const players = parsePlayers(V('c-players'));
+  const players = window.MEETUP_UI?.gamePlayers&&V('c-players')===MEETUP_UI.gamePlayers.join('\n')?[...MEETUP_UI.gamePlayers]:parsePlayers(V('c-players'));
   if (players.length < 2) { toast('참가자를 2명 이상 입력하세요 '); return; }
 
   const id   = 'M' + Date.now().toString(36).toUpperCase();
@@ -5817,6 +5824,8 @@ window.addEventListener('appinstalled', ()=>{
 });
 </script>
 <script src="assets/community-ui.js"></script>
+<script src="assets/meetups-ui.js"></script>
+<link rel="stylesheet" href="assets/meetups.css">
 <dialog id="home-film-dialog" aria-labelledby="home-film-title"><div class="home-film-bar"><h2 id="home-film-title">파크골프 구장 영상</h2><form method="dialog"><button type="submit" aria-label="구장 영상 닫기">닫기 ×</button></form></div><div id="home-film-player"></div><p id="home-film-credit"></p><a id="home-film-original" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></dialog>
 <script src="/lib/home-course-selection.js"></script>
 <script src="/lib/home-features.js"></script>

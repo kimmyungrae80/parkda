@@ -40,3 +40,7 @@ module.exports=C.wrap(async(req,res)=>{
  const [r]=await C.db().query('SELECT community_submit($1,$2,$3,$4,$5,$6,$7) AS result',[u.id,input.course_id,JSON.stringify(data.fields),data.observed_on,data.source_url,data.note,data.fingerprint]);
  return C.send(res,201,r.result);
 });
+
+// Reuse the existing function on the free plan; retain all contribution routes.
+const contributionHandler=module.exports;
+module.exports=(req,res)=>new URL(req.url,'https://'+req.headers.host).searchParams.get('service')==='meetups'?require('../lib/server/meetup-api')(req,res):contributionHandler(req,res);
