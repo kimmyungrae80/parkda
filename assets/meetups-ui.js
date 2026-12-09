@@ -37,7 +37,7 @@ async function openSharedMeetingCreate(mode){
 function setMeetingListMode(mode){MEETUP_UI.listMode=mode;if(sharedMeetingRoute().id)go('pg-together');else renderSharedMeetings();}
 function meetingBackToList(){go('pg-together');setTgTab('list');}
 async function renderSharedMeetings(){
- const list=document.getElementById('tg-list'),v=++MEETUP_UI.version,route=sharedMeetingRoute();
+ const list=document.getElementById('tg-list'),v=++MEETUP_UI.version,route=sharedMeetingRoute();document.getElementById('pg-together').classList.toggle('meeting-detail',!!route.id);
  list.innerHTML='<p class="hub-note">모임을 불러오고 있어요…</p>';
  document.querySelectorAll('#meeting-list-modes button').forEach((b,i)=>{const on=(i===1)===(MEETUP_UI.listMode==='private');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  try{
