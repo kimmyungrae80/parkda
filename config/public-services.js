@@ -4,6 +4,6 @@ window.PARKDA_SERVICES=Object.freeze({
  supportContact:Object.freeze({verified:true,type:'email',value:'bom0320@hanmail.net'}),
  tradeinIntake:false,
  productInquiries:false,
- meetings:'preview',clubs:'preview',clubPro:'preview',
+ meetings:'live',clubs:'preview',clubPro:'preview',
  courseContributions:'live'
 });

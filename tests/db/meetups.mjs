@@ -1,0 +1,30 @@
+import {PGlite} from '@electric-sql/pglite';
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);const db=new PGlite();process.env.DATABASE_URL='isolated-meetup';process.env.COMMUNITY_SESSION_SECRET='isolated-test-only';
+const neonPath=require.resolve('@neondatabase/serverless');require(neonPath);require.cache[neonPath].exports={neon:()=>({query:async(q,p)=>(await db.query(q,p)).rows})};
+await db.exec(fs.readFileSync('db/meetups.sql','utf8'));const C=require('../../lib/server/community'),handler=require('../../api/community');
+const courses=require('../../data/verified/courses.json');
+async function req(actor,action,input,id='',token=''){
+ let status,body;const headers={host:'meetup.test',origin:'https://meetup.test'};if(actor)headers.cookie=C.COOKIE+'='+C.tokenFor('kakao:'+actor,actor==='1'?'모임장':'참가자'+actor);
+ await handler({url:'/api/community?'+new URLSearchParams({service:'meetups',action,id,token}),method:input?'POST':'GET',headers,body:input},{setHeader(){},set statusCode(v){status=v},get statusCode(){return status},end(v){body=JSON.parse(v)}});return {status,...body};
+}
+const data={visibility:'private',title:'비공개 친구 모임',courseId:courses[0].id,date:'2099-12-20',capacity:3};
+assert.equal((await req(null,'create',data)).status,401);
+const made=await req('1','create',data);assert.equal(made.status,201);const id=made.meeting.id,token=made.token;
+assert.equal((await req(null,'list',null,id)).status,404);
+assert.equal((await req(null,'list',null,id,'wrong')).status,404);
+assert.equal((await req(null,'list')).meetings.length,0);
+let guest=await req(null,'list',null,id,token);assert.equal(guest.meeting.participants.length,0);assert.equal(guest.meeting.inviteHash,undefined);
+assert.equal((await req('2','join',{revision:1},id,token)).status,200);
+assert.equal((await req('3','join',{revision:1},id,token)).status,409);
+assert.equal((await req('3','join',{revision:2},id,token)).status,200);
+assert.equal((await req('4','join',{revision:3},id,token)).error,'full');
+assert.equal((await req('2','delete',{revision:3},id,token)).status,403);
+assert.equal((await req('2','list')).meetings.length,1);
+const confirm=await req('1','confirm',{revision:3},id);assert.equal(confirm.status,200);assert.equal(confirm.meeting.participants.filter(p=>p.status==='confirmed').length,3);
+assert.equal((await req('1','delete',{revision:4},id)).status,200);
+assert.equal((await req(null,'list',null,id,token)).status,404);
+const pub=await req('1','create',{...data,visibility:'public',capacity:2});assert.equal((await req(null,'list')).meetings.length,1);
+assert.equal((await req('2','join',{revision:1},pub.meeting.id)).status,200);
+assert.equal((await req('3','join',{revision:2},pub.meeting.id)).error,'full');
+console.log('PASS actual API + PostgreSQL: private isolation, invite access, guest login, member roster, CAS conflict, capacity, ownership, confirm, delete, public join');await db.close();
